@@ -187,6 +187,34 @@ html[dir="rtl"] .faq summary{padding:18px 0 18px 40px}
 .ss-btns i.hl{outline:3px solid var(--gold);outline-offset:2px}
 .ss ol{margin:0;padding-inline-start:20px}
 
+/* ---------- install walkthrough ---------- */
+.walk{padding:90px 0 20px}
+.walk h2{margin-bottom:10px}
+.walk-grid{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.wstep{background:var(--white);border:1px solid var(--line);border-radius:var(--r-panel);padding:16px;display:flex;flex-direction:column;gap:12px}
+.wstep h3{margin:0;font:700 1.05rem/1.3 var(--display)}
+.wstep h3 span{display:inline-grid;place-items:center;width:26px;height:26px;margin-inline-end:8px;border-radius:50%;background:var(--violet);color:#fff;font-size:.85rem}
+.wstep p{margin:0;color:var(--muted);font-size:.95rem}
+.wmock{height:150px;border-radius:10px;background:#0067C0;color:#fff;padding:12px 14px;font-size:.74rem;line-height:1.3;direction:ltr;text-align:left;position:relative;overflow:hidden}
+.wmock.light{background:#EEF1FB;color:var(--ink);border:1px solid var(--line)}
+.wmock b{display:block;font-weight:400;font-size:.98rem;margin-bottom:6px}
+.wfile{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:10px;font-weight:700;font-size:.78rem}
+.wfile i{width:18px;height:18px;border-radius:5px;background:var(--gold);flex:none}
+.wmock .wbtn{display:inline-block;background:#fff;color:#000;font-weight:700;padding:5px 9px;border-radius:3px;font-style:normal}
+.wmock .wbtns{display:flex;justify-content:flex-end;gap:8px;position:absolute;inset-inline:14px;bottom:12px}
+.wmock .wbtn.go{background:var(--gold);color:#2A1A00}
+.wtarget{outline:3px solid transparent;outline-offset:2px}
+.wmock u{display:inline-block;margin-top:6px}
+.walk-note{margin:26px auto 0;max-width:46em;text-align:center;color:var(--muted);font-size:1rem}
+@media (prefers-reduced-motion:no-preference){
+  .wtarget{animation:wpulse 16s infinite}
+  .wstep:nth-child(2) .wtarget{animation-delay:4s}
+  .wstep:nth-child(3) .wtarget{animation-delay:8s}
+  .wstep:nth-child(4) .wtarget{animation-delay:12s}
+}
+@keyframes wpulse{0%,3%{outline-color:transparent}5%,22%{outline-color:var(--gold)}25%,100%{outline-color:transparent}}
+@media (max-width:980px){.walk-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.walk-grid{grid-template-columns:1fr}}
 .final{text-align:center;padding:100px 0}
 .final h2{margin-bottom:12px}
 .final p{color:var(--muted);margin:0 0 28px;font-size:1.15rem}
@@ -463,6 +491,48 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
   </div>
 </section>
 
+<section class="walk" id="install" aria-labelledby="walk_h">
+  <div class="wrap">
+    <h2 id="walk_h" data-i18n="walk_h">What installing looks like</h2>
+    <p class="intro-text" data-i18n="walk_p">Four short steps, about a minute. Windows may show a blue "unknown publisher" screen. That is normal for a new app, and here is exactly what to click.</p>
+    <ol class="walk-grid">
+      <li class="wstep">
+        <div class="wmock light" role="img" aria-label="Browser downloads list showing FileSweep-Setup.exe" data-i18n-aria="walk_a1">
+          <b style="font-weight:700;font-size:.8rem">Downloads</b>
+          <div class="wfile wtarget"><i></i>FileSweep-Setup.exe</div>
+        </div>
+        <h3><span>1</span><em style="font-style:normal" data-i18n="w1_h">Download and open</em></h3>
+        <p data-i18n="w1_p">Click "Download free" on this page, then open FileSweep-Setup.exe from your Downloads.</p>
+      </li>
+      <li class="wstep">
+        <div class="wmock" role="img" aria-label="Windows protected your PC screen with the More info link highlighted" data-i18n-aria="walk_a2">
+          <b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognized app from starting.<br><u class="wtarget">More info</u>
+        </div>
+        <h3><span>2</span><em style="font-style:normal" data-i18n="w2_h">Click "More info"</em></h3>
+        <p data-i18n="w2_p">This is the unknown-publisher warning. It appears because FileSweep is new, not because something is wrong.</p>
+      </li>
+      <li class="wstep">
+        <div class="wmock" role="img" aria-label="SmartScreen with the Run anyway button highlighted" data-i18n-aria="walk_a3">
+          <b>Windows protected your PC</b>App: FileSweep-Setup.exe<br>Publisher: Unknown publisher
+          <div class="wbtns"><i class="wbtn wtarget">Run anyway</i><i class="wbtn">Don't run</i></div>
+        </div>
+        <h3><span>3</span><em style="font-style:normal" data-i18n="w3_h">Click "Run anyway"</em></h3>
+        <p data-i18n="w3_p">A "Run anyway" button appears. Click it to start the installer.</p>
+      </li>
+      <li class="wstep">
+        <div class="wmock light" role="img" aria-label="FileSweep setup window with the Install button highlighted" data-i18n-aria="walk_a4">
+          <b style="font-weight:700;font-size:.8rem">FileSweep Setup</b>
+          <div style="color:var(--muted)">Ready to install FileSweep on your PC.</div>
+          <div class="wbtns"><i class="wbtn go wtarget">Install</i></div>
+        </div>
+        <h3><span>4</span><em style="font-style:normal" data-i18n="w4_h">Click "Install"</em></h3>
+        <p data-i18n="w4_p">FileSweep opens by itself. Your first scan is free.</p>
+      </li>
+    </ol>
+    <p class="walk-note" data-i18n="walk_note">Only run installers you downloaded from this page. Illustration of the steps; your Windows screen may look slightly different.</p>
+  </div>
+</section>
+
 <section class="final">
   <div class="wrap">
     <h2 data-i18n="fin_h">How many gigabytes are hiding on your PC?</h2>
@@ -531,10 +601,18 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
     q6:"هل يحتاج إلى الإنترنت؟", a6:"الفحص والتنظيف يعملان دون إنترنت. بعد الشراء يتحقق FileSweep من ترخيصك مرة يوميًا تقريبًا، ويستمر في العمل 14 يومًا دون إنترنت.",
     q7:"وماذا لو لم يناسبني؟", a7:"لديك 14 يومًا لطلب استرداد كامل المبلغ دون أسئلة. ويتوقف الترخيص عن العمل بعد الاسترداد.",
     q8:"كيف أحصل على المساعدة؟", a8:"راسلنا على",
+    walk_h:"كيف يبدو التثبيت", walk_p:"أربع خطوات قصيرة تستغرق دقيقة تقريبًا. قد يعرض Windows شاشة زرقاء عن «ناشر غير معروف». هذا طبيعي مع التطبيقات الجديدة، وهذا ما تضغط عليه بالضبط.",
+    w1_h:"نزّل ثم افتح", w1_p:"اضغط «تنزيل مجاني» في هذه الصفحة، ثم افتح FileSweep-Setup.exe من مجلد التنزيلات.",
+    w2_h:"اضغط «مزيد من المعلومات»", w2_p:"هذا تحذير الناشر غير المعروف. يظهر لأن FileSweep جديد، لا لأن هناك مشكلة.",
+    w3_h:"اضغط «تشغيل على أي حال»", w3_p:"يظهر زر «تشغيل على أي حال» (Run anyway). اضغط عليه لبدء المثبّت.",
+    w4_h:"اضغط «تثبيت»", w4_p:"يفتح FileSweep تلقائيًا. وأول فحص لك مجاني.",
+    walk_note:"شغّل فقط المثبّتات التي نزّلتها من هذه الصفحة. الصور توضيحية للخطوات، وقد تبدو شاشة Windows عندك مختلفة قليلًا.",
+    walk_a1:"قائمة تنزيلات المتصفح تُظهر الملف FileSweep-Setup.exe", walk_a2:"شاشة «قام Windows بحماية جهاز الكمبيوتر» مع تمييز رابط «مزيد من المعلومات»", walk_a3:"شاشة SmartScreen مع تمييز زر «تشغيل على أي حال»", walk_a4:"نافذة تثبيت FileSweep مع تمييز زر «تثبيت»",
     fin_h:"كم غيغابايت تختبئ على جهازك؟", fin_p:"اعرف خلال دقائق. الفحص مجاني.",
     ft_copy:"© 2026 FileSweep. المدفوعات والتراخيص عبر Freemius.", ft_priv:"الخصوصية", ft_help:"الدعم"
   };
   const EN = {};
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => { EN[el.dataset.i18nAria] = el.getAttribute("aria-label"); });
   document.querySelectorAll("[data-i18n]").forEach(el => { EN[el.dataset.i18n] = el.textContent; });
   const extra = { copy:{en:"copy", ar:"نسخة"}, free:{en:"freed", ar:"تحرّرت"}, moved:{en:"moved to the Recycle Bin", ar:"نُقل إلى سلة المحذوفات"}, langBtn:{en:"العربية", ar:"English"}, title:{en:document.title, ar:"FileSweep — اعثر على الملفات المكررة واحذفها بأمان على Windows"} };
   let lang = "en";
@@ -544,6 +622,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
     document.documentElement.lang = l;
     document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
     document.querySelectorAll("[data-i18n]").forEach(el => { const t = dict[el.dataset.i18n]; if (t) el.textContent = t; });
+    document.querySelectorAll("[data-i18n-aria]").forEach(el => { const t = dict[el.dataset.i18nAria]; if (t) el.setAttribute("aria-label", t); });
     document.getElementById("lang").textContent = extra.langBtn[l];
     document.title = extra.title[l];
     document.querySelectorAll(".tile.dup").forEach(t => t.dataset.copy = extra.copy[l]);
