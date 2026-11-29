@@ -909,13 +909,12 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
   /* ---------------- animated install window ---------------- */
   (() => {
     const wp = document.getElementById("wplayer");
-    const mq = matchMedia("(prefers-reduced-motion: reduce)");
     if (!wp) return;
     const scr = wp.querySelector(".wscreen"), cur = wp.querySelector(".wcursor"), rip = wp.querySelector(".wripple");
     const scenes = [...wp.querySelectorAll(".wscene")], tabs = [...wp.querySelectorAll(".wtab")], caps = [...wp.querySelectorAll(".wcaps p")];
     const setup = wp.querySelector(".wsetup"), pauseBtn = wp.querySelector(".wpause"), bigBtn = wp.querySelector(".wbig");
     const TARGET = [".wt-open", ".wt-more", ".wt-run", ".wt-install"];
-    let run = 0, step = 0, playing = false, userPaused = mq.matches, hover = false, visible = false, seen = false;
+    let run = 0, step = 0, playing = false, userPaused = false, hover = false, visible = false, seen = false;
     const sleep = (ms, t) => new Promise(r => setTimeout(r, ms)).then(() => { if (t !== run) throw 0; });
     const show = i => scenes.forEach((s, k) => s.classList.toggle("on", k === i));
     function setTab(i) {
@@ -932,9 +931,9 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
       wp.querySelectorAll(".whl,.wpress").forEach(e => e.classList.remove("whl", "wpress"));
       setup.classList.remove("installing"); show(i); setTab(i);
     }
-    async function doStep(i, t) {
+    async function doStep(i, t, first) {
       step = i; reset(i);
-      await sleep(900, t);
+      await sleep(first ? 120 : 900, t);
       const el = wp.querySelector(TARGET[i]);
       const [x, y] = point(el);
       await sleep(1000, t);
@@ -951,7 +950,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
         await sleep(3200, t);
       }
     }
-    async function loop(from, t) { try { for (let i = from; ; i = (i + 1) % 4) await doStep(i, t); } catch (e) {} }
+    async function loop(from, t) { try { for (let i = from, first = true; ; i = (i + 1) % 4, first = false) await doStep(i, t, first); } catch (e) {} }
     function freeze(i) { reset(i); const el = wp.querySelector(TARGET[i]); el.classList.add("whl"); point(el); }
     function sync() {
       const go = visible && !userPaused && !hover && !document.hidden;
@@ -970,12 +969,10 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
     scr.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hover = true; sync(); } });
     scr.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { hover = false; sync(); } });
     document.addEventListener("visibilitychange", sync);
-    // reduced motion: start paused with a Play button instead of hiding the animation
-    if (mq.matches) freeze(0);
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) seen = true; sync(); }, { threshold: .2 }).observe(scr);
+      new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) seen = true; sync(); }, { threshold: .1 }).observe(scr);
       // inside embedded previews the observer can stay silent; start anyway
-      setTimeout(() => { if (!seen) { visible = true; sync(); } }, 1500);
+      setTimeout(() => { if (!seen) { visible = true; sync(); } }, 600);
     } else { visible = true; sync(); }
   })();
 })();
