@@ -188,7 +188,6 @@ html[dir="rtl"] .faq summary{padding:18px 0 18px 40px}
 .ss ol{margin:0;padding-inline-start:20px}
 
 /* ---------- install walkthrough ---------- */
-.walk{padding:90px 0 20px}
 .walk h2{margin-bottom:10px}
 .walk-grid{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .wstep{background:var(--white);border:1px solid var(--line);border-radius:var(--r-panel);padding:16px;display:flex;flex-direction:column;gap:12px}
@@ -205,6 +204,81 @@ html[dir="rtl"] .faq summary{padding:18px 0 18px 40px}
 .wmock .wbtn.go{background:var(--gold);color:#2A1A00}
 .wtarget{outline:3px solid transparent;outline-offset:2px}
 .wmock u{display:inline-block;margin-top:6px}
+/* animated install window (shown only with JS and when motion is allowed; the cards above are the fallback) */
+.walk{padding:96px 0;background:var(--white);border-block:1px solid var(--line)}
+.fine-ins{margin-top:6px}
+.fine-ins a{color:var(--muted)}
+.wplayer{display:none;max-width:860px;margin:34px auto 0}
+.js .wplayer{display:block}.js .walk-grid{display:none}
+.wstage{position:relative}
+.wbig{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:var(--gold);color:#2A1A00;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);cursor:pointer;display:none;place-items:center;z-index:4}
+.wbig svg{width:34px;height:34px;margin-inline-start:4px}
+.wplayer.paused .wbig{display:grid}
+.wscreen{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;overflow:clip;container-type:inline-size;
+  background:radial-gradient(120% 90% at 20% 10%,#5B8CFF 0,#2C3FB8 45%,#151A5C 100%);box-shadow:0 40px 80px -40px rgba(18,21,72,.6)}
+.wscene{position:absolute;inset:7% 9% 15%;border-radius:10px;overflow:hidden;font-size:max(9px,1.75cqw);line-height:1.35;
+  opacity:0;transform:scale(.97) translateY(1.5%);transition:opacity .35s,transform .35s;box-shadow:0 18px 40px -16px rgba(0,0,0,.55)}
+.wscene.on{opacity:1;transform:none}
+.wscene p{margin:0}
+.wtbar{display:flex;align-items:center;gap:.6em;height:2.4em;padding:0 .9em;background:#E9ECF5;color:var(--ink);font-weight:700;font-size:.9em}
+.wtbar img{width:1.3em;height:1.3em;border-radius:3px}
+.wdots3{display:flex;gap:.35em}.wdots3 i{width:.7em;height:.7em;border-radius:50%;background:#C5CBE0}
+.wurl{flex:1;background:#fff;border-radius:1em;padding:.25em .9em;font-weight:400;color:var(--muted);direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wbrowser{background:#F7F8FC;color:var(--ink)}
+.wpage{padding:3.5em 2em 0;display:grid;gap:.9em}.wpage i{height:1.1em;border-radius:1em;background:#E6E9F5;width:55%}.wpage i:first-child{height:2.2em;width:70%}.wpage i:last-child{width:30%;height:2.4em;background:#FFE3AE}
+.wflyout{position:absolute;top:3em;inset-inline-end:1em;width:62%;background:#fff;border:1px solid var(--line);border-radius:8px;padding:.9em 1em;box-shadow:0 10px 30px -12px rgba(18,21,72,.4)}
+.wflyout>b{display:block;margin-bottom:.6em}
+.wrow{display:flex;align-items:center;gap:.7em}
+.wrow>span:nth-child(2){flex:1;min-width:0}.wrow strong{display:block}.wrow small{color:var(--muted);font-size:.85em}
+.wico{width:2em;height:2em;border-radius:6px;background:var(--gold);flex:none}
+.wlink{color:var(--blue);font-weight:700;padding:.3em .5em;border-radius:5px}
+.wss{background:#0067C0;color:#fff;padding:1.6em 2em}
+.wss-h{display:block;font-weight:400;font-size:2em;line-height:1.15;margin-bottom:.6em}
+.wss p{max-width:34em}
+.wmore{display:inline-block;margin-top:.9em;text-decoration:underline;padding:.15em .3em;margin-inline-start:-.3em;border-radius:4px}
+.wmeta{margin-top:.9em!important;opacity:.95}
+.wss-btns{position:absolute;inset-inline:0;bottom:0;display:flex;justify-content:flex-end;gap:.6em;padding:.9em 1.4em;background:rgba(0,0,0,.12)}
+.wb{display:inline-block;font-style:normal;font-weight:700;background:#fff;color:#000;padding:.45em 1.1em;border-radius:4px;transition:transform .12s,filter .12s}
+.wb.go{background:var(--gold);color:#2A1A00}
+.wdlg{inset:16% 20% 22%;background:#fff;color:var(--ink)}
+.wdlg-in{padding:1.4em 1.6em;display:flex;flex-direction:column;gap:.9em;height:calc(100% - 2.4em)}
+.wbusy,.wsetup.installing .wready{display:none}
+.wsetup.installing .wbusy{display:block}
+.wprog{height:.6em;border-radius:1em;background:#E6E9F5;overflow:hidden;visibility:hidden}
+.wprog i{display:block;height:100%;background:var(--aqua);transform:scaleX(0);transform-origin:left center}
+html[dir="rtl"] .wprog i{transform-origin:right center}
+.wsetup.installing .wprog{visibility:visible}
+.wsetup.installing .wprog i{transform:scaleX(1);transition:transform 1.8s ease-in-out}
+.wdlg-btns{margin-top:auto;display:flex;justify-content:flex-end}
+.wapp{inset:9% 14% 17%}
+.wapp-in{height:calc(100% - 2.4em);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6em;text-align:center;background:linear-gradient(#fff,#F3F6FF)}
+.wapp-in img{width:4.2em;height:4.2em;border-radius:12px}
+.wapp-in b{font:800 1.7em/1.1 var(--display)}
+.wapp-in p{color:var(--muted)}
+.whl{box-shadow:0 0 0 3px var(--gold);transition:box-shadow .2s}
+.wpress{transform:scale(.93);filter:brightness(.9)}
+.wtask{position:absolute;inset-inline:0;bottom:0;height:8%;display:flex;justify-content:center;align-items:center;gap:1.4%;background:rgba(255,255,255,.14);backdrop-filter:blur(6px)}
+.wtask i{width:3.2%;aspect-ratio:1;border-radius:22%;background:rgba(255,255,255,.55)}
+.wtask i.fs{background:var(--gold)}
+.wcursor{position:absolute;left:0;top:0;width:max(18px,2.6cqw);height:auto;z-index:3;transform:translate(50cqw,55cqw);
+  transition:transform .95s cubic-bezier(.5,.05,.2,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.4));pointer-events:none}
+.wripple{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid var(--gold);opacity:0;z-index:2;pointer-events:none}
+.wripple.go{animation:wrip .55s ease-out}
+@keyframes wrip{from{opacity:1;transform:translate(var(--x),var(--y)) scale(.3)}to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.4)}}
+.wctl{display:flex;align-items:center;gap:12px;margin-top:18px}
+.wtabs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:1}
+.wtab{width:100%;height:100%;display:flex;align-items:center;gap:8px;font:700 .92rem/1.25 var(--body);color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;text-align:start}
+.wtab span{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--line);color:var(--ink);font-size:.8rem}
+.wtab em{font-style:normal}
+.wtab.on{color:var(--ink);border-color:var(--violet);background:#fff}
+.wtab.on span{background:var(--violet);color:#fff}
+.wpause{font:700 .85rem/1 var(--body);background:none;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);cursor:pointer}
+.wpause .p2,.wpause[aria-pressed="true"] .p1{display:none}
+.wpause[aria-pressed="true"] .p2{display:inline}
+.wcaps{display:grid;margin-top:12px;text-align:center}
+.wcaps p{grid-area:1/1;margin:0;color:var(--muted);font-size:1.02rem;visibility:hidden}
+.wcaps p.on{visibility:visible}
+@media (max-width:700px){.wtab em{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.wtab{justify-content:center}.wscene{inset:5% 4% 12%}.wdlg{inset:12% 10% 17%}.wapp{inset:6% 6% 13%}.wflyout{width:80%}}
 .walk-note{margin:26px auto 0;max-width:46em;text-align:center;color:var(--muted);font-size:1rem}
 @media (prefers-reduced-motion:no-preference){
   .wtarget{animation:wpulse 16s infinite}
@@ -226,7 +300,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
 
 /* ---------- real app shot ---------- */
 .shot{padding:24px 0 8px}
-.shot+#how{padding-top:72px}
+.shot+section{margin-top:72px}
 .shot h2{max-width:16em}
 .frame{margin:0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(18,21,72,.55),0 2px 0 rgba(18,21,72,.04)}
 .frame img{width:100%;height:auto}
@@ -267,6 +341,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
 </style>
 <!-- Google Analytics 4: counts visits and Download / Buy clicks. -->
 <script>
+  document.documentElement.classList.add("js");
   window.GA_ID = "G-1YM7K8WKH2";
   window.dataLayer = window.dataLayer || [];
   function gtag(){ dataLayer.push(arguments); }
@@ -330,6 +405,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
         <a class="btn btn-ghost" href="#pricing" data-i18n="cta_price">See pricing</a>
       </div>
       <p class="fine" data-i18n="fine">Free scan. No account, no card. For Windows 10 and 11, about 10 MB.</p>
+      <p class="fine fine-ins"><a href="#install" data-i18n="hint_ins">Windows may show a blue screen the first time. See what to click.</a></p>
     </div>
 
     <div>
@@ -378,18 +454,6 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
   </div>
 </section>
 
-<section id="how">
-  <div class="wrap">
-    <h2 data-i18n="how_h">Three steps, no surprises</h2>
-    <p class="intro-text" data-i18n="how_p">FileSweep compares what is inside each file, not just names, so it only lists true copies.</p>
-    <ol class="steps">
-      <li><h3 data-i18n="s1_h">Scan for free</h3><p data-i18n="s1_p">Pick a folder or a whole drive. You see every duplicate and how much space they waste, without paying anything.</p></li>
-      <li><h3 data-i18n="s2_h">See what is safe</h3><p data-i18n="s2_p">Click any file and FileSweep explains in plain words why it is a copy, which file is the original, and whether removing it is safe.</p></li>
-      <li><h3 data-i18n="s3_h">Clean in one click</h3><p data-i18n="s3_p">Copies go to the Recycle Bin, never deleted for good. Changed your mind? Restore them like any other file.</p></li>
-    </ol>
-  </div>
-</section>
-
 <section class="safety" id="safety">
   <div class="wrap">
     <div class="panel" aria-label="Example of FileSweep's safety check">
@@ -416,6 +480,123 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
         <li><span class="ic"><svg><use href="#i-lock"/></svg></span><div><h3 data-i18n="f4_h">Your files stay on your PC</h3><p data-i18n="f4_p">Scanning happens on your computer. File names and results are never sent anywhere.</p></div></li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2 data-i18n="how_h">Three steps, no surprises</h2>
+    <p class="intro-text" data-i18n="how_p">FileSweep compares what is inside each file, not just names, so it only lists true copies.</p>
+    <ol class="steps">
+      <li><h3 data-i18n="s1_h">Scan for free</h3><p data-i18n="s1_p">Pick a folder or a whole drive. You see every duplicate and how much space they waste, without paying anything.</p></li>
+      <li><h3 data-i18n="s2_h">See what is safe</h3><p data-i18n="s2_p">Click any file and FileSweep explains in plain words why it is a copy, which file is the original, and whether removing it is safe.</p></li>
+      <li><h3 data-i18n="s3_h">Clean in one click</h3><p data-i18n="s3_p">Copies go to the Recycle Bin, never deleted for good. Changed your mind? Restore them like any other file.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="walk" id="install" aria-labelledby="walk_h">
+  <div class="wrap">
+    <h2 id="walk_h" data-i18n="walk_h">What installing looks like</h2>
+    <p class="intro-text" data-i18n="walk_p">Four short steps, about a minute. Windows may show a blue "unknown publisher" screen. That is normal for a new app, and here is exactly what to click.</p>
+    <div class="wplayer" id="wplayer">
+      <div class="wstage">
+      <div class="wscreen" aria-hidden="true">
+        <div class="wscene wbrowser on">
+          <div class="wtbar"><span class="wdots3"><i></i><i></i><i></i></span><span class="wurl">amufti62.github.io/filesweep-download</span></div>
+          <div class="wpage"><i></i><i></i><i></i></div>
+          <div class="wflyout">
+            <b data-i18n="ws_dl">Downloads</b>
+            <div class="wrow"><i class="wico"></i><span><strong dir="ltr">FileSweep-Setup.exe</strong><small data-i18n="ws_done">Download complete</small></span><span class="wlink wt-open" data-i18n="ws_open">Open file</span></div>
+          </div>
+        </div>
+        <div class="wscene wss">
+          <b class="wss-h" data-i18n="ws_ss_h">Windows protected your PC</b>
+          <p data-i18n="ws_ss_p">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+          <span class="wmore wt-more" data-i18n="ws_more">More info</span>
+          <div class="wss-btns"><i class="wb" data-i18n="ws_dont">Don't run</i></div>
+        </div>
+        <div class="wscene wss">
+          <b class="wss-h" data-i18n="ws_ss_h">Windows protected your PC</b>
+          <p data-i18n="ws_ss_p">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p>
+          <p class="wmeta"><span data-i18n="ws_app">App:</span> <span dir="ltr">FileSweep-Setup.exe</span><br><span data-i18n="ws_pub">Publisher: Unknown publisher</span></p>
+          <div class="wss-btns"><i class="wb wt-run" data-i18n="ws_run">Run anyway</i><i class="wb" data-i18n="ws_dont">Don't run</i></div>
+        </div>
+        <div class="wscene wdlg wsetup">
+          <div class="wtbar"><img src="img/logo-128.png" alt="" width="16" height="16" loading="lazy"><span data-i18n="ws_setup">FileSweep Setup</span></div>
+          <div class="wdlg-in">
+            <p class="wready" data-i18n="ws_ready">Ready to install FileSweep on your PC.</p>
+            <p class="wbusy" data-i18n="ws_busy">Installing FileSweep...</p>
+            <div class="wprog"><i></i></div>
+            <div class="wdlg-btns"><i class="wb go wt-install" data-i18n="ws_install">Install</i></div>
+          </div>
+        </div>
+        <div class="wscene wdlg wapp">
+          <div class="wtbar"><img src="img/logo-128.png" alt="" width="16" height="16" loading="lazy"><span>FileSweep</span></div>
+          <div class="wapp-in">
+            <img src="img/logo-128.png" alt="" width="64" height="64" loading="lazy">
+            <b data-i18n="ws_scan_h">Ready to scan</b>
+            <p data-i18n="ws_scan_p">Pick a folder or a whole drive. Scanning is free.</p>
+            <i class="wb go" data-i18n="ws_scan">Start scan</i>
+          </div>
+        </div>
+        <div class="wtask"><i></i><i></i><i class="fs"></i><i></i></div>
+        <span class="wripple"></span>
+        <svg class="wcursor" viewBox="0 0 24 24" width="24" height="24"><path d="M3 2l15 11.5-6.6.9 3.9 7.4-2.7 1.4-3.9-7.5L3 20.3z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </div>
+      <button class="wbig" type="button" data-i18n-aria="w_play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></button>
+      </div>
+      <div class="wctl">
+        <ol class="wtabs">
+          <li><button class="wtab on" type="button" aria-current="step"><span>1</span><em data-i18n="w1_h">Download and open</em></button></li>
+          <li><button class="wtab" type="button"><span>2</span><em data-i18n="w2_h">Click "More info"</em></button></li>
+          <li><button class="wtab" type="button"><span>3</span><em data-i18n="w3_h">Click "Run anyway"</em></button></li>
+          <li><button class="wtab" type="button"><span>4</span><em data-i18n="w4_h">Click "Install"</em></button></li>
+        </ol>
+        <button class="wpause" type="button" aria-pressed="false"><span class="p1" data-i18n="w_pause">Pause</span><span class="p2" data-i18n="w_play">Play</span></button>
+      </div>
+      <div class="wcaps">
+        <p class="on" data-i18n="w1_p">Click "Download free" on this page, then open FileSweep-Setup.exe from your Downloads.</p>
+        <p data-i18n="w2_p">This is the unknown-publisher warning. It appears because FileSweep is new, not because something is wrong.</p>
+        <p data-i18n="w3_p">A "Run anyway" button appears. Click it to start the installer.</p>
+        <p data-i18n="w4_p">FileSweep opens by itself. Your first scan is free.</p>
+      </div>
+    </div>
+    <ol class="walk-grid">
+      <li class="wstep">
+        <div class="wmock light" role="img" aria-label="Browser downloads list showing FileSweep-Setup.exe" data-i18n-aria="walk_a1">
+          <b style="font-weight:700;font-size:.8rem">Downloads</b>
+          <div class="wfile wtarget"><i></i>FileSweep-Setup.exe</div>
+        </div>
+        <h3><span>1</span><em style="font-style:normal" data-i18n="w1_h">Download and open</em></h3>
+        <p data-i18n="w1_p">Click "Download free" on this page, then open FileSweep-Setup.exe from your Downloads.</p>
+      </li>
+      <li class="wstep">
+        <div class="wmock" role="img" aria-label="Windows protected your PC screen with the More info link highlighted" data-i18n-aria="walk_a2">
+          <b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognized app from starting.<br><u class="wtarget">More info</u>
+        </div>
+        <h3><span>2</span><em style="font-style:normal" data-i18n="w2_h">Click "More info"</em></h3>
+        <p data-i18n="w2_p">This is the unknown-publisher warning. It appears because FileSweep is new, not because something is wrong.</p>
+      </li>
+      <li class="wstep">
+        <div class="wmock" role="img" aria-label="SmartScreen with the Run anyway button highlighted" data-i18n-aria="walk_a3">
+          <b>Windows protected your PC</b>App: FileSweep-Setup.exe<br>Publisher: Unknown publisher
+          <div class="wbtns"><i class="wbtn wtarget">Run anyway</i><i class="wbtn">Don't run</i></div>
+        </div>
+        <h3><span>3</span><em style="font-style:normal" data-i18n="w3_h">Click "Run anyway"</em></h3>
+        <p data-i18n="w3_p">A "Run anyway" button appears. Click it to start the installer.</p>
+      </li>
+      <li class="wstep">
+        <div class="wmock light" role="img" aria-label="FileSweep setup window with the Install button highlighted" data-i18n-aria="walk_a4">
+          <b style="font-weight:700;font-size:.8rem">FileSweep Setup</b>
+          <div style="color:var(--muted)">Ready to install FileSweep on your PC.</div>
+          <div class="wbtns"><i class="wbtn go wtarget">Install</i></div>
+        </div>
+        <h3><span>4</span><em style="font-style:normal" data-i18n="w4_h">Click "Install"</em></h3>
+        <p data-i18n="w4_p">FileSweep opens by itself. Your first scan is free.</p>
+      </li>
+    </ol>
+    <p class="walk-note" data-i18n="walk_note">Only run installers you downloaded from this page. Illustration of the steps; your Windows screen may look slightly different.</p>
   </div>
 </section>
 
@@ -478,8 +659,8 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
     <details><summary data-i18n="q2">Windows says "Windows protected your PC". Is that a problem?</summary><div class="a">
       <p data-i18n="a2">No. Windows shows this message for apps it has not seen often yet. FileSweep is new, so you may see it once while installing.</p>
       <div class="ss">
-        <div class="ss-box" aria-hidden="true"><b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognized app from starting.<br><u>More info</u><div class="ss-btns"><i class="hl">Run anyway</i><i>Don't run</i></div></div>
-        <ol><li data-i18n="a2s1">Click "More info".</li><li data-i18n="a2s2">Click "Run anyway".</li><li data-i18n="a2s3">Click "Install". FileSweep opens by itself.</li></ol>
+          <ol><li data-i18n="a2s1">Click "More info".</li><li data-i18n="a2s2">Click "Run anyway".</li><li data-i18n="a2s3">Click "Install". FileSweep opens by itself.</li></ol>
+          <p><a href="#install" data-i18n="a2_see">Watch the install walkthrough</a></p>
       </div>
     </div></details>
     <details><summary data-i18n="q3">Can FileSweep delete something important?</summary><div class="a"><p data-i18n="a3">It is built not to. It only lists files whose contents are identical, always keeps the original, keeps Windows and program folders out of reach, and moves copies to the Recycle Bin, so you can restore anything.</p></div></details>
@@ -488,48 +669,6 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
     <details><summary data-i18n="q6">Does it need the internet?</summary><div class="a"><p data-i18n="a6">Scanning and cleaning work offline. After you buy, FileSweep checks your license about once a day, and keeps working for 14 days without internet.</p></div></details>
     <details><summary data-i18n="q7">What if it is not for me?</summary><div class="a"><p data-i18n="a7">You have 14 days to ask for a full refund, no questions asked. The license stops working after a refund.</p></div></details>
     <details><summary data-i18n="q8">How do I get help?</summary><div class="a"><p><span data-i18n="a8">Email us at</span> <a href="mailto:filesweep.help@gmail.com">filesweep.help@gmail.com</a>.</p></div></details>
-  </div>
-</section>
-
-<section class="walk" id="install" aria-labelledby="walk_h">
-  <div class="wrap">
-    <h2 id="walk_h" data-i18n="walk_h">What installing looks like</h2>
-    <p class="intro-text" data-i18n="walk_p">Four short steps, about a minute. Windows may show a blue "unknown publisher" screen. That is normal for a new app, and here is exactly what to click.</p>
-    <ol class="walk-grid">
-      <li class="wstep">
-        <div class="wmock light" role="img" aria-label="Browser downloads list showing FileSweep-Setup.exe" data-i18n-aria="walk_a1">
-          <b style="font-weight:700;font-size:.8rem">Downloads</b>
-          <div class="wfile wtarget"><i></i>FileSweep-Setup.exe</div>
-        </div>
-        <h3><span>1</span><em style="font-style:normal" data-i18n="w1_h">Download and open</em></h3>
-        <p data-i18n="w1_p">Click "Download free" on this page, then open FileSweep-Setup.exe from your Downloads.</p>
-      </li>
-      <li class="wstep">
-        <div class="wmock" role="img" aria-label="Windows protected your PC screen with the More info link highlighted" data-i18n-aria="walk_a2">
-          <b>Windows protected your PC</b>Microsoft Defender SmartScreen prevented an unrecognized app from starting.<br><u class="wtarget">More info</u>
-        </div>
-        <h3><span>2</span><em style="font-style:normal" data-i18n="w2_h">Click "More info"</em></h3>
-        <p data-i18n="w2_p">This is the unknown-publisher warning. It appears because FileSweep is new, not because something is wrong.</p>
-      </li>
-      <li class="wstep">
-        <div class="wmock" role="img" aria-label="SmartScreen with the Run anyway button highlighted" data-i18n-aria="walk_a3">
-          <b>Windows protected your PC</b>App: FileSweep-Setup.exe<br>Publisher: Unknown publisher
-          <div class="wbtns"><i class="wbtn wtarget">Run anyway</i><i class="wbtn">Don't run</i></div>
-        </div>
-        <h3><span>3</span><em style="font-style:normal" data-i18n="w3_h">Click "Run anyway"</em></h3>
-        <p data-i18n="w3_p">A "Run anyway" button appears. Click it to start the installer.</p>
-      </li>
-      <li class="wstep">
-        <div class="wmock light" role="img" aria-label="FileSweep setup window with the Install button highlighted" data-i18n-aria="walk_a4">
-          <b style="font-weight:700;font-size:.8rem">FileSweep Setup</b>
-          <div style="color:var(--muted)">Ready to install FileSweep on your PC.</div>
-          <div class="wbtns"><i class="wbtn go wtarget">Install</i></div>
-        </div>
-        <h3><span>4</span><em style="font-style:normal" data-i18n="w4_h">Click "Install"</em></h3>
-        <p data-i18n="w4_p">FileSweep opens by itself. Your first scan is free.</p>
-      </li>
-    </ol>
-    <p class="walk-note" data-i18n="walk_note">Only run installers you downloaded from this page. Illustration of the steps; your Windows screen may look slightly different.</p>
   </div>
 </section>
 
@@ -608,6 +747,13 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
     w4_h:"اضغط «تثبيت»", w4_p:"يفتح FileSweep تلقائيًا. وأول فحص لك مجاني.",
     walk_note:"شغّل فقط المثبّتات التي نزّلتها من هذه الصفحة. الصور توضيحية للخطوات، وقد تبدو شاشة Windows عندك مختلفة قليلًا.",
     walk_a1:"قائمة تنزيلات المتصفح تُظهر الملف FileSweep-Setup.exe", walk_a2:"شاشة «قام Windows بحماية جهاز الكمبيوتر» مع تمييز رابط «مزيد من المعلومات»", walk_a3:"شاشة SmartScreen مع تمييز زر «تشغيل على أي حال»", walk_a4:"نافذة تثبيت FileSweep مع تمييز زر «تثبيت»",
+    hint_ins:"قد يعرض Windows شاشة زرقاء في أول مرة. شاهد ما الذي تضغطه.", a2_see:"شاهد شرح التثبيت",
+    ws_dl:"التنزيلات", ws_done:"اكتمل التنزيل", ws_open:"فتح الملف",
+    ws_ss_h:"قام Windows بحماية جهاز الكمبيوتر", ws_ss_p:"منع Microsoft Defender SmartScreen تطبيقًا غير معروف من البدء. قد يعرّض تشغيل هذا التطبيق جهازك للخطر.",
+    ws_more:"مزيد من المعلومات", ws_dont:"عدم التشغيل", ws_run:"تشغيل على أي حال", ws_app:"التطبيق:", ws_pub:"الناشر: ناشر غير معروف",
+    ws_setup:"إعداد FileSweep", ws_ready:"جاهز لتثبيت FileSweep على جهازك.", ws_busy:"جارٍ تثبيت FileSweep...", ws_install:"تثبيت",
+    ws_scan_h:"جاهز للفحص", ws_scan_p:"اختر مجلدًا أو قرصًا كاملًا. الفحص مجاني.", ws_scan:"ابدأ الفحص",
+    w_pause:"إيقاف مؤقت", w_play:"تشغيل",
     fin_h:"كم غيغابايت تختبئ على جهازك؟", fin_p:"اعرف خلال دقائق. الفحص مجاني.",
     ft_copy:"© 2026 FileSweep. المدفوعات والتراخيص عبر Freemius.", ft_priv:"الخصوصية", ft_help:"الدعم"
   };
@@ -759,6 +905,79 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
   // a ?lang=ar or ?lang=en link wins over the saved choice and the browser language
   setLang(urlLang === "ar" || urlLang === "en" ? urlLang : (saved || ((navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "en")));
   refresh();
+
+  /* ---------------- animated install window ---------------- */
+  (() => {
+    const wp = document.getElementById("wplayer");
+    const mq = matchMedia("(prefers-reduced-motion: reduce)");
+    if (!wp) return;
+    const scr = wp.querySelector(".wscreen"), cur = wp.querySelector(".wcursor"), rip = wp.querySelector(".wripple");
+    const scenes = [...wp.querySelectorAll(".wscene")], tabs = [...wp.querySelectorAll(".wtab")], caps = [...wp.querySelectorAll(".wcaps p")];
+    const setup = wp.querySelector(".wsetup"), pauseBtn = wp.querySelector(".wpause"), bigBtn = wp.querySelector(".wbig");
+    const TARGET = [".wt-open", ".wt-more", ".wt-run", ".wt-install"];
+    let run = 0, step = 0, playing = false, userPaused = mq.matches, hover = false, visible = false, seen = false;
+    const sleep = (ms, t) => new Promise(r => setTimeout(r, ms)).then(() => { if (t !== run) throw 0; });
+    const show = i => scenes.forEach((s, k) => s.classList.toggle("on", k === i));
+    function setTab(i) {
+      tabs.forEach((b, k) => { b.classList.toggle("on", k === i); k === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"); });
+      caps.forEach((p, k) => p.classList.toggle("on", k === i));
+    }
+    function point(el) {
+      const a = scr.getBoundingClientRect(), b = el.getBoundingClientRect();
+      const x = b.left - a.left + b.width / 2, y = b.top - a.top + b.height / 2;
+      cur.style.transform = `translate(${x}px,${y}px)`;
+      return [x, y];
+    }
+    function reset(i) {
+      wp.querySelectorAll(".whl,.wpress").forEach(e => e.classList.remove("whl", "wpress"));
+      setup.classList.remove("installing"); show(i); setTab(i);
+    }
+    async function doStep(i, t) {
+      step = i; reset(i);
+      await sleep(900, t);
+      const el = wp.querySelector(TARGET[i]);
+      const [x, y] = point(el);
+      await sleep(1000, t);
+      el.classList.add("whl", "wpress");
+      rip.style.setProperty("--x", x + "px"); rip.style.setProperty("--y", y + "px");
+      rip.classList.remove("go"); void rip.offsetWidth; rip.classList.add("go");
+      await sleep(260, t); el.classList.remove("wpress");
+      await sleep(i === 3 ? 300 : 700, t);
+      if (i === 3) {
+        setup.classList.add("installing");
+        await sleep(2100, t);
+        show(4);
+        cur.style.transform = `translate(${scr.clientWidth * .78}px,${scr.clientHeight * .8}px)`;
+        await sleep(3200, t);
+      }
+    }
+    async function loop(from, t) { try { for (let i = from; ; i = (i + 1) % 4) await doStep(i, t); } catch (e) {} }
+    function freeze(i) { reset(i); const el = wp.querySelector(TARGET[i]); el.classList.add("whl"); point(el); }
+    function sync() {
+      const go = visible && !userPaused && !hover && !document.hidden;
+      wp.classList.toggle("paused", userPaused); pauseBtn.setAttribute("aria-pressed", userPaused);
+      if (go && !playing) { playing = true; loop(step, ++run); }
+      else if (!go && playing) { playing = false; run++; }
+    }
+    tabs.forEach((b, k) => b.addEventListener("click", () => {
+      step = k; if (playing) { playing = false; run++; }
+      sync(); if (!playing) freeze(k);
+    }));
+    function toggle() { userPaused = !userPaused; if (!userPaused) visible = true; sync(); if (userPaused) freeze(step); }
+    pauseBtn.addEventListener("click", toggle);
+    bigBtn.addEventListener("click", toggle);
+    // hover pause for a mouse only (a tap on a phone never sends "leave")
+    scr.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hover = true; sync(); } });
+    scr.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { hover = false; sync(); } });
+    document.addEventListener("visibilitychange", sync);
+    // reduced motion: start paused with a Play button instead of hiding the animation
+    if (mq.matches) freeze(0);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) seen = true; sync(); }, { threshold: .2 }).observe(scr);
+      // inside embedded previews the observer can stay silent; start anyway
+      setTimeout(() => { if (!seen) { visible = true; sync(); } }, 1500);
+    } else { visible = true; sync(); }
+  })();
 })();
 </script>
 </body>
