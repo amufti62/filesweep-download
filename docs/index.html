@@ -121,6 +121,8 @@ html[lang="ar"] .hero h1{line-height:1.25;letter-spacing:0}
 
 /* ---------- sections ---------- */
 section{padding:96px 0}
+main>section+section{border-top:1px solid var(--line)}
+.walk+section{border-top:0}
 h2{font:800 clamp(2rem,3.6vw,3rem)/1.05 var(--display);letter-spacing:-.03em;margin:0 0 16px;text-wrap:balance}
 html[lang="ar"] h2{line-height:1.3;letter-spacing:0}
 .intro-text{color:var(--muted);font-size:1.15rem;max-width:40em;margin:0 0 48px}
@@ -212,20 +214,22 @@ html[dir="rtl"] .faq summary{padding:18px 0 18px 40px}
 .fine-ins{margin-top:6px}
 .fine-ins a{color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.mailme{margin:26px 0 0;padding:22px 0 0;border-top:1px solid var(--line);max-width:440px}
-.mailme[hidden]{display:none}
-.mailme-h{display:flex;align-items:flex-start;gap:.55em;margin:0 0 12px;font-size:1rem;font-weight:700;color:var(--ink)}
-.mailme-h svg{flex:0 0 auto;width:20px;height:20px;margin-top:.12em;color:var(--violet)}
-.mailme-row{display:flex;align-items:center;gap:6px;padding:5px;background:var(--white);border:1.5px solid var(--line);border-radius:var(--r-btn);transition:border-color .15s}
+.mailband{padding:72px 0}
+.mailband[hidden]{display:none}
+.mailme{max-width:560px;margin-inline:auto;text-align:center}
+.mailme-h{display:flex;flex-direction:column;align-items:center;gap:12px;margin:0 0 20px;font:700 1.35rem/1.3 var(--display);color:var(--ink);text-wrap:balance}
+.mailme-h svg{flex:0 0 auto;width:24px;height:24px;padding:12px;box-sizing:content-box;border-radius:50%;background:#E9E4FF;color:var(--violet)}
+.mailme-row{display:flex;align-items:center;gap:6px;padding:5px;background:var(--white);border:1.5px solid #7E86AC;border-radius:var(--r-btn);transition:border-color .15s}
 .mailme-row:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,107,255,.15)}
 .mailme-row[hidden]{display:none}
 .mailme-row input[type=email]{flex:1 1 auto;min-width:0;padding:.7rem .75rem;font:inherit;font-size:1rem;color:var(--ink);background:transparent;border:0;outline:0}
 .mailme-row .btn{flex:0 0 auto;padding:.78rem 1.15rem;font-size:.95rem;box-shadow:0 3px 0 var(--gold-deep);white-space:nowrap}
-.mailme-note{margin:10px 0 0;font-size:.85rem;color:var(--muted)}
+.mailme-note{margin:12px 0 0;font-size:.9rem;color:var(--muted)}
+.mailme-row input[type=email]::placeholder{color:var(--muted);opacity:1}
 .mailme-note a{color:var(--muted)}
 .mailme-msg{margin:10px 0 0;font-size:.95rem;font-weight:700;color:var(--ink)}
 .mailme-msg:empty{display:none}
-@media (max-width:480px){.mailme-row{flex-direction:column;align-items:stretch;gap:10px;padding:0;background:none;border:0}.mailme-row:focus-within{box-shadow:none}.mailme-row input[type=email]{padding:.85rem .9rem;background:var(--white);border:1.5px solid var(--line);border-radius:var(--r-btn)}.mailme-row input[type=email]:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,107,255,.15)}.mailme-row .btn{justify-content:center;padding:.95rem 1.15rem;font-size:1rem}}
+@media (max-width:480px){.mailme-row{flex-direction:column;align-items:stretch;gap:10px;padding:0;background:none;border:0}.mailme-row:focus-within{box-shadow:none}.mailme-row input[type=email]{padding:.85rem .9rem;background:var(--white);border:1.5px solid #7E86AC;border-radius:var(--r-btn)}.mailme-row input[type=email]:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,107,255,.15)}.mailme-row .btn{justify-content:center;padding:.95rem 1.15rem;font-size:1rem}.mailband{padding:56px 0}}
 .wplayer{display:none;max-width:860px;margin:34px auto 0}
 .js .wplayer{display:block}.js .walk-grid{display:none}
 .wstage{position:relative}
@@ -317,7 +321,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
 
 
 /* ---------- real app shot ---------- */
-.shot{padding:24px 0 8px}
+.shot{padding:64px 0 8px}
 .shot+section{margin-top:72px}
 .shot h2{max-width:16em}
 .frame{margin:0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(18,21,72,.55),0 2px 0 rgba(18,21,72,.04)}
@@ -426,18 +430,6 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
       </div>
       <p class="fine" data-i18n="fine">Free Space Check: no account, no card. For Windows 10 and 11, about 10 MB.</p>
       <p class="fine fine-ins"><a href="#install" data-i18n="hint_ins">Windows may show a blue screen the first time. See what to click.</a></p>
-      <!-- "Email me the link" signup. Off until SIGNUP_ON is true in the script below. Preview with ?signup=1 -->
-      <form class="mailme" id="mailme" hidden action="https://assets.mailerlite.com/jsonp/2837434/forms/205638791013074280/subscribe" method="post" target="_blank" novalidate>
-        <p class="mailme-h"><svg aria-hidden="true"><use href="#i-mail"/></svg><span id="mailme_h" data-i18n="mm_h">Not on your PC right now? Get the download link by email.</span></p>
-        <div class="mailme-row">
-          <label class="sr" for="mm_email" data-i18n="mm_label">Your email</label>
-          <input id="mm_email" type="email" name="fields[email]" required autocomplete="email" inputmode="email" placeholder="you@example.com" dir="ltr" aria-describedby="mailme_h mm_note">
-          <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
-          <button class="btn btn-gold" type="submit" data-i18n="mm_btn">Email me the link</button>
-        </div>
-        <p class="mailme-note" id="mm_note"><span data-i18n="mm_note">We'll send the link and a few short setup tips. Unsubscribe anytime.</span> <a href="privacy.html" data-i18n="mm_priv">Privacy</a></p>
-        <p class="mailme-msg" id="mm_msg" role="status" aria-live="polite"></p>
-      </form>
     </div>
 
     <div>
@@ -472,6 +464,23 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
       </div>
       <div class="legend"><span><i style="background:var(--gold)"></i><span data-i18n="lg_copy">Copy FileSweep found</span></span><span><i style="background:var(--aqua)"></i><span data-i18n="lg_orig">Original, always kept</span></span></div>
     </div>
+  </div>
+</section>
+
+<!-- "Email me the link" signup band. Off until SIGNUP_ON is true in the script below. Preview with ?signup=1 -->
+<section class="mailband" id="mailband" hidden aria-labelledby="mailme_h">
+  <div class="wrap">
+    <form class="mailme" id="mailme" action="https://assets.mailerlite.com/jsonp/2837434/forms/205638791013074280/subscribe" method="post" target="_blank" novalidate>
+      <p class="mailme-h"><svg aria-hidden="true"><use href="#i-mail"/></svg><span id="mailme_h" data-i18n="mm_h">Not on your PC right now? Get the download link by email.</span></p>
+      <div class="mailme-row">
+        <label class="sr" for="mm_email" data-i18n="mm_label">Your email</label>
+        <input id="mm_email" type="email" name="fields[email]" required autocomplete="email" inputmode="email" placeholder="you@example.com" dir="ltr" aria-describedby="mailme_h mm_note">
+        <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+        <button class="btn btn-gold" type="submit" data-i18n="mm_btn">Email me the link</button>
+      </div>
+      <p class="mailme-note" id="mm_note"><span data-i18n="mm_note">We'll send the link and a few short setup tips. Unsubscribe anytime.</span> <a href="privacy.html" data-i18n="mm_priv">Privacy</a></p>
+      <p class="mailme-msg" id="mm_msg" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 
@@ -843,9 +852,9 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
   /* ---------------- "email me the link" signup ---------------- */
   // Switch the form on for everyone by changing false to true. ?signup=1 shows it for a preview.
   const SIGNUP_ON = false;
-  const mm = document.getElementById("mailme");
-  if (mm && (SIGNUP_ON || params.get("signup") === "1")) {
-    mm.hidden = false;
+  const mm = document.getElementById("mailme"), mmBand = document.getElementById("mailband");
+  if (mm && mmBand && (SIGNUP_ON || params.get("signup") === "1")) {
+    mmBand.hidden = false;
     const mmMsg = document.getElementById("mm_msg"), mmEmail = document.getElementById("mm_email");
     const MM_EN = { mm_ok:"Done. Open your inbox and tap the confirm button, then the link arrives.", mm_bad:"Please enter a valid email.", mm_err:"That didn't go through. Please try again in a moment." };
     const say = k => { mmMsg.textContent = (lang === "ar" ? AR : MM_EN)[k]; };
