@@ -7,11 +7,14 @@
 <meta name="description" content="Free Space Check: see how much space duplicate files take on your Windows PC. FileSweep shows which copies are safe to remove and moves them to the Recycle Bin.">
 <meta property="og:title" content="FileSweep — duplicate file cleaner for Windows">
 <meta property="og:description" content="See how much space duplicate files take on your PC, free, in minutes. Then clean the copies safely into the Recycle Bin.">
-<meta property="og:image" content="https://amufti62.github.io/filesweep-download/img/app.jpg">
-<meta property="og:url" content="https://amufti62.github.io/filesweep-download/">
+<meta property="og:image" content="https://filesweep.app/img/app.jpg">
+<meta property="og:url" content="https://filesweep.app/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://amufti62.github.io/filesweep-download/">
+<link rel="canonical" href="https://filesweep.app/">
+<link rel="alternate" hreflang="en" href="https://filesweep.app/">
+<link rel="alternate" hreflang="ar" href="https://filesweep.app/?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://filesweep.app/">
 <meta name="google-site-verification" content="e0inB4dIjauZONv7UYbgJ_Np-ZJEGTp9eY4ZPs0Dw1E">
 <meta name="google-site-verification" content="UZyc1rKxHDWvVgdiv0LbaMDdMWzUY3a9YvIi5Pl0edM">
 <link rel="icon" href="img/favicon.png">
@@ -361,6 +364,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
   .btn,.bin-ico{transition:none}
 }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "FileSweep", "url": "https://filesweep.app/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is FileSweep really free?", "acceptedAnswer": {"@type": "Answer", "text": "The Free Space Check is free with no time limit. You can see every duplicate, read why each one is safe to remove, and remove 10 files to try it. Unlimited cleaning is a one-time payment of $14.99 for 1 PC or $24.99 for 3 PCs."}}, {"@type": "Question", "name": "Windows says \"Windows protected your PC\". Is that a problem?", "acceptedAnswer": {"@type": "Answer", "text": "No. Windows shows this message for apps it has not seen often yet. FileSweep is new, so you may see it once while installing. 1. Click \"More info\". 2. Click \"Run anyway\". 3. Click \"Install\". FileSweep opens by itself."}}, {"@type": "Question", "name": "Can FileSweep delete something important?", "acceptedAnswer": {"@type": "Answer", "text": "It is built not to. It only lists files whose contents are identical, always keeps the original, keeps Windows and program folders out of reach, and moves copies to the Recycle Bin, so you can restore anything."}}, {"@type": "Question", "name": "What happens after I buy? How do I activate Pro?", "acceptedAnswer": {"@type": "Answer", "text": "1. Pick Pro for 1 PC or 3 PCs and pay once at the secure Freemius checkout. 2. Your license key arrives by email right after payment. 3. In FileSweep, click License, paste the key, then click Activate. If you copied the key first, FileSweep fills it in for you."}}, {"@type": "Question", "name": "I have a new PC. Do I need to buy again?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the old PC open License and choose \"Deactivate this PC\", then activate the same key on the new one."}}, {"@type": "Question", "name": "Does it need the internet?", "acceptedAnswer": {"@type": "Answer", "text": "Scanning and cleaning work offline. After you buy, FileSweep checks your license about once a day, and keeps working for 14 days without internet."}}, {"@type": "Question", "name": "What if it is not for me?", "acceptedAnswer": {"@type": "Answer", "text": "If FileSweep doesn't free space you're happy with, or it just isn't for you, email us within 14 days and get every dollar back. No questions asked. The license stops working after a refund."}}, {"@type": "Question", "name": "How do I get help?", "acceptedAnswer": {"@type": "Answer", "text": "Email us at filesweep.help@gmail.com ."}}]}</script>
 <!-- Google Analytics 4: counts visits and Download / Buy clicks. -->
 <script>
@@ -544,7 +548,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
       <div class="wstage">
       <div class="wscreen" aria-hidden="true">
         <div class="wscene wbrowser on">
-          <div class="wtbar"><span class="wdots3"><i></i><i></i><i></i></span><span class="wurl">amufti62.github.io/filesweep-download</span></div>
+          <div class="wtbar"><span class="wdots3"><i></i><i></i><i></i></span><span class="wurl">filesweep.app</span></div>
           <div class="wpage"><i></i><i></i><i></i></div>
           <div class="wflyout">
             <b data-i18n="ws_dl">Downloads</b>
@@ -969,6 +973,11 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
   hint.style.left = "50%"; hint.style.top = "46%"; hint.style.transform = "translate(-50%,-50%)";
   let saved = null; try { saved = localStorage.getItem("fs-lang"); } catch (e) {}
   // a ?lang=ar or ?lang=en link wins over the saved choice and the browser language
+  // the Arabic version (?lang=ar) is its own canonical URL, so it pairs with the hreflang tags in the head
+  if (urlLang === "ar") {
+    document.querySelector('link[rel="canonical"]').href = "https://filesweep.app/?lang=ar";
+    document.querySelector('meta[property="og:url"]').content = "https://filesweep.app/?lang=ar";
+  }
   setLang(urlLang === "ar" || urlLang === "en" ? urlLang : (saved || ((navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "en")));
   refresh();
 
