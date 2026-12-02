@@ -376,7 +376,16 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
   gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
     region: ["GB","AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","CH"] });
   gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
-  if (/^G-[A-Z0-9]+$/.test(window.GA_ID) && window.GA_ID !== "G-XXXXXXXXXX") {
+  // Our own visits are not counted: automated/headless browsers (navigator.webdriver), and anyone who
+  // opened the site once with ?internal=1 on that device (?internal=0 turns counting back on).
+  window.fsInternal = !!navigator.webdriver;
+  try {
+    const q = new URLSearchParams(location.search).get("internal");
+    if (q === "1") localStorage.setItem("fs_internal", "1");
+    if (q === "0") localStorage.removeItem("fs_internal");
+    if (localStorage.getItem("fs_internal") === "1") window.fsInternal = true;
+  } catch (e) {}
+  if (/^G-[A-Z0-9]+$/.test(window.GA_ID) && window.GA_ID !== "G-XXXXXXXXXX" && !window.fsInternal) {
     const s = document.createElement("script");
     s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + window.GA_ID;
     document.head.appendChild(s);
@@ -843,7 +852,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
     });
   }
   function track(name, data) {
-    if (typeof gtag !== "function") return;
+    if (typeof gtag !== "function" || window.fsInternal) return;
     gtag("event", name, Object.assign({ page_language: lang, campaign: params.get("utm_campaign") || "(none)" }, data));
   }
   document.addEventListener("click", e => {
