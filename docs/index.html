@@ -471,8 +471,8 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
   </div>
 </section>
 
-<!-- "Email me the link" signup band. Off until SIGNUP_ON is true in the script below. Preview with ?signup=1 -->
-<section class="mailband" id="mailband" hidden aria-labelledby="mailme_h">
+<!-- "Email me the link" signup band (live). -->
+<section class="mailband" id="mailband" aria-labelledby="mailme_h">
   <div class="wrap">
     <form class="mailme" id="mailme" action="https://assets.mailerlite.com/jsonp/2837434/forms/205638791013074280/subscribe" method="post" target="_blank" novalidate>
       <p class="mailme-h"><svg aria-hidden="true"><use href="#i-mail"/></svg><span id="mailme_h" data-i18n="mm_h">Not on your PC right now? Get the download link by email.</span></p>
@@ -855,7 +855,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
 
   /* ---------------- "email me the link" signup ---------------- */
   // Switch the form on for everyone by changing false to true. ?signup=1 shows it for a preview.
-  const SIGNUP_ON = false;
+  const SIGNUP_ON = true;
   const mm = document.getElementById("mailme"), mmBand = document.getElementById("mailband");
   if (mm && mmBand && (SIGNUP_ON || params.get("signup") === "1")) {
     mmBand.hidden = false;
