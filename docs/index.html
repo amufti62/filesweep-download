@@ -815,7 +815,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
     ft_copy:"© 2026 FileSweep. المدفوعات والتراخيص عبر Freemius.", ft_priv:"الخصوصية", ft_help:"الدعم",
     mm_h:"لست على جهازك الآن؟ أرسل رابط التنزيل إلى بريدك.", mm_label:"بريدك الإلكتروني", mm_btn:"أرسل لي الرابط",
     mm_note:"سنرسل لك الرابط وبعض نصائح الإعداد القصيرة. يمكنك إلغاء الاشتراك في أي وقت.", mm_priv:"الخصوصية",
-    mm_ok:"تم. افتح بريدك واضغط زر التأكيد، ثم يصلك الرابط.", mm_bad:"اكتب بريدًا إلكترونيًا صحيحًا.", mm_err:"لم يتم الإرسال. حاول مرة أخرى بعد قليل."
+    mm_ok:"تم. الرابط في طريقه إلى بريدك الآن. إذا لم تجده، تفقّد مجلد الرسائل غير المرغوب فيها.", mm_bad:"اكتب بريدًا إلكترونيًا صحيحًا.", mm_err:"لم يتم الإرسال. حاول مرة أخرى بعد قليل."
   };
   const EN = {};
   document.querySelectorAll("[data-i18n-aria]").forEach(el => { EN[el.dataset.i18nAria] = el.getAttribute("aria-label"); });
@@ -869,7 +869,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
   if (mm && mmBand && (SIGNUP_ON || params.get("signup") === "1")) {
     mmBand.hidden = false;
     const mmMsg = document.getElementById("mm_msg"), mmEmail = document.getElementById("mm_email");
-    const MM_EN = { mm_ok:"Done. Open your inbox and tap the confirm button, then the link arrives.", mm_bad:"Please enter a valid email.", mm_err:"That didn't go through. Please try again in a moment." };
+    const MM_EN = { mm_ok:"Done. The download link is on its way to your inbox. If you don't see it, check your spam folder.", mm_bad:"Please enter a valid email.", mm_err:"That didn't go through. Please try again in a moment." };
     const say = k => { mmMsg.textContent = (lang === "ar" ? AR : MM_EN)[k]; };
     mm.addEventListener("submit", e => {
       e.preventDefault();
