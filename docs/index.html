@@ -36,7 +36,7 @@
 html[lang="ar"]{--display:"PlexAr",system-ui,sans-serif; --body:"PlexAr",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+body{margin:0;overflow-x:hidden;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
 img,svg{display:block}
 a{color:var(--violet)}
 :focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
@@ -488,7 +488,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
       <div class="mailme-row">
         <label class="sr" for="mm_email" data-i18n="mm_label">Your email</label>
         <input id="mm_email" type="email" name="fields[email]" required autocomplete="email" inputmode="email" placeholder="you@example.com" dir="ltr" aria-describedby="mailme_h mm_note">
-        <input type="text" name="mm_hp" id="mm_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+        <input type="text" name="mm_hp" id="mm_hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr" style="opacity:0"><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
         <button class="btn btn-gold" type="submit" data-i18n="mm_btn">Email me the link</button>
       </div>
       <p class="mailme-note" id="mm_note"><span data-i18n="mm_note">We'll send the link and a few short setup tips. Unsubscribe anytime.</span> <a href="privacy.html" data-i18n="mm_priv">Privacy</a></p>
