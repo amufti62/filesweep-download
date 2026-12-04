@@ -218,6 +218,10 @@ html[dir="rtl"] .faq summary{padding:18px 0 18px 40px}
 .fine-ins a{color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mailband{padding:72px 0}
+.phonebar{display:flex;align-items:center;gap:10px;margin:0 0 22px;padding:12px 14px;border-radius:14px;background:#E9E4FF;color:var(--ink);font-weight:700;font-size:.98rem;line-height:1.35;text-decoration:none;border:1px solid #CFC6FF}
+.phonebar[hidden]{display:none}
+.phonebar svg{flex:0 0 auto;width:22px;height:22px;color:var(--violet)}
+.phonebar b{margin-inline-start:auto;font-size:1.2rem;color:var(--violet)}
 .mailband[hidden]{display:none}
 .mailme{max-width:560px;margin-inline:auto;text-align:center}
 .mailme-h{display:flex;flex-direction:column;align-items:center;gap:12px;margin:0 0 20px;font:700 1.35rem/1.3 var(--display);color:var(--ink);text-wrap:balance}
@@ -435,6 +439,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
 <section class="hero">
   <div class="wrap">
     <div>
+      <a class="phonebar" id="phonebar" href="#mailband" hidden><svg aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="pb">On your phone? FileSweep runs on Windows PCs. Get the link by email and open it on your PC.</span><b aria-hidden="true">↓</b></a>
       <h1 data-i18n="h1">See how much space duplicate files take on your PC. Free, in minutes.</h1>
       <p class="lead" data-i18n="lead">Start with the Free Space Check. FileSweep finds exact copies on your Windows PC, tells you in plain words which ones are safe to remove, and moves them to the Recycle Bin. You only pay if you want it to clean.</p>
       <div class="cta-row">
@@ -813,6 +818,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
     w_pause:"إيقاف مؤقت", w_play:"تشغيل",
     fin_h:"كم غيغابايت تختبئ على جهازك؟", fin_p:"اعرف خلال دقائق مع فحص المساحة المجاني.",
     ft_copy:"© 2026 FileSweep. المدفوعات والتراخيص عبر Freemius.", ft_priv:"الخصوصية", ft_help:"الدعم",
+    pb:"على جوالك؟ البرنامج يعمل على أجهزة ويندوز. نرسل لك الرابط على بريدك وتفتحه من جهازك.",
     mm_h:"لست على جهازك الآن؟ أرسل رابط التنزيل إلى بريدك.", mm_label:"بريدك الإلكتروني", mm_btn:"أرسل لي الرابط",
     mm_note:"سنرسل لك الرابط وبعض نصائح الإعداد القصيرة. يمكنك إلغاء الاشتراك في أي وقت.", mm_priv:"الخصوصية",
     mm_ok:"تم. الرابط في طريقه إلى بريدك الآن. إذا لم تجده، تفقّد مجلد الرسائل غير المرغوب فيها.", mm_bad:"اكتب بريدًا إلكترونيًا صحيحًا.", mm_err:"لم يتم الإرسال. حاول مرة أخرى بعد قليل."
@@ -868,6 +874,18 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
   const mm = document.getElementById("mailme"), mmBand = document.getElementById("mailband");
   if (mm && mmBand && (SIGNUP_ON || params.get("signup") === "1")) {
     mmBand.hidden = false;
+    // Phones can't run FileSweep: show a short note at the top that jumps to this form.
+    const pb = document.getElementById("phonebar");
+    const isPhone = window.matchMedia && matchMedia("(hover: none) and (pointer: coarse)").matches && !/Windows NT/i.test(navigator.userAgent);
+    if (pb && isPhone) {
+      pb.hidden = false;
+      pb.addEventListener("click", e => {
+        e.preventDefault();
+        mmBand.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => { try { document.getElementById("mm_email").focus({ preventScroll: true }); } catch (err) {} }, 600);
+        track("phone_banner_click", {});
+      });
+    }
     const mmMsg = document.getElementById("mm_msg"), mmEmail = document.getElementById("mm_email");
     const MM_EN = { mm_ok:"Done. The download link is on its way to your inbox. If you don't see it, check your spam folder.", mm_bad:"Please enter a valid email.", mm_err:"That didn't go through. Please try again in a moment." };
     const say = k => { mmMsg.textContent = (lang === "ar" ? AR : MM_EN)[k]; };
