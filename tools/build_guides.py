@@ -121,8 +121,8 @@ PAGES.append({"slug":"find-duplicate-files-windows-11", "kind":"howto",
 <p>Each group of lines is a set of identical files. Keep one in each group and delete the others by hand in File Explorer.</p>
 <p class="muted">Limits: it reads every byte of every file, so a large folder can take a long time. It shows no sizes, does not say which file is the original, and deleting is all manual.</p>
 
-<h2>Way 3: A duplicate finder app (free scan)</h2>
-<p>A dedicated app does the same content check as the PowerShell command, but shows the results in a list, sorted by how much space each copy wastes, and lets you remove copies in one step.</p>
+<h2>Way 3: FileSweep's free scan (easiest)</h2>
+<p>FileSweep does the same content check as the PowerShell command, but shows the results in a list, sorted by how much space each copy wastes, and lets you remove copies in one step. You can scan one folder or an entire drive.</p>
 <p>There are good free options, such as <strong>dupeGuru</strong> and <strong>Czkawka</strong>, which are open source and have many settings. We compare them honestly in <a href="/best-duplicate-file-finder-windows/">our duplicate finder comparison</a>.</p>
 <p><strong>FileSweep</strong> (our app) is made for people who want it simple and safe:</p>
 <ul>
@@ -134,12 +134,15 @@ PAGES.append({"slug":"find-duplicate-files-windows-11", "kind":"howto",
 
 <h2>Which way should you use?</h2>
 <div class="tw"><table>
-<tr><th></th><th>File Explorer</th><th>PowerShell</th><th>Duplicate finder app</th></tr>
-<tr><td>Cost</td><td>Free</td><td>Free</td><td>Free scan (some apps fully free)</td></tr>
+<tr><th></th><th>File Explorer</th><th>PowerShell</th><th>FileSweep</th></tr>
+<tr><td>Cost</td><td>Free</td><td>Free</td><td>Free Space Check is free; unlimited cleaning $14.99 once</td></tr>
 <tr><td>Finds copies with different names</td><td>No</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Shows wasted space</td><td>By hand</td><td>No</td><td>Yes</td></tr>
+<tr><td>Shows wasted space</td><td>By hand</td><td>No</td><td>Yes, for every copy</td></tr>
+<tr><td>Says which file is the original</td><td>No</td><td>No</td><td>Yes, in plain words</td></tr>
+<tr><td>Keeps Windows and program folders safe</td><td>No</td><td>No</td><td>Yes, always</td></tr>
+<tr><td>Removing copies</td><td>One by one, by hand</td><td>One by one, by hand</td><td>In one step, to the Recycle Bin</td></tr>
 <tr><td>Easy for non-technical users</td><td>Yes</td><td>No</td><td>Yes</td></tr>
-<tr><td>Best for</td><td>One small folder</td><td>Technical users</td><td>Whole folders or drives</td></tr>
+<tr><td>Best for</td><td>One small folder</td><td>Technical users</td><td>Whole folders or an entire drive</td></tr>
 </table></div>
 
 <h2>Where duplicates usually hide</h2>
@@ -193,8 +196,8 @@ PAGES.append({"slug":"find-duplicate-files-windows-11", "kind":"howto",
 <p>كل مجموعة أسطر هي ملفات متطابقة. احتفظ بواحد من كل مجموعة واحذف الباقي يدويًا من مستكشف الملفات.</p>
 <p class="muted">حدودها: يقرأ كل ملف بالكامل، فقد يأخذ وقتًا طويلًا مع المجلدات الكبيرة. لا يعرض الأحجام ولا يحدد الملف الأصلي، والحذف كله يدوي.</p>
 
-<h2>الطريقة 3: تطبيق للبحث عن المكررات (فحص مجاني)</h2>
-<p>التطبيق المخصص يقوم بنفس فحص المحتوى الذي يقوم به أمر PowerShell، لكنه يعرض النتائج في قائمة مرتبة حسب المساحة المهدرة، ويحذف النسخ بخطوة واحدة.</p>
+<h2>الطريقة 3: فحص FileSweep المجاني (الأسهل)</h2>
+<p>FileSweep يقوم بنفس فحص المحتوى الذي يقوم به أمر PowerShell، لكنه يعرض النتائج في قائمة مرتبة حسب المساحة المهدرة، ويحذف النسخ بخطوة واحدة. يمكنك فحص مجلد واحد أو قرص كامل.</p>
 <p>توجد خيارات مجانية جيدة مثل <strong>dupeGuru</strong> و<strong>Czkawka</strong>، وهي مفتوحة المصدر وفيها إعدادات كثيرة. قارنّاها بإنصاف في <a href="/ar/best-duplicate-file-finder-windows/">مقارنة برامج البحث عن الملفات المكررة</a>.</p>
 <p><strong>FileSweep</strong> (تطبيقنا) مصمم لمن يريد البساطة والأمان:</p>
 <ul>
@@ -206,10 +209,13 @@ PAGES.append({"slug":"find-duplicate-files-windows-11", "kind":"howto",
 
 <h2>أي طريقة تناسبك؟</h2>
 <div class="tw"><table>
-<tr><th></th><th>مستكشف الملفات</th><th>PowerShell</th><th>تطبيق مخصص</th></tr>
-<tr><td>التكلفة</td><td>مجاني</td><td>مجاني</td><td>فحص مجاني (وبعضها مجاني بالكامل)</td></tr>
+<tr><th></th><th>مستكشف الملفات</th><th>PowerShell</th><th>FileSweep</th></tr>
+<tr><td>التكلفة</td><td>مجاني</td><td>مجاني</td><td>فحص المساحة مجاني؛ التنظيف غير المحدود 14.99 دولار مرة واحدة</td></tr>
 <tr><td>يجد النسخ ذات الأسماء المختلفة</td><td>لا</td><td>نعم</td><td>نعم</td></tr>
-<tr><td>يعرض المساحة المهدرة</td><td>يدويًا</td><td>لا</td><td>نعم</td></tr>
+<tr><td>يعرض المساحة المهدرة</td><td>يدويًا</td><td>لا</td><td>نعم، لكل نسخة</td></tr>
+<tr><td>يحدد الملف الأصلي</td><td>لا</td><td>لا</td><td>نعم، بكلمات بسيطة</td></tr>
+<tr><td>يحمي مجلدات ويندوز والبرامج</td><td>لا</td><td>لا</td><td>نعم، دائمًا</td></tr>
+<tr><td>حذف النسخ</td><td>واحدًا واحدًا يدويًا</td><td>واحدًا واحدًا يدويًا</td><td>بخطوة واحدة إلى سلة المحذوفات</td></tr>
 <tr><td>سهل لغير التقنيين</td><td>نعم</td><td>لا</td><td>نعم</td></tr>
 <tr><td>الأنسب لـ</td><td>مجلد صغير واحد</td><td>المستخدم التقني</td><td>مجلدات كاملة أو قرص كامل</td></tr>
 </table></div>
@@ -364,12 +370,13 @@ PAGES.append({"slug":"dupeguru-alternative", "kind":"article",
 
 <h2>Quick comparison</h2>
 <div class="tw"><table>
-<tr><th></th><th>dupeGuru</th><th>Czkawka</th><th>AllDup</th><th>FileSweep</th></tr>
-<tr><td>Price</td><td>Free</td><td>Free</td><td>Free</td><td>Free scan, $14.99 once to clean</td></tr>
-<tr><td>Similar photos</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
-<tr><td>Plain-language reasons</td><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
-<tr><td>System folders protected</td><td>You choose</td><td>You choose</td><td>You choose</td><td>Always</td></tr>
-<tr><td>Best for</td><td>Open-source fans</td><td>Power users</td><td>Power users</td><td>Non-technical users</td></tr>
+<tr><th></th><th>FileSweep</th><th>dupeGuru</th><th>Czkawka</th><th>AllDup</th></tr>
+<tr><td>Price</td><td>Free scan, $14.99 once to clean</td><td>Free</td><td>Free</td><td>Free</td></tr>
+<tr><td>Plain-language reasons</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td>System folders protected</td><td>Always</td><td>You choose</td><td>You choose</td><td>You choose</td></tr>
+<tr><td>Removed copies go to Recycle Bin</td><td>Always</td><td>Your choice</td><td>Your choice</td><td>Your choice</td></tr>
+<tr><td>Similar photos</td><td>No, exact copies only</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Best for</td><td>Non-technical users</td><td>Open-source fans</td><td>Power users</td><td>Power users</td></tr>
 </table></div>
 <p class="muted">Checked December 2026. See the full <a href="/best-duplicate-file-finder-windows/">comparison of duplicate finders for Windows</a>.</p>
 
@@ -401,12 +408,13 @@ PAGES.append({"slug":"dupeguru-alternative", "kind":"article",
 
 <h2>مقارنة سريعة</h2>
 <div class="tw"><table>
-<tr><th></th><th>dupeGuru</th><th>Czkawka</th><th>AllDup</th><th>FileSweep</th></tr>
-<tr><td>السعر</td><td>مجاني</td><td>مجاني</td><td>مجاني</td><td>فحص مجاني، 14.99 دولار مرة واحدة للتنظيف</td></tr>
-<tr><td>الصور المتشابهة</td><td>نعم</td><td>نعم</td><td>نعم</td><td>لا</td></tr>
-<tr><td>شرح بكلمات بسيطة</td><td>لا</td><td>لا</td><td>لا</td><td>نعم</td></tr>
-<tr><td>حماية مجلدات النظام</td><td>أنت تختار</td><td>أنت تختار</td><td>أنت تختار</td><td>دائمًا</td></tr>
-<tr><td>الأنسب لـ</td><td>محبي المصادر المفتوحة</td><td>المحترفين</td><td>المحترفين</td><td>غير التقنيين</td></tr>
+<tr><th></th><th>FileSweep</th><th>dupeGuru</th><th>Czkawka</th><th>AllDup</th></tr>
+<tr><td>السعر</td><td>فحص مجاني، 14.99 دولار مرة واحدة للتنظيف</td><td>مجاني</td><td>مجاني</td><td>مجاني</td></tr>
+<tr><td>شرح بكلمات بسيطة</td><td>نعم</td><td>لا</td><td>لا</td><td>لا</td></tr>
+<tr><td>حماية مجلدات النظام</td><td>دائمًا</td><td>أنت تختار</td><td>أنت تختار</td><td>أنت تختار</td></tr>
+<tr><td>النسخ المحذوفة تذهب لسلة المحذوفات</td><td>دائمًا</td><td>حسب اختيارك</td><td>حسب اختيارك</td><td>حسب اختيارك</td></tr>
+<tr><td>الصور المتشابهة</td><td>لا، النسخ المطابقة فقط</td><td>نعم</td><td>نعم</td><td>نعم</td></tr>
+<tr><td>الأنسب لـ</td><td>غير التقنيين</td><td>محبي المصادر المفتوحة</td><td>المحترفين</td><td>المحترفين</td></tr>
 </table></div>
 <p class="muted">تمت المراجعة في ديسمبر 2026. انظر <a href="/ar/best-duplicate-file-finder-windows/">المقارنة الكاملة لبرامج البحث عن المكررات</a>.</p>
 
