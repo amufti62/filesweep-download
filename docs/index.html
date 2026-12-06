@@ -748,6 +748,8 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
     <span data-i18n="ft_copy">© 2026 FileSweep. Payments and licenses by Freemius.</span>
     <nav aria-label="Footer">
       <a href="#pricing" data-i18n="nav_price">Pricing</a>
+      <a href="find-duplicate-files-windows-11/" id="guideLink" data-i18n="ft_guide">Windows 11 guide</a>
+      <a href="best-duplicate-file-finder-windows/" id="compareLink" data-i18n="ft_compare">Compare tools</a>
       <a href="privacy.html" data-i18n="ft_priv">Privacy</a>
       <a href="mailto:filesweep.help@gmail.com" data-i18n="ft_help">Support</a>
     </nav>
@@ -817,7 +819,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
     ws_scan_h:"جاهز للفحص", ws_scan_p:"اختر مجلدًا أو قرصًا كاملًا. الفحص مجاني.", ws_scan:"ابدأ الفحص",
     w_pause:"إيقاف مؤقت", w_play:"تشغيل",
     fin_h:"كم غيغابايت تختبئ على جهازك؟", fin_p:"اعرف خلال دقائق مع فحص المساحة المجاني.",
-    ft_copy:"© 2026 FileSweep. المدفوعات والتراخيص عبر Freemius.", ft_priv:"الخصوصية", ft_help:"الدعم",
+    ft_copy:"© 2026 FileSweep. المدفوعات والتراخيص عبر Freemius.", ft_priv:"الخصوصية", ft_guide:"دليل ويندوز 11", ft_compare:"مقارنة البرامج", ft_help:"الدعم",
     pb:"داخل الموقع من جوالك؟ البرنامج يعمل على أجهزة ويندوز. نرسل لك الرابط على بريدك وتفتحه من جهازك.",
     mm_h:"لست على جهازك الآن؟ أرسل رابط التنزيل إلى بريدك.", mm_label:"بريدك الإلكتروني", mm_btn:"أرسل لي الرابط",
     mm_note:"سنرسل لك الرابط وبعض نصائح الإعداد القصيرة. يمكنك إلغاء الاشتراك في أي وقت.", mm_priv:"الخصوصية",
@@ -840,6 +842,9 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
     document.querySelectorAll(".tile.dup").forEach(t => t.dataset.copy = extra.copy[l]);
     try { localStorage.setItem("fs-lang", l); } catch (e) {}
     updateLinks();
+    const pre = l === "ar" ? "ar/" : "";
+    document.getElementById("guideLink").href = pre + "find-duplicate-files-windows-11/";
+    document.getElementById("compareLink").href = pre + "best-duplicate-file-finder-windows/";
   }
   document.getElementById("lang").addEventListener("click", () => { setLang(lang === "ar" ? "en" : "ar"); keepLangInUrl(); });
 
