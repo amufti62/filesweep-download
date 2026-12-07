@@ -4,7 +4,7 @@ import json, os, html as H
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
 SITE = "https://filesweep.app"
-UPDATED = "2026-12-05"
+UPDATED = "2026-12-06"
 
 GA = r"""<script>
   window.GA_ID = "G-1YM7K8WKH2";
@@ -76,14 +76,14 @@ footer a{color:#565C82;margin-inline-end:14px}
 """
 
 T = {
- "en": {"dir":"ltr","home":"/","home_name":"Home","switch":"العربية","guides":"Guides","updated":"Updated 5 December 2026",
+ "en": {"dir":"ltr","home":"/","home_name":"Home","switch":"العربية","guides":"Guides","updated":"Updated 6 December 2026",
         "cta_t":"See how much space your duplicates take, free","cta_p":"FileSweep's Free Space Check scans a folder or a whole drive and shows every exact copy, with the reason it is safe to remove. No account, no card. Windows 10 and 11.",
         "cta_b":"Get FileSweep free","related":"More guides","priv":"Privacy","help":"Support","copy":"© 2026 FileSweep",
-        "disclose":"Written by the FileSweep team. We make FileSweep, so we have tried to be fair about the other tools too. Checked December 2026."},
- "ar": {"dir":"rtl","home":"/?lang=ar","home_name":"الرئيسية","switch":"English","guides":"أدلة","updated":"آخر تحديث: 5 ديسمبر 2026",
+        "disclose":"Written by the FileSweep team. Facts about other tools come from their own websites. Checked December 2026."},
+ "ar": {"dir":"rtl","home":"/?lang=ar","home_name":"الرئيسية","switch":"English","guides":"أدلة","updated":"آخر تحديث: 6 ديسمبر 2026",
         "cta_t":"اعرف كم من مساحة جهازك تأخذها الملفات المكررة، مجانًا","cta_p":"فحص المساحة المجاني في FileSweep يفحص مجلدًا أو قرصًا كاملًا ويعرض كل نسخة مطابقة مع سبب أمان حذفها. بدون حساب وبدون بطاقة. لويندوز 10 و11.",
         "cta_b":"حمّل FileSweep مجانًا","related":"أدلة أخرى","priv":"الخصوصية","help":"الدعم","copy":"© 2026 FileSweep",
-        "disclose":"كتبه فريق FileSweep. نحن من صنع FileSweep، لذلك حرصنا على الإنصاف عند الحديث عن الأدوات الأخرى. تمت المراجعة في ديسمبر 2026."},
+        "disclose":"كتبه فريق FileSweep. المعلومات عن البرامج الأخرى من مواقعها الرسمية. تمت المراجعة في ديسمبر 2026."},
 }
 
 PAGES = []
@@ -123,10 +123,10 @@ PAGES.append({"slug":"find-duplicate-files-windows-11", "kind":"howto",
 
 <h2>Way 3: FileSweep's free scan (easiest)</h2>
 <p>FileSweep does the same content check as the PowerShell command, but shows the results in a list, sorted by how much space each copy wastes, and lets you remove copies in one step. You can scan one folder or an entire drive.</p>
-<p>There are good free options, such as <strong>dupeGuru</strong> and <strong>Czkawka</strong>, which are open source and have many settings. We compare them honestly in <a href="/best-duplicate-file-finder-windows/">our duplicate finder comparison</a>.</p>
+<p>General duplicate finders show long lists of matching files and leave every decision to you. <a href="/best-duplicate-file-finder-windows/">See how they compare</a>.</p>
 <p><strong>FileSweep</strong> (our app) is made for people who want it simple and safe:</p>
 <ul>
-<li>The <strong>Free Space Check</strong> scans any folder or drive and shows how much space copies take, for free.</li>
+<li>The <strong>Free Space Check</strong> scans any folder or your entire drive and shows how much space copies take, for free.</li>
 <li>For every copy it explains in plain words why it is a copy and which file is the original.</li>
 <li>Windows and program folders are kept out of reach, and copies go to the Recycle Bin, never deleted for good.</li>
 <li>The free version removes 10 files so you can try it. Unlimited cleaning is a one-time $14.99.</li>
@@ -156,13 +156,13 @@ PAGES.append({"slug":"find-duplicate-files-windows-11", "kind":"howto",
 
 <h2>Common questions</h2>
 <h3>Does Windows 11 have a duplicate file finder?</h3>
-<p>No. Windows 11 has Storage Sense and Disk Cleanup, but neither looks for duplicate personal files. You need File Explorer search, PowerShell or a separate app.</p>
+<p>No. Windows 11 has Storage Sense and Disk Cleanup, but neither looks for duplicate personal files. You need File Explorer search, PowerShell or a separate app such as FileSweep, which has a free scan.</p>
 <h3>Is it safe to delete duplicate files?</h3>
 <p>It is safe to delete true copies of your own files (photos, videos, documents) as long as you keep one. Do not delete duplicates inside Windows or program folders. Deleting to the Recycle Bin first lets you undo a mistake.</p>
 <h3>Will deleting duplicates make my PC faster?</h3>
 <p>Usually not by itself. It frees disk space. A nearly full drive can cause problems with updates and new files, so the space helps, but duplicates are not a speed problem in themselves.</p>
 """,
- "faq":[("Does Windows 11 have a duplicate file finder?","No. Windows 11 has Storage Sense and Disk Cleanup, but neither looks for duplicate personal files. You need File Explorer search, PowerShell or a separate app."),
+ "faq":[("Does Windows 11 have a duplicate file finder?","No. Windows 11 has Storage Sense and Disk Cleanup, but neither looks for duplicate personal files. You need File Explorer search, PowerShell or a separate app such as FileSweep, which has a free scan."),
         ("Is it safe to delete duplicate files?","It is safe to delete true copies of your own files (photos, videos, documents) as long as you keep one. Do not delete duplicates inside Windows or program folders. Deleting to the Recycle Bin first lets you undo a mistake."),
         ("Will deleting duplicates make my PC faster?","Usually not by itself. It frees disk space. A nearly full drive can cause problems with updates and new files, so the space helps, but duplicates are not a speed problem in themselves.")]},
 "ar": {"title":"طريقة البحث عن الملفات المكررة وحذفها في ويندوز 11 (3 طرق مجانية)",
@@ -198,10 +198,10 @@ PAGES.append({"slug":"find-duplicate-files-windows-11", "kind":"howto",
 
 <h2>الطريقة 3: فحص FileSweep المجاني (الأسهل)</h2>
 <p>FileSweep يقوم بنفس فحص المحتوى الذي يقوم به أمر PowerShell، لكنه يعرض النتائج في قائمة مرتبة حسب المساحة المهدرة، ويحذف النسخ بخطوة واحدة. يمكنك فحص مجلد واحد أو قرص كامل.</p>
-<p>توجد خيارات مجانية جيدة مثل <strong>dupeGuru</strong> و<strong>Czkawka</strong>، وهي مفتوحة المصدر وفيها إعدادات كثيرة. قارنّاها بإنصاف في <a href="/ar/best-duplicate-file-finder-windows/">مقارنة برامج البحث عن الملفات المكررة</a>.</p>
+<p>برامج البحث العامة تعرض قوائم طويلة من الملفات المتطابقة وتترك كل قرار لك. <a href="/ar/best-duplicate-file-finder-windows/">شاهد المقارنة</a>.</p>
 <p><strong>FileSweep</strong> (تطبيقنا) مصمم لمن يريد البساطة والأمان:</p>
 <ul>
-<li><strong>فحص المساحة المجاني</strong> يفحص أي مجلد أو قرص ويعرض كم تأخذ النسخ من المساحة، مجانًا.</li>
+<li><strong>فحص المساحة المجاني</strong> يفحص أي مجلد أو القرص كاملًا ويعرض كم تأخذ النسخ من المساحة، مجانًا.</li>
 <li>لكل نسخة يشرح بكلمات بسيطة لماذا هي نسخة وأي ملف هو الأصلي.</li>
 <li>مجلدات ويندوز والبرامج بعيدة عن متناوله، والنسخ تذهب إلى سلة المحذوفات ولا تُحذف نهائيًا.</li>
 <li>النسخة المجانية تحذف 10 ملفات لتجربه. التنظيف غير المحدود بدفعة واحدة 14.99 دولار.</li>
@@ -231,195 +231,183 @@ PAGES.append({"slug":"find-duplicate-files-windows-11", "kind":"howto",
 
 <h2>أسئلة شائعة</h2>
 <h3>هل في ويندوز 11 أداة للبحث عن الملفات المكررة؟</h3>
-<p>لا. في ويندوز 11 «استشعار التخزين» و«تنظيف القرص»، لكن لا أحد منهما يبحث عن الملفات الشخصية المكررة. تحتاج إلى بحث مستكشف الملفات أو PowerShell أو تطبيق منفصل.</p>
+<p>لا. في ويندوز 11 «استشعار التخزين» و«تنظيف القرص»، لكن لا أحد منهما يبحث عن الملفات الشخصية المكررة. تحتاج إلى بحث مستكشف الملفات أو PowerShell أو تطبيق منفصل مثل FileSweep وفحصه مجاني.</p>
 <h3>هل حذف الملفات المكررة آمن؟</h3>
 <p>حذف النسخ الحقيقية من ملفاتك الشخصية (صور، فيديو، مستندات) آمن ما دمت تحتفظ بنسخة واحدة. لا تحذف المكررات داخل مجلدات ويندوز أو البرامج. الحذف إلى سلة المحذوفات أولًا يسمح لك بالتراجع عن الخطأ.</p>
 <h3>هل حذف المكررات يسرّع الكمبيوتر؟</h3>
 <p>غالبًا لا بحد ذاته. هو يوفّر مساحة على القرص. القرص الممتلئ تقريبًا قد يسبب مشاكل في التحديثات وحفظ الملفات الجديدة، فالمساحة مفيدة، لكن المكررات ليست سببًا للبطء بحد ذاتها.</p>
 """,
- "faq":[("هل في ويندوز 11 أداة للبحث عن الملفات المكررة؟","لا. في ويندوز 11 «استشعار التخزين» و«تنظيف القرص»، لكن لا أحد منهما يبحث عن الملفات الشخصية المكررة. تحتاج إلى بحث مستكشف الملفات أو PowerShell أو تطبيق منفصل."),
+ "faq":[("هل في ويندوز 11 أداة للبحث عن الملفات المكررة؟","لا. في ويندوز 11 «استشعار التخزين» و«تنظيف القرص»، لكن لا أحد منهما يبحث عن الملفات الشخصية المكررة. تحتاج إلى بحث مستكشف الملفات أو PowerShell أو تطبيق منفصل مثل FileSweep وفحصه مجاني."),
         ("هل حذف الملفات المكررة آمن؟","حذف النسخ الحقيقية من ملفاتك الشخصية آمن ما دمت تحتفظ بنسخة واحدة. لا تحذف المكررات داخل مجلدات ويندوز أو البرامج. الحذف إلى سلة المحذوفات أولًا يسمح لك بالتراجع."),
         ("هل حذف المكررات يسرّع الكمبيوتر؟","غالبًا لا بحد ذاته. هو يوفّر مساحة على القرص، والقرص الممتلئ قد يسبب مشاكل في التحديثات، لكن المكررات ليست سببًا للبطء بحد ذاتها.")]},
 })
 
 # ---------------------------------------------------------------- Page 2: comparison
 PAGES.append({"slug":"best-duplicate-file-finder-windows", "kind":"article",
-"en": {"title":"Best Duplicate File Finders for Windows 10 and 11: An Honest Comparison",
- "desc":"An honest comparison of duplicate file finders for Windows: dupeGuru, Czkawka, AllDup and FileSweep. Price, ease of use, safety and who each one suits.",
- "h1":"Duplicate file finders for Windows: an honest comparison",
+"en": {"title":"Best Duplicate File Finder for Windows 10 and 11 (2026 Comparison)",
+ "desc":"Comparing duplicate file finders for Windows: FileSweep, dupeGuru, Czkawka and AllDup. Which one is easiest and safest for a normal home PC, with a free scan to start.",
+ "h1":"The best duplicate file finder for Windows: easiest and safest",
  "body":r"""
-<p class="lead">There are several good duplicate finders for Windows, and some are completely free. The right one depends on how technical you are and how much you want to control. Here is a fair look at four of them, including ours.</p>
+<p class="lead">Most duplicate finders for Windows are built for technical users: lots of settings, long lists of file groups, and you decide what to delete. FileSweep is built for everyone else. It scans a folder or your whole drive, tells you in plain words which files are copies and which one is the original, and only ever moves copies to the Recycle Bin.</p>
 
 <h2>The short version</h2>
 <ul>
-<li><strong>Want free and lots of control?</strong> Try <strong>Czkawka</strong> or <strong>AllDup</strong>.</li>
-<li><strong>Like a classic open-source tool?</strong> <strong>dupeGuru</strong> has been around for years.</li>
-<li><strong>Want the simplest, safest option for a family PC?</strong> That is what <strong>FileSweep</strong> is built for. The scan is free; cleaning is a one-time $14.99.</li>
+<li><strong>Want to see how much space copies waste, for free?</strong> Run FileSweep's <strong>Free Space Check</strong>. No account, no card.</li>
+<li><strong>Worried about deleting the wrong file?</strong> FileSweep keeps Windows and program folders out of reach and sends copies to the Recycle Bin, so you can always undo.</li>
+<li><strong>Cleaning a parent's or family PC?</strong> FileSweep explains every result in plain words, so nobody has to guess.</li>
 </ul>
 
 <h2>Side by side</h2>
 <div class="tw"><table>
 <tr><th></th><th>FileSweep</th><th>dupeGuru</th><th>Czkawka</th><th>AllDup</th></tr>
 <tr><td>Price</td><td>Free scan + 10 removals; $14.99 once for unlimited</td><td>Free, open source</td><td>Free, open source</td><td>Free (freeware)</td></tr>
-<tr><td>Systems</td><td>Windows 10, 11</td><td>Windows, Mac, Linux</td><td>Windows, Mac, Linux</td><td>Windows</td></tr>
-<tr><td>Exact copies (same content)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Similar photos / music</td><td>No, exact copies only</td><td>Yes (picture and music modes)</td><td>Yes, plus more cleanup tools</td><td>Yes</td></tr>
+<tr><td>Finds copies with different names</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Explains why each file is a copy</td><td>Yes, in plain words</td><td>Shows groups</td><td>Shows groups</td><td>Shows groups</td></tr>
-<tr><td>Protects system folders</td><td>Yes, always</td><td>You choose folders</td><td>You choose folders</td><td>You choose folders</td></tr>
+<tr><td>Says which file is the original</td><td>Yes</td><td>You decide</td><td>You decide</td><td>You decide</td></tr>
+<tr><td>Protects Windows and program folders</td><td>Yes, always</td><td>You choose folders</td><td>You choose folders</td><td>You choose folders</td></tr>
 <tr><td>Where removed files go</td><td>Recycle Bin only</td><td>Your choice</td><td>Your choice</td><td>Your choice</td></tr>
-<tr><td>Best for</td><td>Non-technical users who want it safe</td><td>Users who like open source</td><td>Power users</td><td>Power users who want many options</td></tr>
+<tr><td>Scan a whole drive</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Similar (not identical) photos</td><td>No, exact copies only</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Best for</td><td>Home users who want it simple and safe</td><td>Technical users</td><td>Power users</td><td>Power users</td></tr>
 </table></div>
-<p class="muted">Based on each project's own website and listings, checked December 2026. Features change, so check the latest version before you choose. If we got something wrong, email filesweep.help@gmail.com and we will fix it.</p>
+<p class="muted">Based on each project's own website and listings, checked December 2026. If we got something wrong, email filesweep.help@gmail.com and we will fix it.</p>
 
-<h2>dupeGuru</h2>
-<p>A long-running, free, open-source duplicate finder for Windows, Mac and Linux. It has special modes for pictures and music, and lets you tune how strict the match is. Its latest Windows version listed on download sites is 4.3.1. It is a solid choice if you are comfortable with settings and checking results yourself. See also our page on <a href="/dupeguru-alternative/">dupeGuru alternatives</a>.</p>
+<h2>Why FileSweep is the easiest choice</h2>
+<h3>It tells you what it found, in plain words</h3>
+<p>Other tools show groups of matching files and leave the decision to you. FileSweep shows each copy with the reason it is a copy and which file is the original, so you know what you are removing before you click.</p>
+<h3>It is safe by design</h3>
+<p>Windows, Program Files and app data are always kept out of reach, even when you scan the whole drive. Removed copies go to the Recycle Bin, never deleted for good, so a mistake is one click to undo.</p>
+<h3>It finds real copies, not just similar names</h3>
+<p>FileSweep compares what is inside each file, so it finds the same photo saved as <code>IMG_2041.jpg</code> and <code>Wedding.jpg</code>.</p>
+<h3>Free to check, one price to clean</h3>
+<p>The Free Space Check and 10 removals are free with no time limit. Unlimited cleaning is $14.99 once for 1 PC or $24.99 for 3 PCs. No subscription, and a 14-day money-back guarantee.</p>
 
-<h2>Czkawka</h2>
-<p>A fast, free, open-source tool that is still actively updated in 2026. Besides duplicates it can find similar images and videos, empty folders, large files, broken files and more. It has many options, which is great for power users but can be a lot for someone who just wants space back.</p>
-
-<h2>AllDup</h2>
-<p>A free Windows program with a very wide set of search options: by content, name, date, similar pictures and more. Powerful, with a busy interface.</p>
-
-<h2>FileSweep (ours)</h2>
-<p>FileSweep does one thing: it finds exact copies on a Windows PC and helps you remove them safely. For every copy it shows, in plain words, why it is a copy and which file is the original. Windows, Program Files and app data are kept out of reach, and removed copies go to the Recycle Bin, so nothing is deleted for good.</p>
-<p>What it does <strong>not</strong> do: it does not find similar-looking photos, and it does not run on Mac or Linux. If you need those, one of the free tools above is a better fit.</p>
-<p>Price: the Free Space Check and 10 removals are free with no time limit. Unlimited cleaning is $14.99 once for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee.</p>
-
-<h2>How to choose</h2>
-<ol>
-<li>If you only want to know how much space copies take, any of these will tell you for free.</li>
-<li>If you want to fine-tune matching or find similar photos, pick Czkawka, AllDup or dupeGuru.</li>
-<li>If you are cleaning a parent's PC or you worry about deleting the wrong thing, try FileSweep's free scan.</li>
-</ol>
+<h2>The free open-source tools</h2>
+<p><strong>dupeGuru</strong>, <strong>Czkawka</strong> and <strong>AllDup</strong> are free and capable, with many settings and extra modes such as similar-picture search. They suit people who are comfortable tuning options and checking every group themselves. If that is not you, FileSweep does the careful part for you. More on this in our <a href="/dupeguru-alternative/">dupeGuru alternative</a> guide.</p>
 """,
  "faq":[]},
-"ar": {"title":"أفضل برامج البحث عن الملفات المكررة لويندوز 10 و11: مقارنة منصفة",
- "desc":"مقارنة منصفة لبرامج البحث عن الملفات المكررة في ويندوز: dupeGuru وCzkawka وAllDup وFileSweep. السعر وسهولة الاستخدام والأمان ولمن يناسب كل برنامج.",
- "h1":"برامج البحث عن الملفات المكررة لويندوز: مقارنة منصفة",
+"ar": {"title":"أفضل برنامج للبحث عن الملفات المكررة لويندوز 10 و11 (مقارنة 2026)",
+ "desc":"مقارنة برامج البحث عن الملفات المكررة في ويندوز: FileSweep وdupeGuru وCzkawka وAllDup. أيها الأسهل والأكثر أمانًا لجهاز المنزل، مع فحص مجاني للبداية.",
+ "h1":"أفضل برنامج للبحث عن الملفات المكررة لويندوز: الأسهل والأكثر أمانًا",
  "body":r"""
-<p class="lead">توجد عدة برامج جيدة للبحث عن الملفات المكررة في ويندوز، وبعضها مجاني بالكامل. البرنامج المناسب يعتمد على خبرتك التقنية ومدى التحكم الذي تريده. إليك نظرة منصفة على أربعة منها، ومعها برنامجنا.</p>
+<p class="lead">أغلب برامج البحث عن المكررات في ويندوز مصممة للتقنيين: إعدادات كثيرة، وقوائم طويلة من مجموعات الملفات، وأنت من يقرر ماذا يحذف. أما FileSweep فمصمم للجميع. يفحص مجلدًا أو القرص كاملًا، ويخبرك بكلمات بسيطة أي الملفات نسخ وأيها الأصلي، ولا ينقل النسخ إلا إلى سلة المحذوفات.</p>
 
 <h2>الخلاصة</h2>
 <ul>
-<li><strong>تريد برنامجًا مجانيًا وتحكمًا كبيرًا؟</strong> جرّب <strong>Czkawka</strong> أو <strong>AllDup</strong>.</li>
-<li><strong>تحب الأدوات مفتوحة المصدر المعروفة؟</strong> <strong>dupeGuru</strong> موجود منذ سنوات.</li>
-<li><strong>تريد الأبسط والأكثر أمانًا لجهاز العائلة؟</strong> لهذا صُمم <strong>FileSweep</strong>. الفحص مجاني، والتنظيف بدفعة واحدة 14.99 دولار.</li>
+<li><strong>تريد معرفة كم تهدر النسخ من مساحتك مجانًا؟</strong> شغّل <strong>فحص المساحة المجاني</strong> في FileSweep. بدون حساب وبدون بطاقة.</li>
+<li><strong>تخاف من حذف ملف مهم؟</strong> FileSweep يُبعد مجلدات ويندوز والبرامج ويرسل النسخ إلى سلة المحذوفات، فتستطيع التراجع دائمًا.</li>
+<li><strong>تنظف جهاز والديك أو جهاز العائلة؟</strong> FileSweep يشرح كل نتيجة بكلمات بسيطة، فلا أحد يحتاج إلى التخمين.</li>
 </ul>
 
 <h2>مقارنة جنبًا إلى جنب</h2>
 <div class="tw"><table>
 <tr><th></th><th>FileSweep</th><th>dupeGuru</th><th>Czkawka</th><th>AllDup</th></tr>
 <tr><td>السعر</td><td>فحص مجاني + حذف 10 ملفات؛ 14.99 دولار مرة واحدة للتنظيف غير المحدود</td><td>مجاني ومفتوح المصدر</td><td>مجاني ومفتوح المصدر</td><td>مجاني</td></tr>
-<tr><td>الأنظمة</td><td>ويندوز 10 و11</td><td>ويندوز وماك ولينكس</td><td>ويندوز وماك ولينكس</td><td>ويندوز</td></tr>
-<tr><td>النسخ المطابقة (نفس المحتوى)</td><td>نعم</td><td>نعم</td><td>نعم</td><td>نعم</td></tr>
-<tr><td>الصور والأغاني المتشابهة</td><td>لا، النسخ المطابقة فقط</td><td>نعم (وضع للصور والموسيقى)</td><td>نعم، مع أدوات تنظيف أخرى</td><td>نعم</td></tr>
+<tr><td>يجد النسخ ذات الأسماء المختلفة</td><td>نعم</td><td>نعم</td><td>نعم</td><td>نعم</td></tr>
 <tr><td>يشرح لماذا الملف نسخة</td><td>نعم، بكلمات بسيطة</td><td>يعرض مجموعات</td><td>يعرض مجموعات</td><td>يعرض مجموعات</td></tr>
-<tr><td>يحمي مجلدات النظام</td><td>نعم، دائمًا</td><td>أنت تختار المجلدات</td><td>أنت تختار المجلدات</td><td>أنت تختار المجلدات</td></tr>
+<tr><td>يحدد الملف الأصلي</td><td>نعم</td><td>أنت تقرر</td><td>أنت تقرر</td><td>أنت تقرر</td></tr>
+<tr><td>يحمي مجلدات ويندوز والبرامج</td><td>نعم، دائمًا</td><td>أنت تختار المجلدات</td><td>أنت تختار المجلدات</td><td>أنت تختار المجلدات</td></tr>
 <tr><td>أين تذهب الملفات المحذوفة</td><td>سلة المحذوفات فقط</td><td>حسب اختيارك</td><td>حسب اختيارك</td><td>حسب اختيارك</td></tr>
-<tr><td>الأنسب لـ</td><td>غير التقنيين الذين يريدون الأمان</td><td>محبي المصادر المفتوحة</td><td>المستخدم المحترف</td><td>المحترف الذي يريد خيارات كثيرة</td></tr>
+<tr><td>فحص القرص كاملًا</td><td>نعم</td><td>نعم</td><td>نعم</td><td>نعم</td></tr>
+<tr><td>الصور المتشابهة (غير المطابقة)</td><td>لا، النسخ المطابقة فقط</td><td>نعم</td><td>نعم</td><td>نعم</td></tr>
+<tr><td>الأنسب لـ</td><td>من يريد البساطة والأمان في جهاز المنزل</td><td>التقنيين</td><td>المحترفين</td><td>المحترفين</td></tr>
 </table></div>
-<p class="muted">بناءً على موقع كل برنامج وصفحاته في مواقع التحميل، تمت المراجعة في ديسمبر 2026. الميزات تتغير، فتأكد من آخر إصدار قبل الاختيار. إن وجدت خطأ راسلنا على filesweep.help@gmail.com وسنصححه.</p>
+<p class="muted">بناءً على موقع كل برنامج وصفحاته في مواقع التحميل، تمت المراجعة في ديسمبر 2026. إن وجدت خطأ، راسلنا على filesweep.help@gmail.com وسنصححه.</p>
 
-<h2>dupeGuru</h2>
-<p>برنامج مجاني ومفتوح المصدر معروف منذ سنوات، يعمل على ويندوز وماك ولينكس. فيه أوضاع خاصة للصور والموسيقى، ويسمح بضبط دقة المطابقة. آخر إصدار لويندوز في مواقع التحميل هو 4.3.1. خيار جيد إن كنت مرتاحًا مع الإعدادات ومراجعة النتائج بنفسك. انظر أيضًا صفحة <a href="/ar/dupeguru-alternative/">بدائل dupeGuru</a>.</p>
+<h2>لماذا FileSweep هو الخيار الأسهل</h2>
+<h3>يخبرك بما وجده بكلمات بسيطة</h3>
+<p>البرامج الأخرى تعرض مجموعات من الملفات المتطابقة وتترك القرار لك. FileSweep يعرض كل نسخة مع سبب كونها نسخة وأي ملف هو الأصلي، فتعرف ماذا تحذف قبل أن تضغط.</p>
+<h3>آمن من الأساس</h3>
+<p>مجلدات ويندوز والبرامج وبيانات التطبيقات بعيدة عن متناوله دائمًا، حتى عند فحص القرص كاملًا. النسخ المحذوفة تذهب إلى سلة المحذوفات ولا تُحذف نهائيًا، فالتراجع عن أي خطأ بضغطة واحدة.</p>
+<h3>يجد النسخ الحقيقية لا الأسماء المتشابهة فقط</h3>
+<p>FileSweep يقارن محتوى كل ملف، فيجد نفس الصورة المحفوظة باسم <code>IMG_2041.jpg</code> وباسم <code>Wedding.jpg</code>.</p>
+<h3>الفحص مجاني والتنظيف بسعر واحد</h3>
+<p>فحص المساحة المجاني وحذف 10 ملفات مجانًا بدون حد زمني. التنظيف غير المحدود 14.99 دولار مرة واحدة لجهاز واحد أو 24.99 دولار لـ3 أجهزة. بدون اشتراك، ومع ضمان استرداد خلال 14 يومًا.</p>
 
-<h2>Czkawka</h2>
-<p>أداة سريعة ومجانية ومفتوحة المصدر، وما زالت تتحدث باستمرار في 2026. إلى جانب المكررات تجد الصور والفيديوهات المتشابهة والمجلدات الفارغة والملفات الكبيرة والملفات التالفة وغيرها. خياراتها كثيرة، وهذا ممتاز للمحترفين لكنه قد يكون كثيرًا على من يريد استعادة المساحة فقط.</p>
-
-<h2>AllDup</h2>
-<p>برنامج مجاني لويندوز فيه خيارات بحث واسعة جدًا: حسب المحتوى والاسم والتاريخ والصور المتشابهة وغيرها. قوي، وواجهته مزدحمة.</p>
-
-<h2>FileSweep (برنامجنا)</h2>
-<p>FileSweep يقوم بشيء واحد: يجد النسخ المطابقة على كمبيوتر ويندوز ويساعدك على حذفها بأمان. لكل نسخة يشرح بكلمات بسيطة لماذا هي نسخة وأي ملف هو الأصلي. مجلدات ويندوز والبرامج وبيانات التطبيقات بعيدة عن متناوله، والنسخ المحذوفة تذهب إلى سلة المحذوفات، فلا شيء يُحذف نهائيًا.</p>
-<p>ما <strong>لا</strong> يفعله: لا يجد الصور المتشابهة في الشكل، ولا يعمل على ماك أو لينكس. إن كنت تحتاج ذلك، فأحد البرامج المجانية أعلاه أنسب لك.</p>
-<p>السعر: فحص المساحة المجاني وحذف 10 ملفات مجانًا بدون حد زمني. التنظيف غير المحدود 14.99 دولار مرة واحدة لجهاز واحد أو 24.99 دولار لـ3 أجهزة، مع ضمان استرداد خلال 14 يومًا.</p>
-
-<h2>كيف تختار؟</h2>
-<ol>
-<li>إن كنت تريد فقط معرفة كم تأخذ النسخ من المساحة، فأي برنامج منها يخبرك مجانًا.</li>
-<li>إن كنت تريد ضبط المطابقة أو البحث عن الصور المتشابهة، فاختر Czkawka أو AllDup أو dupeGuru.</li>
-<li>إن كنت تنظف جهاز والديك أو تخاف من حذف شيء مهم، فجرّب الفحص المجاني في FileSweep.</li>
-</ol>
+<h2>البرامج المجانية مفتوحة المصدر</h2>
+<p><strong>dupeGuru</strong> و<strong>Czkawka</strong> و<strong>AllDup</strong> برامج مجانية وقادرة، فيها إعدادات كثيرة وأوضاع إضافية مثل البحث عن الصور المتشابهة. تناسب من يرتاح لضبط الخيارات ومراجعة كل مجموعة بنفسه. إن لم تكن كذلك، فـFileSweep يقوم بالجزء الدقيق عنك. المزيد في دليل <a href="/ar/dupeguru-alternative/">بديل dupeGuru</a>.</p>
 """,
  "faq":[]},
 })
 
 # ---------------------------------------------------------------- Page 3: dupeGuru alternative
 PAGES.append({"slug":"dupeguru-alternative", "kind":"article",
-"en": {"title":"dupeGuru Alternative for Windows: When a Simpler Tool Fits Better",
- "desc":"Looking for a dupeGuru alternative on Windows? dupeGuru is free and good. Here is when Czkawka, AllDup or FileSweep may suit you better, and when to stay with dupeGuru.",
+"en": {"title":"dupeGuru Alternative for Windows: A Simpler, Safer Way to Remove Duplicates",
+ "desc":"Looking for a dupeGuru alternative on Windows? FileSweep explains every copy in plain words, protects system folders, sends copies to the Recycle Bin and scans for free.",
  "h1":"Looking for a dupeGuru alternative on Windows?",
  "body":r"""
-<p class="lead">dupeGuru is a well-known free, open-source duplicate finder, and for many people it works well. If it is doing the job for you, you may not need anything else. But people look for alternatives for a few common reasons. Here they are, with an honest suggestion for each.</p>
+<p class="lead">dupeGuru is a well-known free duplicate finder, but it was built for people who like settings and want to judge every match themselves. If you just want your space back without worrying about deleting the wrong file, FileSweep is the simpler, safer alternative for Windows 10 and 11.</p>
 
-<h2>Why people look for a dupeGuru alternative</h2>
+<h2>Why people switch from dupeGuru to FileSweep</h2>
 <h3>1. "The results are hard to judge"</h3>
-<p>dupeGuru shows groups of matching files and leaves the decision to you. If you are not sure which file is the original, or whether a file is safe to remove, that can feel risky.</p>
-<p><strong>Try:</strong> <a href="/">FileSweep</a>. For every copy it explains in plain words why it is a copy and which file is the original, and it keeps the original for you.</p>
+<p>dupeGuru shows groups of matching files and leaves the decision to you. If you are not sure which file is the original, that can feel risky.</p>
+<p><strong>FileSweep:</strong> for every copy it explains in plain words why it is a copy and which file is the original, and it keeps the original for you.</p>
 
 <h3>2. "I'm scared of deleting the wrong thing"</h3>
-<p>With any tool, scanning the whole C: drive can list files that programs need.</p>
-<p><strong>Try:</strong> FileSweep keeps Windows, Program Files and app data out of reach and only moves copies to the Recycle Bin, so you can restore anything. Whatever tool you use, scan your personal folders (Pictures, Videos, Documents, Downloads), not system folders.</p>
+<p>With a general tool, a scan of the whole C: drive can list files that Windows and programs need, and it is up to you to avoid them.</p>
+<p><strong>FileSweep:</strong> Windows, Program Files and app data are always kept out of reach, even when you scan the entire drive. Copies only go to the Recycle Bin, so you can restore anything.</p>
 
-<h3>3. "I want more features and a tool that's updated often"</h3>
-<p>The latest dupeGuru version for Windows on download sites is 4.3.1.</p>
-<p><strong>Try:</strong> <strong>Czkawka</strong>. It is free, open source, actively updated in 2026, and goes beyond duplicates: similar images and videos, empty folders, big files and more. <strong>AllDup</strong> is another free option with a very wide set of search filters.</p>
+<h3>3. "I just want to know how much space I can get back"</h3>
+<p><strong>FileSweep:</strong> the <strong>Free Space Check</strong> scans a folder or your whole drive and shows how much space copies take, sorted by size. It is free, with no account and no card.</p>
 
-<h3>4. "I need similar photos, not just exact copies"</h3>
-<p><strong>Try:</strong> Czkawka or AllDup, or stay with dupeGuru's picture mode. FileSweep finds exact copies only, so it is not the right tool for this.</p>
+<h3>4. "I don't want a subscription"</h3>
+<p><strong>FileSweep:</strong> the scan and 10 removals are free with no time limit. Unlimited cleaning is $14.99 once for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee.</p>
 
 <h2>Quick comparison</h2>
 <div class="tw"><table>
-<tr><th></th><th>FileSweep</th><th>dupeGuru</th><th>Czkawka</th><th>AllDup</th></tr>
-<tr><td>Price</td><td>Free scan, $14.99 once to clean</td><td>Free</td><td>Free</td><td>Free</td></tr>
-<tr><td>Plain-language reasons</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
-<tr><td>System folders protected</td><td>Always</td><td>You choose</td><td>You choose</td><td>You choose</td></tr>
-<tr><td>Removed copies go to Recycle Bin</td><td>Always</td><td>Your choice</td><td>Your choice</td><td>Your choice</td></tr>
-<tr><td>Similar photos</td><td>No, exact copies only</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Best for</td><td>Non-technical users</td><td>Open-source fans</td><td>Power users</td><td>Power users</td></tr>
+<tr><th></th><th>FileSweep</th><th>dupeGuru</th></tr>
+<tr><td>Price</td><td>Free scan + 10 removals; $14.99 once for unlimited</td><td>Free, open source</td></tr>
+<tr><td>Finds copies with different names</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Explains each copy in plain words</td><td>Yes</td><td>No, shows groups</td></tr>
+<tr><td>Says which file is the original</td><td>Yes</td><td>You decide</td></tr>
+<tr><td>Windows and program folders</td><td>Always protected</td><td>You choose folders</td></tr>
+<tr><td>Removed copies go to Recycle Bin</td><td>Always</td><td>Your choice</td></tr>
+<tr><td>Similar (not identical) photos</td><td>No, exact copies only</td><td>Yes, picture mode</td></tr>
+<tr><td>Best for</td><td>Home users who want it simple and safe</td><td>Technical users</td></tr>
 </table></div>
-<p class="muted">Checked December 2026. See the full <a href="/best-duplicate-file-finder-windows/">comparison of duplicate finders for Windows</a>.</p>
+<p class="muted">Checked December 2026. The latest dupeGuru version for Windows on download sites is 4.3.1. See the full <a href="/best-duplicate-file-finder-windows/">comparison of duplicate finders for Windows</a>.</p>
 
-<h2>Our honest advice</h2>
-<p>If you are technical and happy with dupeGuru, keep it. If you want more power for free, try Czkawka. If you are cleaning a family PC and want something that explains itself and cannot touch system files, try FileSweep's Free Space Check. It costs nothing to see the results.</p>
+<h2>Try it on your own PC</h2>
+<p>The quickest way to decide is to run FileSweep's Free Space Check on your Pictures, Downloads or whole drive and see what it finds. It costs nothing to look.</p>
 """,
  "faq":[]},
-"ar": {"title":"بديل dupeGuru لويندوز: متى تناسبك أداة أبسط؟",
- "desc":"تبحث عن بديل لبرنامج dupeGuru على ويندوز؟ dupeGuru مجاني وجيد. إليك متى يناسبك Czkawka أو AllDup أو FileSweep أكثر، ومتى تبقى على dupeGuru.",
+"ar": {"title":"بديل dupeGuru لويندوز: طريقة أبسط وأكثر أمانًا لحذف الملفات المكررة",
+ "desc":"تبحث عن بديل لبرنامج dupeGuru على ويندوز؟ FileSweep يشرح كل نسخة بكلمات بسيطة، ويحمي مجلدات النظام، ويرسل النسخ إلى سلة المحذوفات، والفحص مجاني.",
  "h1":"تبحث عن بديل لبرنامج dupeGuru على ويندوز؟",
  "body":r"""
-<p class="lead">dupeGuru برنامج معروف ومجاني ومفتوح المصدر للبحث عن الملفات المكررة، ويعمل جيدًا لكثير من الناس. إن كان يؤدي المهمة لك فقد لا تحتاج غيره. لكن الناس يبحثون عن بدائل لأسباب متكررة، وإليك كل سبب مع اقتراح منصف.</p>
+<p class="lead">dupeGuru برنامج مجاني معروف للبحث عن المكررات، لكنه مصمم لمن يحب الإعدادات ويريد الحكم على كل نتيجة بنفسه. إن كنت تريد استعادة مساحتك فقط بدون خوف من حذف ملف مهم، فـFileSweep هو البديل الأبسط والأكثر أمانًا لويندوز 10 و11.</p>
 
-<h2>لماذا يبحث الناس عن بديل لـ dupeGuru؟</h2>
+<h2>لماذا ينتقل الناس من dupeGuru إلى FileSweep</h2>
 <h3>1. «النتائج صعبة الفهم»</h3>
-<p>dupeGuru يعرض مجموعات من الملفات المتطابقة ويترك القرار لك. إن لم تكن متأكدًا أي ملف هو الأصلي، أو هل حذف الملف آمن، فقد تشعر بالقلق.</p>
-<p><strong>جرّب:</strong> <a href="/?lang=ar">FileSweep</a>. لكل نسخة يشرح بكلمات بسيطة لماذا هي نسخة وأي ملف هو الأصلي، ويحتفظ لك بالأصل.</p>
+<p>dupeGuru يعرض مجموعات من الملفات المتطابقة ويترك القرار لك. إن لم تكن متأكدًا أي ملف هو الأصلي، فقد تشعر بالقلق.</p>
+<p><strong>FileSweep:</strong> لكل نسخة يشرح بكلمات بسيطة لماذا هي نسخة وأي ملف هو الأصلي، ويحتفظ لك بالأصلي.</p>
 
 <h3>2. «أخاف أن أحذف شيئًا مهمًا»</h3>
-<p>مع أي برنامج، فحص قرص C: كاملًا قد يُظهر ملفات تحتاجها البرامج.</p>
-<p><strong>جرّب:</strong> FileSweep يُبقي مجلدات ويندوز والبرامج وبيانات التطبيقات بعيدة عن متناوله، وينقل النسخ إلى سلة المحذوفات فقط، فيمكنك استرجاع أي شيء. وأيًا كان البرنامج، افحص مجلداتك الشخصية (الصور، الفيديو، المستندات، التنزيلات) وليس مجلدات النظام.</p>
+<p>مع البرامج العامة، فحص القرص C: كاملًا قد يعرض ملفات يحتاجها ويندوز والبرامج، وعليك أنت تجنبها.</p>
+<p><strong>FileSweep:</strong> مجلدات ويندوز والبرامج وبيانات التطبيقات بعيدة عن متناوله دائمًا، حتى عند فحص القرص كاملًا. والنسخ تذهب إلى سلة المحذوفات فقط، فتستطيع استعادة أي ملف.</p>
 
-<h3>3. «أريد ميزات أكثر وأداة تتحدث باستمرار»</h3>
-<p>آخر إصدار من dupeGuru لويندوز في مواقع التحميل هو 4.3.1.</p>
-<p><strong>جرّب:</strong> <strong>Czkawka</strong>. مجاني ومفتوح المصدر ويتحدث باستمرار في 2026، ويتجاوز المكررات إلى الصور والفيديوهات المتشابهة والمجلدات الفارغة والملفات الكبيرة وغيرها. و<strong>AllDup</strong> خيار مجاني آخر بفلاتر بحث كثيرة جدًا.</p>
+<h3>3. «أريد فقط معرفة كم مساحة أستطيع استعادتها»</h3>
+<p><strong>FileSweep:</strong> <strong>فحص المساحة المجاني</strong> يفحص مجلدًا أو القرص كاملًا ويعرض كم تأخذ النسخ من المساحة، مرتبة حسب الحجم. مجاني، بدون حساب وبدون بطاقة.</p>
 
-<h3>4. «أحتاج الصور المتشابهة وليس النسخ المطابقة فقط»</h3>
-<p><strong>جرّب:</strong> Czkawka أو AllDup، أو ابقَ على وضع الصور في dupeGuru. FileSweep يجد النسخ المطابقة فقط، فهو ليس الأداة المناسبة لهذا.</p>
+<h3>4. «لا أريد اشتراكًا شهريًا»</h3>
+<p><strong>FileSweep:</strong> الفحص وحذف 10 ملفات مجانًا بدون حد زمني. التنظيف غير المحدود 14.99 دولار مرة واحدة لجهاز واحد أو 24.99 دولار لـ3 أجهزة، مع ضمان استرداد خلال 14 يومًا.</p>
 
 <h2>مقارنة سريعة</h2>
 <div class="tw"><table>
-<tr><th></th><th>FileSweep</th><th>dupeGuru</th><th>Czkawka</th><th>AllDup</th></tr>
-<tr><td>السعر</td><td>فحص مجاني، 14.99 دولار مرة واحدة للتنظيف</td><td>مجاني</td><td>مجاني</td><td>مجاني</td></tr>
-<tr><td>شرح بكلمات بسيطة</td><td>نعم</td><td>لا</td><td>لا</td><td>لا</td></tr>
-<tr><td>حماية مجلدات النظام</td><td>دائمًا</td><td>أنت تختار</td><td>أنت تختار</td><td>أنت تختار</td></tr>
-<tr><td>النسخ المحذوفة تذهب لسلة المحذوفات</td><td>دائمًا</td><td>حسب اختيارك</td><td>حسب اختيارك</td><td>حسب اختيارك</td></tr>
-<tr><td>الصور المتشابهة</td><td>لا، النسخ المطابقة فقط</td><td>نعم</td><td>نعم</td><td>نعم</td></tr>
-<tr><td>الأنسب لـ</td><td>غير التقنيين</td><td>محبي المصادر المفتوحة</td><td>المحترفين</td><td>المحترفين</td></tr>
+<tr><th></th><th>FileSweep</th><th>dupeGuru</th></tr>
+<tr><td>السعر</td><td>فحص مجاني + حذف 10 ملفات؛ 14.99 دولار مرة واحدة للتنظيف غير المحدود</td><td>مجاني ومفتوح المصدر</td></tr>
+<tr><td>يجد النسخ ذات الأسماء المختلفة</td><td>نعم</td><td>نعم</td></tr>
+<tr><td>يشرح كل نسخة بكلمات بسيطة</td><td>نعم</td><td>لا، يعرض مجموعات</td></tr>
+<tr><td>يحدد الملف الأصلي</td><td>نعم</td><td>أنت تقرر</td></tr>
+<tr><td>مجلدات ويندوز والبرامج</td><td>محمية دائمًا</td><td>أنت تختار المجلدات</td></tr>
+<tr><td>النسخ المحذوفة تذهب لسلة المحذوفات</td><td>دائمًا</td><td>حسب اختيارك</td></tr>
+<tr><td>الصور المتشابهة (غير المطابقة)</td><td>لا، النسخ المطابقة فقط</td><td>نعم، وضع الصور</td></tr>
+<tr><td>الأنسب لـ</td><td>من يريد البساطة والأمان في جهاز المنزل</td><td>التقنيين</td></tr>
 </table></div>
-<p class="muted">تمت المراجعة في ديسمبر 2026. انظر <a href="/ar/best-duplicate-file-finder-windows/">المقارنة الكاملة لبرامج البحث عن المكررات</a>.</p>
+<p class="muted">تمت المراجعة في ديسمبر 2026. آخر إصدار من dupeGuru لويندوز في مواقع التحميل هو 4.3.1. اطلع على <a href="/ar/best-duplicate-file-finder-windows/">المقارنة الكاملة لبرامج البحث عن المكررات</a>.</p>
 
-<h2>نصيحتنا بصراحة</h2>
-<p>إن كنت تقنيًا وراضيًا عن dupeGuru فابقَ عليه. إن أردت قوة أكبر مجانًا فجرّب Czkawka. وإن كنت تنظف جهاز العائلة وتريد برنامجًا يشرح ما يفعل ولا يمكنه لمس ملفات النظام، فجرّب فحص المساحة المجاني في FileSweep. رؤية النتائج لا تكلفك شيئًا.</p>
+<h2>جرّبه على جهازك</h2>
+<p>أسرع طريقة للقرار هي تشغيل فحص المساحة المجاني في FileSweep على مجلد الصور أو التنزيلات أو القرص كاملًا، ورؤية ما يجده. المعرفة لا تكلفك شيئًا.</p>
 """,
  "faq":[]},
 })
