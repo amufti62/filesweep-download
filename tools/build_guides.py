@@ -244,8 +244,8 @@ PAGES.append({"slug":"find-duplicate-files-windows-11", "kind":"howto",
 
 # ---------------------------------------------------------------- Page 2: comparison
 PAGES.append({"slug":"best-duplicate-file-finder-windows", "kind":"article",
-"en": {"title":"Best Duplicate File Finder for Windows 10 and 11 (2026 Comparison)",
- "desc":"Comparing duplicate file finders for Windows: FileSweep, dupeGuru, Czkawka and AllDup. Which one is easiest and safest for a normal home PC, with a free scan to start.",
+"en": {"title":"Best Duplicate File Finder for Windows 10 and 11: Free and Paid (2026)",
+ "desc":"Comparing duplicate file finders for Windows: FileSweep, dupeGuru, Czkawka, AllDup, Easy Duplicate Finder and Ashisoft. Prices, safety and which is easiest for a home PC.", "mod":"2026-12-08",
  "h1":"The best duplicate file finder for Windows: easiest and safest",
  "body":r"""
 <p class="lead">Most duplicate finders for Windows are built for technical users: lots of settings, long lists of file groups, and you decide what to delete. FileSweep is built for everyone else. It scans a folder or your whole drive, tells you in plain words which files are copies and which one is the original, and only ever moves copies to the Recycle Bin.</p>
@@ -282,12 +282,24 @@ PAGES.append({"slug":"best-duplicate-file-finder-windows", "kind":"article",
 <h3>Free to check, one price to clean</h3>
 <p>The Free Space Check and 10 removals are free with no time limit. Unlimited cleaning is $14.99 once for 1 PC or $24.99 for 3 PCs. No subscription, and a 14-day money-back guarantee.</p>
 
+<h2>Paid duplicate finders: what they cost</h2>
+<p>If you are ready to pay for a simpler tool, compare the price. FileSweep costs less than half of the popular paid duplicate finders, and you pay once.</p>
+<div class="tw"><table>
+<tr><th>App</th><th>Price</th><th>Try before you buy</th></tr>
+<tr><td><strong>FileSweep Pro</strong></td><td><strong>$14.99 once</strong> for 1 PC, $24.99 for 3 PCs</td><td>Free Space Check of any folder or the whole drive, plus 10 removals, no time limit</td></tr>
+<tr><td><a href="https://easyduplicatefinder.com/" rel="nofollow noopener" target="_blank">Easy Duplicate Finder</a></td><td>$39.95</td><td>Free trial</td></tr>
+<tr><td><a href="https://www.ashisoft.com/purchase.htm" rel="nofollow noopener" target="_blank">Ashisoft Duplicate File Finder Pro</a></td><td>$39.95 a year, or $79.95 lifetime</td><td>Free edition with fewer features</td></tr>
+<tr><td><a href="https://apps.microsoft.com/detail/9n7k94dwp1rg" rel="nofollow noopener" target="_blank">Duplicate Files Fixer</a></td><td>Subscription</td><td>Cleans up to 15 files free</td></tr>
+</table></div>
+<p class="muted">Prices as shown on each maker's own website or Microsoft Store page on 8 December 2026. Sale prices can change.</p>
+<p>With FileSweep you can scan your <strong>whole drive for free</strong> and see exactly how much space the copies take before you pay anything, and then you pay once, not every year. If the space it frees is not worth it to you, the 14-day guarantee gives every dollar back.</p>
+
 <h2>The free open-source tools</h2>
 <p><strong>dupeGuru</strong>, <strong>Czkawka</strong> and <strong>AllDup</strong> are free and capable, with many settings and extra modes such as similar-picture search. They suit people who are comfortable tuning options and checking every group themselves. If that is not you, FileSweep does the careful part for you. More on this in our <a href="/dupeguru-alternative/">dupeGuru alternative</a> guide.</p>
 """,
  "faq":[]},
-"ar": {"title":"أفضل برنامج للبحث عن الملفات المكررة لويندوز 10 و11 (مقارنة 2026)",
- "desc":"مقارنة برامج البحث عن الملفات المكررة في ويندوز: FileSweep وdupeGuru وCzkawka وAllDup. أيها الأسهل والأكثر أمانًا لجهاز المنزل، مع فحص مجاني للبداية.",
+"ar": {"title":"أفضل برنامج حذف الملفات المكررة للكمبيوتر ويندوز 10 و11: مجاني ومدفوع (2026)",
+ "desc":"مقارنة برامج حذف الملفات المكررة للكمبيوتر: FileSweep وdupeGuru وCzkawka وAllDup وEasy Duplicate Finder وAshisoft. الأسعار والأمان والأسهل لجهاز المنزل.", "mod":"2026-12-08",
  "h1":"أفضل برنامج للبحث عن الملفات المكررة لويندوز: الأسهل والأكثر أمانًا",
  "body":r"""
 <p class="lead">أغلب برامج البحث عن المكررات في ويندوز مصممة للتقنيين: إعدادات كثيرة، وقوائم طويلة من مجموعات الملفات، وأنت من يقرر ماذا يحذف. أما FileSweep فمصمم للجميع. يفحص مجلدًا أو القرص كاملًا، ويخبرك بكلمات بسيطة أي الملفات نسخ وأيها الأصلي، ولا ينقل النسخ إلا إلى سلة المحذوفات.</p>
@@ -323,6 +335,18 @@ PAGES.append({"slug":"best-duplicate-file-finder-windows", "kind":"article",
 <p>FileSweep يقارن محتوى كل ملف، فيجد نفس الصورة المحفوظة باسم <code>IMG_2041.jpg</code> وباسم <code>Wedding.jpg</code>.</p>
 <h3>الفحص مجاني والتنظيف بسعر واحد</h3>
 <p>فحص المساحة المجاني وحذف 10 ملفات مجانًا بدون حد زمني. التنظيف غير المحدود 14.99 دولار مرة واحدة لجهاز واحد أو 24.99 دولار لـ3 أجهزة. بدون اشتراك، ومع ضمان استرداد خلال 14 يومًا.</p>
+
+<h2>برامج المكررات المدفوعة: كم تكلّف؟</h2>
+<p>إن كنت مستعدًا للدفع مقابل برنامج أبسط، فقارن السعر. FileSweep يكلّف أقل من نصف سعر أشهر البرامج المدفوعة، وتدفع مرة واحدة فقط.</p>
+<div class="tw"><table>
+<tr><th>البرنامج</th><th>السعر</th><th>التجربة قبل الشراء</th></tr>
+<tr><td><strong>FileSweep Pro</strong></td><td><strong>14.99 دولار مرة واحدة</strong> لجهاز واحد، 24.99 دولار لـ3 أجهزة</td><td>فحص المساحة المجاني لأي مجلد أو القرص كاملًا، مع حذف 10 ملفات، بدون حد زمني</td></tr>
+<tr><td><a href="https://easyduplicatefinder.com/" rel="nofollow noopener" target="_blank">Easy Duplicate Finder</a></td><td>39.95 دولار</td><td>نسخة تجريبية مجانية</td></tr>
+<tr><td><a href="https://www.ashisoft.com/purchase.htm" rel="nofollow noopener" target="_blank">Ashisoft Duplicate File Finder Pro</a></td><td>39.95 دولار سنويًا، أو 79.95 دولار مدى الحياة</td><td>نسخة مجانية بمزايا أقل</td></tr>
+<tr><td><a href="https://apps.microsoft.com/detail/9n7k94dwp1rg" rel="nofollow noopener" target="_blank">Duplicate Files Fixer</a></td><td>اشتراك</td><td>ينظف حتى 15 ملفًا مجانًا</td></tr>
+</table></div>
+<p class="muted">الأسعار كما تظهر في الموقع الرسمي لكل برنامج أو صفحته في متجر مايكروسوفت بتاريخ 8 ديسمبر 2026. أسعار العروض قد تتغير.</p>
+<p>مع FileSweep تفحص <strong>القرص كاملًا مجانًا</strong> وتعرف كم تأخذ النسخ من مساحتك بالضبط قبل أن تدفع أي شيء، ثم تدفع مرة واحدة لا كل سنة. وإن لم تستحق المساحة التي يحررها السعر، فضمان 14 يومًا يعيد لك كامل المبلغ.</p>
 
 <h2>البرامج المجانية مفتوحة المصدر</h2>
 <p><strong>dupeGuru</strong> و<strong>Czkawka</strong> و<strong>AllDup</strong> برامج مجانية وقادرة، فيها إعدادات كثيرة وأوضاع إضافية مثل البحث عن الصور المتشابهة. تناسب من يرتاح لضبط الخيارات ومراجعة كل مجموعة بنفسه. إن لم تكن كذلك، فـFileSweep يقوم بالجزء الدقيق عنك. المزيد في دليل <a href="/ar/dupeguru-alternative/">بديل dupeGuru</a>.</p>
@@ -421,7 +445,7 @@ def render(page, lang):
     other = "en" if lang == "ar" else "ar"
     me, them = url(lang, slug), url(other, slug)
     ld = [{"@context":"https://schema.org","@type":"Article","headline":d["h1"],"description":d["desc"],
-           "inLanguage":lang,"datePublished":UPDATED,"dateModified":UPDATED,"mainEntityOfPage":me,
+           "inLanguage":lang,"datePublished":UPDATED,"dateModified":d.get("mod",UPDATED),"mainEntityOfPage":me,
            "image":f"{SITE}/img/app.jpg","author":{"@type":"Organization","name":"FileSweep","url":SITE+"/"},
            "publisher":{"@type":"Organization","name":"FileSweep","logo":{"@type":"ImageObject","url":f"{SITE}/img/logo.png"}}},
           {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -466,7 +490,7 @@ def render(page, lang):
 <nav class="crumb" aria-label="Breadcrumb"><a href="{t['home']}">FileSweep</a> › {t['guides']}</nav>
 <article>
 <h1>{d['h1']}</h1>
-<p class="muted">{t['updated']}</p>
+<p class="muted">{t['updated'] if 'mod' not in d else ('Updated 8 December 2026' if lang=='en' else 'آخر تحديث: 8 ديسمبر 2026')}</p>
 {d['body']}
 <a class="cta" href="{t['home']}" data-cta="1"><strong>{t['cta_t']}</strong>{t['cta_p']}<br><span class="btn">{t['cta_b']}</span></a>
 <p class="muted">{t['disclose']}</p>
