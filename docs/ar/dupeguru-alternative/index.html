@@ -82,6 +82,23 @@ footer a{color:#565C82;margin-inline-end:14px}
     gtag("js", new Date());
     gtag("config", window.GA_ID);
   }
+  // Meta (Facebook) pixel: counts visits from Facebook / Instagram and Download / Buy clicks, so ads can be judged
+  // and later optimised for downloads. Same rules as GA4: off for our own devices and automated browsers.
+  // Also off on devices set to a European time zone (no ad cookies there without consent).
+  window.META_PIXEL_ID = "";
+  window.fsMeta = false;
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    const eu = tz.startsWith("Europe/") || ["Atlantic/Reykjavik","Atlantic/Canary","Atlantic/Madeira","Atlantic/Azores","Atlantic/Faroe"].includes(tz);
+    window.fsMeta = /^\d{10,20}$/.test(window.META_PIXEL_ID) && !window.fsInternal && !eu;
+  } catch (e) {}
+  if (window.fsMeta) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+    s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", window.META_PIXEL_ID);
+    fbq("track", "PageView");
+  }
   document.addEventListener("click", e => {
     const a = e.target.closest("a[data-cta]");
     if (a && typeof gtag === "function" && !window.fsInternal)
