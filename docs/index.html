@@ -377,7 +377,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "FileSweep", "url": "https://filesweep.app/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is FileSweep really free?", "acceptedAnswer": {"@type": "Answer", "text": "The Free Space Check is free with no time limit. You can see every duplicate, read why each one is safe to remove, and remove 10 files to try it. Unlimited cleaning is a one-time payment of $14.99 for 1 PC or $24.99 for 3 PCs."}}, {"@type": "Question", "name": "Windows says \"Windows protected your PC\". Is that a problem?", "acceptedAnswer": {"@type": "Answer", "text": "No. Windows shows this message for apps it has not seen often yet. FileSweep is new, so you may see it once while installing. 1. Click \"More info\". 2. Click \"Run anyway\". 3. Click \"Install\". FileSweep opens by itself."}}, {"@type": "Question", "name": "Can FileSweep delete something important?", "acceptedAnswer": {"@type": "Answer", "text": "It is built not to. It only lists files whose contents are identical, always keeps the original, keeps Windows and program folders out of reach, and moves copies to the Recycle Bin, so you can restore anything."}}, {"@type": "Question", "name": "What happens after I buy? How do I activate Pro?", "acceptedAnswer": {"@type": "Answer", "text": "1. Pick Pro for 1 PC or 3 PCs and pay once at the secure Freemius checkout. 2. Your license key arrives by email right after payment. 3. In FileSweep, click License, paste the key, then click Activate. If you copied the key first, FileSweep fills it in for you."}}, {"@type": "Question", "name": "I have a new PC. Do I need to buy again?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the old PC open License and choose \"Deactivate this PC\", then activate the same key on the new one."}}, {"@type": "Question", "name": "How do I uninstall FileSweep?", "acceptedAnswer": {"@type": "Answer", "text": "Like any Windows app, in about a minute. 1. Open Start, then Settings, then Apps, then Installed apps (on Windows 10: Apps & features). 2. Find FileSweep, click the \"...\" button, then Uninstall. 3. Confirm to finish. If you bought Pro, open License and choose \"Deactivate this PC\" first, so you can use your key on another PC. Uninstalling removes the app only. Your own files stay where they are, and anything FileSweep moved to the Recycle Bin stays there until you empty it."}}, {"@type": "Question", "name": "Does it need the internet?", "acceptedAnswer": {"@type": "Answer", "text": "Scanning and cleaning work offline. After you buy, FileSweep checks your license about once a day, and keeps working for 14 days without internet."}}, {"@type": "Question", "name": "What if it is not for me?", "acceptedAnswer": {"@type": "Answer", "text": "If FileSweep doesn't free space you're happy with, or it just isn't for you, email us within 14 days and get every dollar back. No questions asked. The license stops working after a refund."}}, {"@type": "Question", "name": "How do I get help?", "acceptedAnswer": {"@type": "Answer", "text": "Email us at filesweep.help@gmail.com ."}}]}</script>
-<!-- Google Analytics 4: counts visits and Download / Buy clicks. -->
+<!-- Google Analytics 4 + Meta pixel: count visits and Download / Buy clicks. -->
 <script>
   document.documentElement.classList.add("js");
   window.GA_ID = "G-1YM7K8WKH2";
@@ -402,6 +402,23 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
     document.head.appendChild(s);
     gtag("js", new Date());
     gtag("config", window.GA_ID);
+  }
+  // Meta (Facebook) pixel: counts visits from Facebook / Instagram and Download / Buy clicks, so ads can be judged
+  // and later optimised for downloads. Same rules as GA4: off for our own devices and automated browsers.
+  // Also off on devices set to a European time zone (no ad cookies there without consent).
+  window.META_PIXEL_ID = "";
+  window.fsMeta = false;
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    const eu = tz.startsWith("Europe/") || ["Atlantic/Reykjavik","Atlantic/Canary","Atlantic/Madeira","Atlantic/Azores","Atlantic/Faroe"].includes(tz);
+    window.fsMeta = /^\d{10,20}$/.test(window.META_PIXEL_ID) && !window.fsInternal && !eu;
+  } catch (e) {}
+  if (window.fsMeta) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+    s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", window.META_PIXEL_ID);
+    fbq("track", "PageView");
   }
 </script>
 </head>
@@ -888,8 +905,14 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
     });
   }
   function track(name, data) {
-    if (typeof gtag !== "function" || window.fsInternal) return;
-    gtag("event", name, Object.assign({ page_language: lang, campaign: params.get("utm_campaign") || "(none)" }, data));
+    if (window.fsInternal) return;
+    if (typeof gtag === "function")
+      gtag("event", name, Object.assign({ page_language: lang, campaign: params.get("utm_campaign") || "(none)" }, data));
+    // Meta standard events: Download click = Lead, Buy click = InitiateCheckout (the sale itself happens on Freemius).
+    if (window.fsMeta && typeof fbq === "function") {
+      if (name === "download_click") fbq("track", "Lead", { content_name: "FileSweep free download", page_language: lang });
+      if (name === "buy_click") fbq("track", "InitiateCheckout", { content_name: "FileSweep Pro " + data.plan, value: data.plan === "3 PCs" ? 24.99 : 14.99, currency: "USD", page_language: lang });
+    }
   }
   document.addEventListener("click", e => {
     const a = e.target.closest("a");
