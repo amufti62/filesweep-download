@@ -69,7 +69,13 @@ th a{color:#fff}
 .cta{display:block;background:linear-gradient(135deg,#4A1FE0,#1E7BFF 60%,#14B8A6);color:#fff;border-radius:20px;padding:26px 26px;margin:40px 0;text-decoration:none}
 .cta strong{display:block;font:800 1.35rem/1.3 "Bricolage",sans-serif;margin-bottom:6px}
 html[lang="ar"] .cta strong{font-family:"PlexAr",system-ui,sans-serif}
-.cta span.btn{display:inline-block;margin-top:12px;background:#FFC24A;color:#161A3A;font-weight:700;padding:10px 18px;border-radius:999px}
+.btn{display:inline-block;background:#FFC24A;color:#161A3A;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none}
+.cta .btn{margin-top:12px}
+figure{margin:22px 0}
+figure img{display:block;width:100%;height:auto;border:1px solid #D9DFF3;border-radius:12px}
+figure.narrow img{max-width:520px}
+figcaption{color:#565C82;font-size:.92rem;margin-top:8px}
+table.slim{min-width:0}
 .related{margin:30px 0}
 .related a{display:block;margin:6px 0}
 footer{border-top:1px solid #D9DFF3;margin-top:50px;padding:22px 0 40px;font-size:.9rem;color:#565C82}
@@ -149,7 +155,7 @@ PAGES.append({"slug":"find-duplicate-files-windows-11", "kind":"howto",
 <h2>Where duplicates usually hide</h2>
 <ul>
 <li><strong>Downloads</strong>: the same file downloaded twice becomes <code>file (1).pdf</code>.</li>
-<li><strong>Phone backups</strong>: importing photos from a phone more than once.</li>
+<li><strong>Phone backups</strong>: importing photos from a phone more than once. See <a href="/delete-duplicate-photos-windows-11/">how to delete duplicate photos</a>.</li>
 <li><strong>WhatsApp and Telegram Desktop</strong>: the same video saved from several chats.</li>
 <li><strong>Old PC copies</strong>: a folder copied from an old laptop "just in case".</li>
 <li><strong>Cloud sync folders</strong>: OneDrive or Google Drive folders next to a manual copy of the same files.</li>
@@ -224,7 +230,7 @@ PAGES.append({"slug":"find-duplicate-files-windows-11", "kind":"howto",
 <h2>أين تختبئ الملفات المكررة عادة؟</h2>
 <ul>
 <li><strong>التنزيلات</strong>: الملف الذي حمّلته مرتين يصبح <code>file (1).pdf</code>.</li>
-<li><strong>نسخ صور الجوال</strong>: نقل الصور من الجوال إلى الكمبيوتر أكثر من مرة.</li>
+<li><strong>نسخ صور الجوال</strong>: نقل الصور من الجوال إلى الكمبيوتر أكثر من مرة. شاهد <a href="/ar/delete-duplicate-photos-windows-11/">طريقة حذف الصور المكررة</a>.</li>
 <li><strong>واتساب وتيليجرام على الكمبيوتر</strong>: نفس الفيديو محفوظ من عدة محادثات.</li>
 <li><strong>نسخ الجهاز القديم</strong>: مجلد نُقل من اللابتوب القديم «احتياطًا».</li>
 <li><strong>مجلدات المزامنة</strong>: مجلد OneDrive أو Google Drive بجانب نسخة يدوية من نفس الملفات.</li>
@@ -241,6 +247,195 @@ PAGES.append({"slug":"find-duplicate-files-windows-11", "kind":"howto",
  "faq":[("هل في ويندوز 11 أداة للبحث عن الملفات المكررة؟","لا. في ويندوز 11 «استشعار التخزين» و«تنظيف القرص»، لكن لا أحد منهما يبحث عن الملفات الشخصية المكررة. تحتاج إلى بحث مستكشف الملفات أو PowerShell أو تطبيق منفصل مثل FileSweep وفحصه مجاني."),
         ("هل حذف الملفات المكررة آمن؟","حذف النسخ الحقيقية من ملفاتك الشخصية آمن ما دمت تحتفظ بنسخة واحدة. لا تحذف المكررات داخل مجلدات ويندوز أو البرامج. الحذف إلى سلة المحذوفات أولًا يسمح لك بالتراجع."),
         ("هل حذف المكررات يسرّع الكمبيوتر؟","غالبًا لا بحد ذاته. هو يوفّر مساحة على القرص، والقرص الممتلئ قد يسبب مشاكل في التحديثات، لكن المكررات ليست سببًا للبطء بحد ذاتها.")]},
+})
+
+# ---------------------------------------------------------------- Photos how-to
+# Screenshots are crops of one real scan (listings/screenshot-scan-4.1gb.png). Steps use the app's own button names.
+PHOTO_FAQ_EN = [
+ ("Does Windows 11 have a duplicate photo finder?", "Not built in. File Explorer can sort photos by name and size, but it does not check whether two pictures are the same file. FileSweep does that check for you, and scanning is free."),
+ ("Can FileSweep find photos that look similar?", "No. FileSweep finds exact copies only, even when the file names are different. Two shots of the same scene, an edited version or a resized version are different files, so FileSweep leaves them alone."),
+ ("Will I lose photo quality if I delete duplicates?", "No. An exact copy has the same content as the original, down to the last byte, so the photo you keep has the same quality."),
+ ("What if I delete the wrong photo?", "FileSweep moves copies to the Recycle Bin and never deletes them for good. Open the Recycle Bin, right-click the photo and choose Restore."),
+ ("Are my photos uploaded anywhere?", "No. The scan runs on your PC. FileSweep does not send your file names or results anywhere."),
+ ("Is it free?", "Scanning is free with no time limit, and you can remove 10 files free. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee."),
+]
+PHOTO_FAQ_AR = [
+ ("هل في ويندوز 11 أداة لحذف الصور المكررة؟", "لا توجد أداة مدمجة. مستكشف الملفات يرتب الصور حسب الاسم والحجم، لكنه لا يتحقق هل الصورتان ملف واحد فعلًا. FileSweep يقوم بهذا التحقق عنك، والفحص مجاني."),
+ ("هل يجد FileSweep الصور المتشابهة؟", "لا. FileSweep يجد النسخ المطابقة تمامًا فقط، حتى لو اختلفت أسماؤها. لقطتان لنفس المشهد، أو صورة معدّلة، أو صورة بحجم أصغر هي ملفات مختلفة، لذلك لا يقترح حذفها."),
+ ("هل تقل جودة صوري إذا حذفت المكرر؟", "لا. النسخة المطابقة لها نفس محتوى الأصل بالكامل، فالصورة التي تبقى عندك بنفس الجودة."),
+ ("ماذا لو حذفت صورة بالخطأ؟", "FileSweep ينقل النسخ إلى سلة المحذوفات ولا يحذفها نهائيًا. افتح سلة المحذوفات، واضغط على الصورة بالزر الأيمن، ثم اختر «استعادة»."),
+ ("هل تُرفع صوري إلى الإنترنت؟", "لا. الفحص يجري على جهازك، ولا يرسل FileSweep أسماء ملفاتك أو النتائج إلى أي مكان."),
+ ("هل هو مجاني؟", "الفحص مجاني بلا حد زمني، ويمكنك حذف 10 ملفات مجانًا. التنظيف غير المحدود بدفعة واحدة: 14.99 دولار لجهاز واحد أو 24.99 دولار لـ3 أجهزة، مع ضمان استرداد خلال 14 يومًا."),
+]
+def faq_html(faq):
+    return "".join(f"<h3>{q}</h3>\n<p>{a}</p>\n" for q, a in faq)
+
+PHOTO_PS = r"""<pre><code>Get-ChildItem ([Environment]::GetFolderPath('MyPictures')) -Recurse -File -Include *.jpg,*.jpeg,*.png,*.heic |
+  Group-Object Length | Where-Object Count -gt 1 | ForEach-Object { $_.Group } |
+  Get-FileHash | Group-Object Hash | Where-Object Count -gt 1 |
+  ForEach-Object { $_.Group.Path; "" }</code></pre>"""
+
+PAGES.append({"slug":"delete-duplicate-photos-windows-11", "kind":"howto",
+"en": {"title":"How to Delete Duplicate Photos in Windows 11 Safely",
+ "desc":"Delete duplicate photos in Windows 11 without losing an original. Scan free with FileSweep, see which copy is safe to remove, and undo from the Recycle Bin.",
+ "h1":"How to delete duplicate photos in Windows 11", "mod":"2026-12-22", "pub":"2026-12-22",
+ "cta_t":"Find your duplicate photos, free",
+ "cta_p":"Scan your Pictures folder or the whole drive and see every exact copy and the space it takes. No account, no card. Windows 10 and 11.",
+ "body":r"""
+<p class="lead">The quickest safe way is to scan your Pictures folder with <strong>FileSweep</strong>. It finds exact copies of your photos even when the names are different, shows which one is the original, and moves only the copies you choose to the Recycle Bin. Scanning is free.</p>
+<p><a class="btn" href="/" data-cta="1">Get FileSweep free</a></p>
+
+<h2>Delete duplicate photos with FileSweep</h2>
+<ol>
+<li><strong>Choose where to look.</strong> Open FileSweep, press <strong>Browse</strong> and pick your <strong>Pictures</strong> folder. If your photos are spread around, pick the whole drive.</li>
+<li><strong>Press Scan for Duplicates.</strong> FileSweep compares what is inside the files, not only their names.</li>
+<li><strong>Show photos only.</strong> Set <strong>Type</strong> to <strong>Images</strong>. The copies that waste the most space are at the top.</li>
+<li><strong>Click any photo to see why it is a copy.</strong> The panel on the side tells you if it is safe to remove and where the original is kept.</li>
+<li><strong>Tick the copies and press Move selected to Recycle Bin.</strong> The original stays where it is.</li>
+</ol>
+<figure><img src="/img/guide-photos-list.webp" width="1280" height="545" loading="lazy" alt="FileSweep results filtered to Images: one original and its copies, some saved under different file names">
+<figcaption>A real FileSweep scan filtered to images. The same picture was saved under different names, and FileSweep still grouped the copies.</figcaption></figure>
+<p>You can remove 10 files free to try it. If you have more to clean, unlimited cleaning is <strong>$14.99 once</strong>, with no subscription.</p>
+
+<h2>How do you know which photo to keep?</h2>
+<p>You do not have to guess. For every copy, FileSweep answers one question: <em>is it safe to remove this file?</em> It shows that the content is the same, which file is the original and why. It checks the file again at the moment you clean.</p>
+<figure class="narrow"><img src="/img/guide-photos-safe.webp" width="680" height="600" loading="lazy" alt="FileSweep panel saying Safe to remove, with same content, same size and original is kept">
+<figcaption>The answer FileSweep gives for each copy.</figcaption></figure>
+
+<h2>Which duplicate photos does it find?</h2>
+<p>FileSweep looks for <strong>exact copies</strong>. That is what makes it safe: it never suggests deleting a photo just because it looks like another one.</p>
+<div class="tw"><table class="slim">
+<tr><th>Your photos</th><th>Does FileSweep list them?</th></tr>
+<tr><td>The same photo in two folders</td><td><strong>Yes</strong></td></tr>
+<tr><td>The same photo with another name, such as <code>IMG_2041.jpg</code> and <code>Wedding.jpg</code></td><td><strong>Yes</strong></td></tr>
+<tr><td>Phone photos copied to the PC twice</td><td><strong>Yes</strong>, when the files are identical</td></tr>
+<tr><td>A photo and its smaller version from a chat app</td><td>No, the app made a different file</td></tr>
+<tr><td>A photo and its edited or cropped version</td><td>No, both are kept</td></tr>
+<tr><td>Several shots of the same moment</td><td>No, choosing the best one is up to you</td></tr>
+</table></div>
+
+<h2>Before you delete any photo</h2>
+<ul>
+<li><strong>Check if the folder syncs with OneDrive.</strong> Windows 11 may keep Pictures in OneDrive. Deleting a synced photo on your PC also removes it from OneDrive and your other devices. With a personal account you can restore it from the OneDrive recycle bin for 30 days.</li>
+<li><strong>Keep a backup of photos you cannot replace.</strong> A second copy on an external drive is a backup, not clutter. Do not clean it away.</li>
+<li><strong>Look before you empty the Recycle Bin.</strong> The space comes back only when you empty it, so check your albums first.</li>
+</ul>
+
+<h2>Can you do it by hand?</h2>
+<p>Yes, for a small folder. Here are the two ways that need no download.</p>
+<h3>File Explorer</h3>
+<ol>
+<li>Open the <strong>Pictures</strong> folder and type <code>- Copy</code> in the search box. Then try <code>(1)</code>.</li>
+<li>Choose <strong>View</strong>, then <strong>Details</strong>, and click the <strong>Size</strong> column.</li>
+<li>Open the photos that have the same size, compare them by eye, and delete the extra one.</li>
+</ol>
+<p class="muted">This misses copies with different names, and you have to open every pair yourself.</p>
+<h3>PowerShell</h3>
+<p>Open <strong>Windows PowerShell</strong> from Start and paste this. It lists identical photos in your Pictures folder and deletes nothing.</p>
+""" + PHOTO_PS + r"""
+<p class="muted">Each block of lines is one photo and its copies. It does not say which is the original, and you delete each copy by hand. Photos stored only in OneDrive may be downloaded so they can be read.</p>
+
+<div class="tw"><table>
+<tr><th></th><th>FileSweep</th><th>File Explorer</th><th>PowerShell</th></tr>
+<tr><td>Finds copies with different names</td><td><strong>Yes</strong></td><td>No</td><td>Yes</td></tr>
+<tr><td>Shows which photo is the original</td><td><strong>Yes, and why</strong></td><td>No</td><td>No</td></tr>
+<tr><td>Shows the space you get back</td><td><strong>Yes</strong></td><td>No</td><td>No</td></tr>
+<tr><td>Removing the copies</td><td><strong>All at once, to the Recycle Bin</strong></td><td>By hand</td><td>By hand</td></tr>
+<tr><td>Cost</td><td>Free scan and 10 removals, then $14.99 once</td><td>Free</td><td>Free</td></tr>
+</table></div>
+
+<h2>Where do duplicate photos come from?</h2>
+<ul>
+<li><strong>Phone imports:</strong> you copied the whole camera folder again instead of only the new photos.</li>
+<li><strong>Downloads:</strong> the same picture saved twice becomes <code>photo (1).jpg</code>.</li>
+<li><strong>An old laptop:</strong> its Pictures folder was copied over "just in case".</li>
+<li><strong>Albums made by copying:</strong> one photo sits in the main folder and again in "Best of 2025".</li>
+</ul>
+<p>Copies of videos and documents pile up the same way. See <a href="/find-duplicate-files-windows-11/">how to find all duplicate files in Windows 11</a>.</p>
+
+<h2>Common questions</h2>
+""" + faq_html(PHOTO_FAQ_EN),
+ "faq":PHOTO_FAQ_EN},
+"ar": {"title":"حذف الصور المكررة في ويندوز 11 بأمان وبفحص مجاني",
+ "desc":"طريقة حذف الصور المكررة من الكمبيوتر في ويندوز 11 دون أن تفقد الأصل. افحص مجانًا مع FileSweep، واعرف أي نسخة حذفها آمن، وتراجع من سلة المحذوفات.",
+ "h1":"طريقة حذف الصور المكررة في ويندوز 11", "mod":"2026-12-22", "pub":"2026-12-22",
+ "cta_t":"اعرف صورك المكررة الآن، مجانًا",
+ "cta_p":"افحص مجلد الصور أو القرص كاملًا، وشاهد كل نسخة مطابقة والمساحة التي تأخذها. بدون حساب وبدون بطاقة. لويندوز 10 و11.",
+ "body":r"""
+<p class="lead">أسرع طريقة آمنة هي فحص مجلد الصور ببرنامج <strong>FileSweep</strong>. يجد النسخ المطابقة من صورك حتى لو اختلفت أسماؤها، ويوضح لك أيها الأصل، ولا ينقل إلى سلة المحذوفات إلا النسخ التي تختارها. والفحص مجاني.</p>
+<p><a class="btn" href="/?lang=ar" data-cta="1">حمّل FileSweep مجانًا</a></p>
+
+<h2>احذف الصور المكررة باستخدام FileSweep</h2>
+<ol>
+<li><strong>اختر مكان البحث.</strong> افتح FileSweep واضغط زر الاستعراض (Browse)، ثم اختر مجلد <strong>الصور</strong>. وإن كانت صورك موزعة في أكثر من مكان، فاختر القرص كاملًا.</li>
+<li><strong>ابدأ الفحص (Scan for Duplicates).</strong> يقارن FileSweep محتوى الملفات نفسها، لا أسماءها فقط.</li>
+<li><strong>اعرض الصور فقط.</strong> من قائمة النوع (Type) اختر الصور (Images). النسخ التي تهدر أكبر مساحة تظهر في الأعلى.</li>
+<li><strong>اضغط على أي صورة لتعرف لماذا هي نسخة.</strong> تخبرك اللوحة الجانبية هل حذفها آمن وأين يوجد الأصل.</li>
+<li><strong>حدّد النسخ وانقلها إلى سلة المحذوفات (Move selected to Recycle Bin).</strong> ويبقى الأصل في مكانه.</li>
+</ol>
+<figure><img src="/img/guide-photos-list.webp" width="1280" height="545" loading="lazy" alt="نتائج FileSweep بعد اختيار الصور فقط: صورة أصلية ونسخها، وبعضها محفوظ بأسماء مختلفة">
+<figcaption>فحص حقيقي في FileSweep بعد اختيار الصور فقط. الصورة نفسها محفوظة بأسماء مختلفة، ومع ذلك جمع FileSweep نسخها معًا. الواجهة في الصورة بالإنجليزية، والبرنامج يدعم العربية.</figcaption></figure>
+<p>يمكنك حذف 10 ملفات مجانًا للتجربة. وإن كان عندك أكثر، فالتنظيف غير المحدود <strong>بـ14.99 دولار مرة واحدة</strong>، بدون اشتراك.</p>
+
+<h2>كيف تعرف أي صورة تحتفظ بها؟</h2>
+<p>لا تحتاج إلى التخمين. لكل نسخة يجيبك FileSweep عن سؤال واحد: <em>هل حذف هذا الملف آمن؟</em> ويبيّن لك أن المحتوى متطابق، وأي ملف هو الأصل ولماذا. ثم يعيد التحقق من الملف لحظة التنظيف.</p>
+<figure class="narrow"><img src="/img/guide-photos-safe.webp" width="680" height="600" loading="lazy" alt="لوحة في FileSweep توضح أن حذف النسخة آمن لأن المحتوى والحجم متطابقان والأصل محفوظ">
+<figcaption>الإجابة التي يعطيك إياها FileSweep عن كل نسخة: «آمن للحذف»، والمحتوى نفسه، والحجم نفسه، والأصل محفوظ.</figcaption></figure>
+
+<h2>ما الصور المكررة التي يجدها؟</h2>
+<p>يبحث FileSweep عن <strong>النسخ المطابقة تمامًا</strong>. وهذا سبب أمانه: لا يقترح عليك حذف صورة لمجرد أنها تشبه صورة أخرى.</p>
+<div class="tw"><table class="slim">
+<tr><th>صورك</th><th>هل يعرضها FileSweep؟</th></tr>
+<tr><td>الصورة نفسها في مجلدين</td><td><strong>نعم</strong></td></tr>
+<tr><td>الصورة نفسها باسم آخر، مثل <code>IMG_2041.jpg</code> و<code>Wedding.jpg</code></td><td><strong>نعم</strong></td></tr>
+<tr><td>صور الجوال المنقولة إلى الكمبيوتر مرتين</td><td><strong>نعم</strong>، ما دامت الملفات متطابقة</td></tr>
+<tr><td>صورة ونسختها الأصغر من تطبيق محادثة</td><td>لا، لأن التطبيق أنشأ ملفًا مختلفًا</td></tr>
+<tr><td>صورة ونسختها المعدّلة أو المقصوصة</td><td>لا، تبقى الاثنتان</td></tr>
+<tr><td>عدة لقطات للحظة نفسها</td><td>لا، اختيار الأجمل يعود لك</td></tr>
+</table></div>
+
+<h2>قبل أن تحذف أي صورة</h2>
+<ul>
+<li><strong>تأكد هل المجلد متزامن مع OneDrive.</strong> قد يحفظ ويندوز 11 مجلد الصور داخل OneDrive. وحذف صورة متزامنة من الكمبيوتر يحذفها أيضًا من OneDrive ومن أجهزتك الأخرى. في الحساب الشخصي يمكنك استعادتها من سلة محذوفات OneDrive خلال 30 يومًا.</li>
+<li><strong>احتفظ بنسخة احتياطية من الصور التي لا تُعوَّض.</strong> النسخة الثانية على قرص خارجي هي نسخة احتياطية وليست فوضى، فلا تحذفها.</li>
+<li><strong>راجع قبل أن تفرغ سلة المحذوفات.</strong> المساحة لا ترجع إلا بعد تفريغها، فألقِ نظرة على ألبوماتك أولًا.</li>
+</ul>
+
+<h2>هل يمكنك حذفها يدويًا؟</h2>
+<p>نعم، إن كان المجلد صغيرًا. هاتان طريقتان لا تحتاجان إلى تنزيل أي شيء.</p>
+<h3>مستكشف الملفات</h3>
+<ol>
+<li>افتح مجلد <strong>الصور</strong> واكتب في مربع البحث <code>نسخة</code> أو <code>- Copy</code>، ثم جرّب <code>(1)</code>.</li>
+<li>من قائمة <strong>عرض</strong> اختر <strong>التفاصيل</strong>، ثم اضغط على عمود <strong>الحجم</strong>.</li>
+<li>افتح الصور التي لها الحجم نفسه، وقارنها بعينك، ثم احذف الزائدة.</li>
+</ol>
+<p class="muted">هذه الطريقة لا تجد النسخ ذات الأسماء المختلفة، وعليك فتح كل صورتين بنفسك.</p>
+<h3>أمر PowerShell</h3>
+<p>افتح <strong>Windows PowerShell</strong> من قائمة «ابدأ» والصق هذا الأمر. يعرض الصور المتطابقة في مجلد الصور ولا يحذف شيئًا.</p>
+""" + PHOTO_PS + r"""
+<p class="muted">كل مجموعة أسطر هي صورة واحدة ونسخها. لا يحدد الأمر أيها الأصل، وتحذف كل نسخة بنفسك. وقد تُنزَّل الصور المحفوظة في OneDrive فقط حتى تمكن قراءتها.</p>
+
+<div class="tw"><table>
+<tr><th></th><th>FileSweep</th><th>مستكشف الملفات</th><th>PowerShell</th></tr>
+<tr><td>يجد النسخ ذات الأسماء المختلفة</td><td><strong>نعم</strong></td><td>لا</td><td>نعم</td></tr>
+<tr><td>يوضح أي صورة هي الأصل</td><td><strong>نعم، مع السبب</strong></td><td>لا</td><td>لا</td></tr>
+<tr><td>يعرض المساحة التي تستعيدها</td><td><strong>نعم</strong></td><td>لا</td><td>لا</td></tr>
+<tr><td>حذف النسخ</td><td><strong>دفعة واحدة إلى سلة المحذوفات</strong></td><td>يدويًا</td><td>يدويًا</td></tr>
+<tr><td>التكلفة</td><td>الفحص وحذف 10 ملفات مجانًا، ثم 14.99 دولار مرة واحدة</td><td>مجاني</td><td>مجاني</td></tr>
+</table></div>
+
+<h2>من أين تأتي الصور المكررة؟</h2>
+<ul>
+<li><strong>نقل صور الجوال:</strong> نسخت مجلد الكاميرا كاملًا مرة ثانية بدل الصور الجديدة فقط.</li>
+<li><strong>التنزيلات:</strong> الصورة التي حفظتها مرتين تصبح <code>photo (1).jpg</code>.</li>
+<li><strong>اللابتوب القديم:</strong> نُقل مجلد صوره كاملًا «احتياطًا».</li>
+<li><strong>ألبومات صُنعت بالنسخ:</strong> الصورة في المجلد الرئيسي، ومرة ثانية في «أجمل صور 2025».</li>
+</ul>
+<p>نسخ الفيديو والمستندات تتراكم بالطريقة نفسها. شاهد <a href="/ar/find-duplicate-files-windows-11/">طريقة البحث عن كل الملفات المكررة في ويندوز 11</a>.</p>
+
+<h2>أسئلة شائعة</h2>
+""" + faq_html(PHOTO_FAQ_AR),
+ "faq":PHOTO_FAQ_AR},
 })
 
 # ---------------------------------------------------------------- Page 2: comparison
@@ -596,9 +791,9 @@ def render(page, lang):
 <nav class="crumb" aria-label="Breadcrumb"><a href="{t['home']}">FileSweep</a> › {t['guides']}</nav>
 <article>
 <h1>{d['h1']}</h1>
-<p class="muted">{t['updated'] if 'mod' not in d else ('Updated 8 December 2026' if lang=='en' else 'آخر تحديث: 8 ديسمبر 2026')}</p>
+<p class="muted">{t['updated'].replace('6 ', str(int(d.get('mod', UPDATED)[-2:])) + ' ', 1)}</p>
 {d['body']}
-<a class="cta" href="{t['home']}" data-cta="1"><strong>{t['cta_t']}</strong>{t['cta_p']}<br><span class="btn">{t['cta_b']}</span></a>
+<a class="cta" href="{t['home']}" data-cta="1"><strong>{d.get('cta_t', t['cta_t'])}</strong>{d.get('cta_p', t['cta_p'])}<br><span class="btn">{t['cta_b']}</span></a>
 <p class="muted">{t['disclose']}</p>
 </article>
 <section class="related"><h2>{t['related']}</h2>{rel}</section>

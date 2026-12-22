@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Delete Duplicate Photos in Windows 11 Safely</title>
+<meta name="description" content="Delete duplicate photos in Windows 11 without losing an original. Scan free with FileSweep, see which copy is safe to remove, and undo from the Recycle Bin.">
+<link rel="canonical" href="https://filesweep.app/delete-duplicate-photos-windows-11/">
+<link rel="alternate" hreflang="en" href="https://filesweep.app/delete-duplicate-photos-windows-11/">
+<link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/delete-duplicate-photos-windows-11/">
+<link rel="alternate" hreflang="x-default" href="https://filesweep.app/delete-duplicate-photos-windows-11/">
+<meta property="og:title" content="How to Delete Duplicate Photos in Windows 11 Safely">
+<meta property="og:description" content="Delete duplicate photos in Windows 11 without losing an original. Scan free with FileSweep, see which copy is safe to remove, and undo from the Recycle Bin.">
+<meta property="og:image" content="https://filesweep.app/img/app.jpg">
+<meta property="og:url" content="https://filesweep.app/delete-duplicate-photos-windows-11/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage";src:url(/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(/fonts/atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(/fonts/atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(/fonts/plexar-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(/fonts/plexar-700.woff2) format("woff2");font-weight:700;font-display:swap}
+body{margin:0;background:#F3F6FF;color:#161A3A;font:400 1.0625rem/1.7 "Atkinson",system-ui,sans-serif}
+html[lang="ar"] body{font-family:"PlexAr",system-ui,sans-serif;line-height:1.85}
+header,main,footer{width:min(780px,100% - 40px);margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+a{color:#4A1FE0}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#161A3A;font:800 1.25rem/1 "Bricolage",sans-serif}
+.brand img{width:32px;height:32px;border-radius:8px}
+.lang{font-weight:700;text-decoration:none}
+.crumb{font-size:.9rem;color:#565C82;margin-top:18px}
+.crumb a{color:#565C82}
+h1{font:800 clamp(2rem,5vw,2.9rem)/1.1 "Bricolage",sans-serif;letter-spacing:-.025em;margin:16px 0 12px}
+h2{font:800 1.45rem/1.3 "Bricolage",sans-serif;margin:44px 0 10px}
+h3{font-size:1.1rem;margin:26px 0 6px}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{font-family:"PlexAr",system-ui,sans-serif;letter-spacing:0;line-height:1.4}
+.lead{font-size:1.15rem;color:#2C3160}
+.muted{color:#565C82;font-size:.92rem}
+.box{background:#fff;border:1px solid #D9DFF3;border-radius:16px;padding:18px 22px;margin:22px 0}
+.box.warn{border-color:#FFC24A;background:#FFF9EC}
+pre{background:#121548;color:#E8EBFF;padding:16px 18px;border-radius:12px;overflow-x:auto;font-size:.88rem;line-height:1.55;direction:ltr;text-align:left}
+code{font-family:Consolas,"Cascadia Mono",monospace}
+p code,li code{background:#E6EAFA;padding:1px 6px;border-radius:6px;font-size:.92em}
+.tw{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:.95rem;min-width:620px}
+th,td{text-align:start;padding:11px 12px;border-bottom:1px solid #D9DFF3;vertical-align:top}
+th{background:#121548;color:#fff}
+th a{color:#fff}
+.cta{display:block;background:linear-gradient(135deg,#4A1FE0,#1E7BFF 60%,#14B8A6);color:#fff;border-radius:20px;padding:26px 26px;margin:40px 0;text-decoration:none}
+.cta strong{display:block;font:800 1.35rem/1.3 "Bricolage",sans-serif;margin-bottom:6px}
+html[lang="ar"] .cta strong{font-family:"PlexAr",system-ui,sans-serif}
+.btn{display:inline-block;background:#FFC24A;color:#161A3A;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none}
+.cta .btn{margin-top:12px}
+figure{margin:22px 0}
+figure img{display:block;width:100%;height:auto;border:1px solid #D9DFF3;border-radius:12px}
+figure.narrow img{max-width:520px}
+figcaption{color:#565C82;font-size:.92rem;margin-top:8px}
+table.slim{min-width:0}
+.related{margin:30px 0}
+.related a{display:block;margin:6px 0}
+footer{border-top:1px solid #D9DFF3;margin-top:50px;padding:22px 0 40px;font-size:.9rem;color:#565C82}
+footer a{color:#565C82;margin-inline-end:14px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to delete duplicate photos in Windows 11", "description": "Delete duplicate photos in Windows 11 without losing an original. Scan free with FileSweep, see which copy is safe to remove, and undo from the Recycle Bin.", "inLanguage": "en", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://filesweep.app/delete-duplicate-photos-windows-11/", "image": "https://filesweep.app/img/app.jpg", "author": {"@type": "Organization", "name": "FileSweep", "url": "https://filesweep.app/"}, "publisher": {"@type": "Organization", "name": "FileSweep", "logo": {"@type": "ImageObject", "url": "https://filesweep.app/img/logo.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FileSweep", "item": "https://filesweep.app/"}, {"@type": "ListItem", "position": 2, "name": "How to delete duplicate photos in Windows 11", "item": "https://filesweep.app/delete-duplicate-photos-windows-11/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Windows 11 have a duplicate photo finder?", "acceptedAnswer": {"@type": "Answer", "text": "Not built in. File Explorer can sort photos by name and size, but it does not check whether two pictures are the same file. FileSweep does that check for you, and scanning is free."}}, {"@type": "Question", "name": "Can FileSweep find photos that look similar?", "acceptedAnswer": {"@type": "Answer", "text": "No. FileSweep finds exact copies only, even when the file names are different. Two shots of the same scene, an edited version or a resized version are different files, so FileSweep leaves them alone."}}, {"@type": "Question", "name": "Will I lose photo quality if I delete duplicates?", "acceptedAnswer": {"@type": "Answer", "text": "No. An exact copy has the same content as the original, down to the last byte, so the photo you keep has the same quality."}}, {"@type": "Question", "name": "What if I delete the wrong photo?", "acceptedAnswer": {"@type": "Answer", "text": "FileSweep moves copies to the Recycle Bin and never deletes them for good. Open the Recycle Bin, right-click the photo and choose Restore."}}, {"@type": "Question", "name": "Are my photos uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The scan runs on your PC. FileSweep does not send your file names or results anywhere."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Scanning is free with no time limit, and you can remove 10 files free. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee."}}]}</script>
+<script>
+  window.GA_ID = "G-1YM7K8WKH2";
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+    region: ["GB","AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","CH"] });
+  gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  window.fsInternal = !!navigator.webdriver;
+  try {
+    const q = new URLSearchParams(location.search).get("internal");
+    if (q === "1") localStorage.setItem("fs_internal", "1");
+    if (q === "0") localStorage.removeItem("fs_internal");
+    if (localStorage.getItem("fs_internal") === "1") window.fsInternal = true;
+  } catch (e) {}
+  if (!window.fsInternal) {
+    const s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + window.GA_ID;
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    gtag("config", window.GA_ID);
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-cta]");
+    if (a && typeof gtag === "function" && !window.fsInternal)
+      gtag("event", "guide_cta_click", { guide: document.body.dataset.guide, page_language: document.documentElement.lang });
+  });
+</script>
+</head>
+<body data-guide="delete-duplicate-photos-windows-11">
+<header>
+<a class="brand" href="/"><img src="/img/logo-128.png" alt="" width="32" height="32">FileSweep</a>
+<a class="lang" href="/ar/delete-duplicate-photos-windows-11/" hreflang="ar" lang="ar">العربية</a>
+</header>
+<main>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">FileSweep</a> › Guides</nav>
+<article>
+<h1>How to delete duplicate photos in Windows 11</h1>
+<p class="muted">Updated 22 December 2026</p>
+
+<p class="lead">The quickest safe way is to scan your Pictures folder with <strong>FileSweep</strong>. It finds exact copies of your photos even when the names are different, shows which one is the original, and moves only the copies you choose to the Recycle Bin. Scanning is free.</p>
+<p><a class="btn" href="/" data-cta="1">Get FileSweep free</a></p>
+
+<h2>Delete duplicate photos with FileSweep</h2>
+<ol>
+<li><strong>Choose where to look.</strong> Open FileSweep, press <strong>Browse</strong> and pick your <strong>Pictures</strong> folder. If your photos are spread around, pick the whole drive.</li>
+<li><strong>Press Scan for Duplicates.</strong> FileSweep compares what is inside the files, not only their names.</li>
+<li><strong>Show photos only.</strong> Set <strong>Type</strong> to <strong>Images</strong>. The copies that waste the most space are at the top.</li>
+<li><strong>Click any photo to see why it is a copy.</strong> The panel on the side tells you if it is safe to remove and where the original is kept.</li>
+<li><strong>Tick the copies and press Move selected to Recycle Bin.</strong> The original stays where it is.</li>
+</ol>
+<figure><img src="/img/guide-photos-list.webp" width="1280" height="545" loading="lazy" alt="FileSweep results filtered to Images: one original and its copies, some saved under different file names">
+<figcaption>A real FileSweep scan filtered to images. The same picture was saved under different names, and FileSweep still grouped the copies.</figcaption></figure>
+<p>You can remove 10 files free to try it. If you have more to clean, unlimited cleaning is <strong>$14.99 once</strong>, with no subscription.</p>
+
+<h2>How do you know which photo to keep?</h2>
+<p>You do not have to guess. For every copy, FileSweep answers one question: <em>is it safe to remove this file?</em> It shows that the content is the same, which file is the original and why. It checks the file again at the moment you clean.</p>
+<figure class="narrow"><img src="/img/guide-photos-safe.webp" width="680" height="600" loading="lazy" alt="FileSweep panel saying Safe to remove, with same content, same size and original is kept">
+<figcaption>The answer FileSweep gives for each copy.</figcaption></figure>
+
+<h2>Which duplicate photos does it find?</h2>
+<p>FileSweep looks for <strong>exact copies</strong>. That is what makes it safe: it never suggests deleting a photo just because it looks like another one.</p>
+<div class="tw"><table class="slim">
+<tr><th>Your photos</th><th>Does FileSweep list them?</th></tr>
+<tr><td>The same photo in two folders</td><td><strong>Yes</strong></td></tr>
+<tr><td>The same photo with another name, such as <code>IMG_2041.jpg</code> and <code>Wedding.jpg</code></td><td><strong>Yes</strong></td></tr>
+<tr><td>Phone photos copied to the PC twice</td><td><strong>Yes</strong>, when the files are identical</td></tr>
+<tr><td>A photo and its smaller version from a chat app</td><td>No, the app made a different file</td></tr>
+<tr><td>A photo and its edited or cropped version</td><td>No, both are kept</td></tr>
+<tr><td>Several shots of the same moment</td><td>No, choosing the best one is up to you</td></tr>
+</table></div>
+
+<h2>Before you delete any photo</h2>
+<ul>
+<li><strong>Check if the folder syncs with OneDrive.</strong> Windows 11 may keep Pictures in OneDrive. Deleting a synced photo on your PC also removes it from OneDrive and your other devices. With a personal account you can restore it from the OneDrive recycle bin for 30 days.</li>
+<li><strong>Keep a backup of photos you cannot replace.</strong> A second copy on an external drive is a backup, not clutter. Do not clean it away.</li>
+<li><strong>Look before you empty the Recycle Bin.</strong> The space comes back only when you empty it, so check your albums first.</li>
+</ul>
+
+<h2>Can you do it by hand?</h2>
+<p>Yes, for a small folder. Here are the two ways that need no download.</p>
+<h3>File Explorer</h3>
+<ol>
+<li>Open the <strong>Pictures</strong> folder and type <code>- Copy</code> in the search box. Then try <code>(1)</code>.</li>
+<li>Choose <strong>View</strong>, then <strong>Details</strong>, and click the <strong>Size</strong> column.</li>
+<li>Open the photos that have the same size, compare them by eye, and delete the extra one.</li>
+</ol>
+<p class="muted">This misses copies with different names, and you have to open every pair yourself.</p>
+<h3>PowerShell</h3>
+<p>Open <strong>Windows PowerShell</strong> from Start and paste this. It lists identical photos in your Pictures folder and deletes nothing.</p>
+<pre><code>Get-ChildItem ([Environment]::GetFolderPath('MyPictures')) -Recurse -File -Include *.jpg,*.jpeg,*.png,*.heic |
+  Group-Object Length | Where-Object Count -gt 1 | ForEach-Object { $_.Group } |
+  Get-FileHash | Group-Object Hash | Where-Object Count -gt 1 |
+  ForEach-Object { $_.Group.Path; "" }</code></pre>
+<p class="muted">Each block of lines is one photo and its copies. It does not say which is the original, and you delete each copy by hand. Photos stored only in OneDrive may be downloaded so they can be read.</p>
+
+<div class="tw"><table>
+<tr><th></th><th>FileSweep</th><th>File Explorer</th><th>PowerShell</th></tr>
+<tr><td>Finds copies with different names</td><td><strong>Yes</strong></td><td>No</td><td>Yes</td></tr>
+<tr><td>Shows which photo is the original</td><td><strong>Yes, and why</strong></td><td>No</td><td>No</td></tr>
+<tr><td>Shows the space you get back</td><td><strong>Yes</strong></td><td>No</td><td>No</td></tr>
+<tr><td>Removing the copies</td><td><strong>All at once, to the Recycle Bin</strong></td><td>By hand</td><td>By hand</td></tr>
+<tr><td>Cost</td><td>Free scan and 10 removals, then $14.99 once</td><td>Free</td><td>Free</td></tr>
+</table></div>
+
+<h2>Where do duplicate photos come from?</h2>
+<ul>
+<li><strong>Phone imports:</strong> you copied the whole camera folder again instead of only the new photos.</li>
+<li><strong>Downloads:</strong> the same picture saved twice becomes <code>photo (1).jpg</code>.</li>
+<li><strong>An old laptop:</strong> its Pictures folder was copied over "just in case".</li>
+<li><strong>Albums made by copying:</strong> one photo sits in the main folder and again in "Best of 2025".</li>
+</ul>
+<p>Copies of videos and documents pile up the same way. See <a href="/find-duplicate-files-windows-11/">how to find all duplicate files in Windows 11</a>.</p>
+
+<h2>Common questions</h2>
+<h3>Does Windows 11 have a duplicate photo finder?</h3>
+<p>Not built in. File Explorer can sort photos by name and size, but it does not check whether two pictures are the same file. FileSweep does that check for you, and scanning is free.</p>
+<h3>Can FileSweep find photos that look similar?</h3>
+<p>No. FileSweep finds exact copies only, even when the file names are different. Two shots of the same scene, an edited version or a resized version are different files, so FileSweep leaves them alone.</p>
+<h3>Will I lose photo quality if I delete duplicates?</h3>
+<p>No. An exact copy has the same content as the original, down to the last byte, so the photo you keep has the same quality.</p>
+<h3>What if I delete the wrong photo?</h3>
+<p>FileSweep moves copies to the Recycle Bin and never deletes them for good. Open the Recycle Bin, right-click the photo and choose Restore.</p>
+<h3>Are my photos uploaded anywhere?</h3>
+<p>No. The scan runs on your PC. FileSweep does not send your file names or results anywhere.</p>
+<h3>Is it free?</h3>
+<p>Scanning is free with no time limit, and you can remove 10 files free. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee.</p>
+
+<a class="cta" href="/" data-cta="1"><strong>Find your duplicate photos, free</strong>Scan your Pictures folder or the whole drive and see every exact copy and the space it takes. No account, no card. Windows 10 and 11.<br><span class="btn">Get FileSweep free</span></a>
+<p class="muted">Written by the FileSweep team. Facts about other tools come from their own websites. Checked December 2026.</p>
+</article>
+<section class="related"><h2>More guides</h2><a href="/find-duplicate-files-windows-11/">How to find and delete duplicate files in Windows 11</a><a href="/best-duplicate-file-finder-windows/">The best duplicate file finder for Windows: easiest and safest</a><a href="/dupeguru-alternative/">Looking for a dupeGuru alternative on Windows?</a><a href="/duplicate-cleaner-pro-alternative/">Looking for a Duplicate Cleaner Pro alternative?</a><a href="/easy-duplicate-finder-alternative/">Looking for an Easy Duplicate Finder alternative?</a><a href="/ashisoft-duplicate-file-finder-alternative/">Looking for an Ashisoft Duplicate File Finder alternative?</a><a href="/duplicate-files-fixer-alternative/">Looking for a Duplicate Files Fixer alternative?</a><a href="/auslogics-duplicate-file-finder-alternative/">Looking for an Auslogics Duplicate File Finder alternative?</a></section>
+</main>
+<footer><a href="/">FileSweep</a><a href="/privacy.html">Privacy</a><a href="mailto:filesweep.help@gmail.com">Support</a><br>© 2026 FileSweep</footer>
+</body>
+</html>
