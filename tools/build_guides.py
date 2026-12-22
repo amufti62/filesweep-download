@@ -293,7 +293,7 @@ PAGES.append({"slug":"delete-duplicate-photos-windows-11", "kind":"howto",
 <li><strong>Click any photo to see why it is a copy.</strong> The panel on the side tells you if it is safe to remove and where the original is kept.</li>
 <li><strong>Tick the copies and press Move selected to Recycle Bin.</strong> The original stays where it is.</li>
 </ol>
-<figure><img src="/img/guide-photos-list.webp" width="1280" height="545" loading="lazy" alt="FileSweep results filtered to Images: one original and its copies, some saved under different file names">
+<figure class="narrow"><img src="/img/guide-photos-list.webp" width="782" height="545" loading="lazy" alt="FileSweep results filtered to Images: one original and its copies, some saved under different file names">
 <figcaption>A real FileSweep scan filtered to images. The same picture was saved under different names, and FileSweep still grouped the copies.</figcaption></figure>
 <p>You can remove 10 files free to try it. If you have more to clean, unlimited cleaning is <strong>$14.99 once</strong>, with no subscription.</p>
 
@@ -325,7 +325,7 @@ PAGES.append({"slug":"delete-duplicate-photos-windows-11", "kind":"howto",
 <p>Yes, for a small folder. Here are the two ways that need no download.</p>
 <h3>File Explorer</h3>
 <ol>
-<li>Open the <strong>Pictures</strong> folder and type <code>- Copy</code> in the search box. Then try <code>(1)</code>.</li>
+<li>Open the <strong>Pictures</strong> folder and type <code>-&nbsp;Copy</code> in the search box. Then try <code>(1)</code>.</li>
 <li>Choose <strong>View</strong>, then <strong>Details</strong>, and click the <strong>Size</strong> column.</li>
 <li>Open the photos that have the same size, compare them by eye, and delete the extra one.</li>
 </ol>
@@ -373,7 +373,7 @@ PAGES.append({"slug":"delete-duplicate-photos-windows-11", "kind":"howto",
 <li><strong>اضغط على أي صورة لتعرف لماذا هي نسخة.</strong> تخبرك اللوحة الجانبية هل حذفها آمن وأين يوجد الأصل.</li>
 <li><strong>حدّد النسخ وانقلها إلى سلة المحذوفات (Move selected to Recycle Bin).</strong> ويبقى الأصل في مكانه.</li>
 </ol>
-<figure><img src="/img/guide-photos-list.webp" width="1280" height="545" loading="lazy" alt="نتائج FileSweep بعد اختيار الصور فقط: صورة أصلية ونسخها، وبعضها محفوظ بأسماء مختلفة">
+<figure class="narrow"><img src="/img/guide-photos-list.webp" width="782" height="545" loading="lazy" alt="نتائج FileSweep بعد اختيار الصور فقط: صورة أصلية ونسخها، وبعضها محفوظ بأسماء مختلفة">
 <figcaption>فحص حقيقي في FileSweep بعد اختيار الصور فقط. الصورة نفسها محفوظة بأسماء مختلفة، ومع ذلك جمع FileSweep نسخها معًا. الواجهة في الصورة بالإنجليزية، والبرنامج يدعم العربية.</figcaption></figure>
 <p>يمكنك حذف 10 ملفات مجانًا للتجربة. وإن كان عندك أكثر، فالتنظيف غير المحدود <strong>بـ14.99 دولار مرة واحدة</strong>، بدون اشتراك.</p>
 
@@ -405,7 +405,7 @@ PAGES.append({"slug":"delete-duplicate-photos-windows-11", "kind":"howto",
 <p>نعم، إن كان المجلد صغيرًا. هاتان طريقتان لا تحتاجان إلى تنزيل أي شيء.</p>
 <h3>مستكشف الملفات</h3>
 <ol>
-<li>افتح مجلد <strong>الصور</strong> واكتب في مربع البحث <code>نسخة</code> أو <code>- Copy</code>، ثم جرّب <code>(1)</code>.</li>
+<li>افتح مجلد <strong>الصور</strong> واكتب في مربع البحث <code>نسخة</code> أو <code dir="ltr">- Copy</code>، ثم جرّب <code>(1)</code>.</li>
 <li>من قائمة <strong>عرض</strong> اختر <strong>التفاصيل</strong>، ثم اضغط على عمود <strong>الحجم</strong>.</li>
 <li>افتح الصور التي لها الحجم نفسه، وقارنها بعينك، ثم احذف الزائدة.</li>
 </ol>
