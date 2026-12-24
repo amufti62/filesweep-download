@@ -438,6 +438,141 @@ PAGES.append({"slug":"delete-duplicate-photos-windows-11", "kind":"howto",
  "faq":PHOTO_FAQ_AR},
 })
 
+# ---------------------------------------------------------------- C drive full how-to (24 Dec 2026)
+CDRIVE_FAQ_EN = [
+ ("Why is my C drive full when I haven't installed anything?", "Windows updates, temporary files, the Downloads folder and copies of the same files pile up over time. Copies are easy to miss because they hide under different names in different folders. FileSweep's Free Space Check shows how much space they take."),
+ ("Is it safe to delete duplicate files on the C drive?", "Yes, when only one copy is removed and the original stays. FileSweep keeps one copy of every file, checks each file again at the moment you clean, and moves copies to the Recycle Bin, so you can restore any of them. Files Windows protects are shown as read-only and are never removed."),
+ ("How much space will I get back?", "It depends on the PC. On one real PC, FileSweep found 4.1 GB in 10,345 duplicate files on the C drive. Run the free scan to see your own number before you pay anything."),
+ ("Should I buy a bigger drive?", "Clean first. A free scan and Windows' own cleanup often give back enough space. If the drive is still full after that, a bigger drive is the right fix."),
+ ("Is FileSweep free?", "Scanning is free with no time limit, and you can remove 10 files free. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee."),
+]
+CDRIVE_FAQ_AR = [
+ ("لماذا امتلأ القرص C مع أني لم أثبّت شيئًا جديدًا؟", "تحديثات ويندوز والملفات المؤقتة ومجلد التنزيلات ونسخ الملفات نفسها تتراكم مع الوقت. والنسخ المكررة يسهل أن تفوتك لأنها تختبئ بأسماء مختلفة في مجلدات مختلفة. فحص المساحة المجاني في FileSweep يوضح لك كم تأخذ."),
+ ("هل حذف الملفات المكررة من القرص C آمن؟", "نعم، ما دام الحذف للنسخة فقط ويبقى الأصل. FileSweep يحتفظ بنسخة واحدة من كل ملف، ويعيد التحقق من الملف لحظة التنظيف، وينقل النسخ إلى سلة المحذوفات فتستطيع استعادة أي منها. والملفات التي يحميها ويندوز تظهر للقراءة فقط ولا تُحذف أبدًا."),
+ ("كم مساحة سأستعيد؟", "يختلف من جهاز لآخر. على جهاز حقيقي واحد وجد FileSweep مساحة 4.1 جيجابايت في 10,345 ملفًا مكررًا على القرص C. شغّل الفحص المجاني لترى رقمك أنت قبل أن تدفع أي شيء."),
+ ("هل أشتري قرصًا أكبر؟", "نظّف أولًا. الفحص المجاني وأدوات التنظيف في ويندوز كثيرًا ما تعيد مساحة كافية. وإن بقي القرص ممتلئًا بعدها، فالقرص الأكبر هو الحل الصحيح."),
+ ("هل FileSweep مجاني؟", "الفحص مجاني بلا حد زمني، ويمكنك حذف 10 ملفات مجانًا. التنظيف غير المحدود بدفعة واحدة: 14.99 دولار لجهاز واحد أو 24.99 دولار لـ3 أجهزة، مع ضمان استرداد خلال 14 يومًا."),
+]
+
+PAGES.append({"slug":"c-drive-full-windows-11", "kind":"howto",
+"en": {"title":"C Drive Full in Windows 11? Free Up Space Safely (Free Scan)",
+ "desc":"C drive full in Windows 11? See how much space duplicate files take with FileSweep's free scan, remove the copies safely, then use Windows' own cleanup.",
+ "h1":"C drive full in Windows 11? How to free up space safely", "mod":"2026-12-24", "pub":"2026-12-24",
+ "cta_t":"See what is filling your C drive, free",
+ "cta_p":"FileSweep's Free Space Check scans the whole C drive and shows every exact copy and the space you get back. No account, no card. Windows 10 and 11.",
+ "body":r"""
+<p class="lead">Before you buy a bigger drive, find out how much of your C drive is copies of the same files. <strong>FileSweep</strong> scans the whole drive for free, shows the space you can get back, and removes only the copies you choose. The original of every file stays.</p>
+<p><a class="btn" href="/" data-cta="1">Get FileSweep free</a></p>
+
+<h2>Step 1: See how much space duplicates take</h2>
+<ol>
+<li><strong>Open FileSweep and type <code>C:/</code></strong> in the Folder box, or press <strong>Browse</strong> and pick the C drive.</li>
+<li><strong>Press Scan for Duplicates.</strong> FileSweep compares what is inside the files, so it finds copies even when the names are different.</li>
+<li><strong>Read the Recoverable space number.</strong> That is how much you get back by keeping one copy of each file.</li>
+</ol>
+<figure><img src="/img/guide-cdrive-scan.webp" width="1200" height="191" loading="lazy" alt="FileSweep scan of the C drive: 49,160 files scanned, 10,345 duplicate files, 4.1 GB recoverable space">
+<figcaption>A real FileSweep scan of the C drive on one PC: 10,345 duplicate files and 4.1 GB to get back. Your number will be different.</figcaption></figure>
+
+<h2>Step 2: Remove the copies safely</h2>
+<ol>
+<li><strong>Sort by Recoverable space</strong> so the copies that waste the most are at the top.</li>
+<li><strong>Click any file to see why it is a copy.</strong> FileSweep tells you if it is safe to remove and where the original is kept.</li>
+<li><strong>Press Select all duplicates</strong>, or tick only the ones you want.</li>
+<li><strong>Press Move selected to Recycle Bin.</strong> FileSweep checks each file once more first. Then empty the Recycle Bin to get the space back.</li>
+</ol>
+<p>Files that Windows protects are marked read-only and are never moved. You can remove 10 files free to try it. Unlimited cleaning is <strong>$14.99 once</strong>, with no subscription.</p>
+
+<h2>Step 3: Use Windows' own cleanup</h2>
+<p>Windows 11 can clear the files it makes itself. Do this after removing duplicates.</p>
+<ol>
+<li>Open <strong>Settings</strong>, then <strong>System</strong>, then <strong>Storage</strong>.</li>
+<li>Choose <strong>Cleanup recommendations</strong> and look at temporary files, large unused files and apps you no longer use.</li>
+<li>Turn on <strong>Storage Sense</strong> so Windows empties temporary files and the Recycle Bin by itself.</li>
+</ol>
+<p class="muted">Leave the Downloads box unticked in Temporary files unless you have checked the folder. Windows deletes everything in it.</p>
+
+<div class="tw"><table>
+<tr><th></th><th>FileSweep</th><th>Windows Storage settings</th></tr>
+<tr><td>Finds copies of your own files</td><td><strong>Yes, even with different names</strong></td><td>No</td></tr>
+<tr><td>Shows the space you get back before cleaning</td><td><strong>Yes</strong></td><td>For temporary files only</td></tr>
+<tr><td>Keeps the original of every file</td><td><strong>Yes, and says why</strong></td><td>Not applicable</td></tr>
+<tr><td>Clears update and temporary files</td><td>No</td><td><strong>Yes</strong></td></tr>
+<tr><td>Cost</td><td>Free scan and 10 removals, then $14.99 once</td><td>Free</td></tr>
+</table></div>
+<p>The two work well together: Windows clears its own leftovers, and FileSweep clears the copies of your photos, videos and documents.</p>
+
+<h2>Where does the space go?</h2>
+<ul>
+<li><strong>The same files in many places:</strong> a folder copied to the Desktop "just in case", phone photos imported twice, work files saved again under a new name.</li>
+<li><strong>Downloads:</strong> installers and files downloaded more than once, such as <code>report (1).pdf</code>.</li>
+<li><strong>Old PC backups:</strong> a whole old laptop copied into one folder.</li>
+<li><strong>Windows itself:</strong> update files and temporary files, which Step 3 clears.</li>
+</ul>
+<p>For photos only, see <a href="/delete-duplicate-photos-windows-11/">how to delete duplicate photos in Windows 11</a>.</p>
+
+<h2>Common questions</h2>
+""" + faq_html(CDRIVE_FAQ_EN),
+ "faq":CDRIVE_FAQ_EN},
+"ar": {"title":"القرص C ممتلئ في ويندوز 11؟ وفّر المساحة بأمان (فحص مجاني)",
+ "desc":"امتلأ القرص C في ويندوز 11؟ اعرف كم تأخذ الملفات المكررة بفحص FileSweep المجاني، واحذف النسخ بأمان، ثم استخدم أدوات التنظيف في ويندوز.",
+ "h1":"القرص C ممتلئ في ويندوز 11؟ طريقة توفير المساحة بأمان", "mod":"2026-12-24", "pub":"2026-12-24",
+ "cta_t":"اعرف ما الذي يملأ القرص C، مجانًا",
+ "cta_p":"فحص المساحة المجاني في FileSweep يفحص القرص C كاملًا ويعرض كل نسخة مطابقة والمساحة التي تستعيدها. بدون حساب وبدون بطاقة. لويندوز 10 و11.",
+ "body":r"""
+<p class="lead">قبل أن تشتري قرصًا أكبر، اعرف كم من القرص C عبارة عن نسخ من الملفات نفسها. <strong>FileSweep</strong> يفحص القرص كاملًا مجانًا، ويعرض المساحة التي تستعيدها، ولا يحذف إلا النسخ التي تختارها. ويبقى الأصل من كل ملف.</p>
+<p><a class="btn" href="/?lang=ar" data-cta="1">حمّل FileSweep مجانًا</a></p>
+
+<h2>الخطوة 1: اعرف كم تأخذ الملفات المكررة</h2>
+<ol>
+<li><strong>افتح FileSweep واكتب <code dir="ltr">C:/</code></strong> في خانة المجلد (Folder)، أو اضغط زر الاستعراض (Browse) واختر القرص C.</li>
+<li><strong>ابدأ الفحص (Scan for Duplicates).</strong> يقارن FileSweep محتوى الملفات نفسها، فيجد النسخ حتى لو اختلفت أسماؤها.</li>
+<li><strong>انظر إلى رقم المساحة القابلة للاستعادة (Recoverable space).</strong> هذه هي المساحة التي ترجع لك إذا احتفظت بنسخة واحدة من كل ملف.</li>
+</ol>
+<figure><img src="/img/guide-cdrive-scan.webp" width="1200" height="191" loading="lazy" alt="فحص FileSweep للقرص C: فحص 49,160 ملفًا، و10,345 ملفًا مكررًا، و4.1 جيجابايت قابلة للاستعادة">
+<figcaption>فحص حقيقي في FileSweep للقرص C على جهاز واحد: 10,345 ملفًا مكررًا و4.1 جيجابايت يمكن استعادتها. رقمك سيكون مختلفًا. الواجهة في الصورة بالإنجليزية، والبرنامج يدعم العربية.</figcaption></figure>
+
+<h2>الخطوة 2: احذف النسخ بأمان</h2>
+<ol>
+<li><strong>رتّب حسب المساحة القابلة للاستعادة (Recoverable space)</strong> لتظهر النسخ التي تهدر أكبر مساحة في الأعلى.</li>
+<li><strong>اضغط على أي ملف لتعرف لماذا هو نسخة.</strong> يخبرك FileSweep هل حذفه آمن وأين يوجد الأصل.</li>
+<li><strong>اضغط تحديد كل النسخ (Select all duplicates)</strong>، أو حدّد ما تريده فقط.</li>
+<li><strong>انقلها إلى سلة المحذوفات (Move selected to Recycle Bin).</strong> يتحقق FileSweep من كل ملف مرة أخيرة قبل النقل. ثم أفرغ سلة المحذوفات لتستعيد المساحة.</li>
+</ol>
+<p>الملفات التي يحميها ويندوز تظهر للقراءة فقط ولا تُنقل أبدًا. يمكنك حذف 10 ملفات مجانًا للتجربة. والتنظيف غير المحدود <strong>بـ14.99 دولار مرة واحدة</strong>، بدون اشتراك.</p>
+
+<h2>الخطوة 3: استخدم أدوات التنظيف في ويندوز</h2>
+<p>ويندوز 11 يستطيع حذف الملفات التي ينشئها بنفسه. افعل هذا بعد حذف الملفات المكررة.</p>
+<ol>
+<li>افتح <strong>الإعدادات</strong>، ثم <strong>النظام</strong>، ثم <strong>التخزين</strong>.</li>
+<li>اختر <strong>توصيات التنظيف</strong> وراجع الملفات المؤقتة والملفات الكبيرة غير المستخدمة والتطبيقات التي لم تعد تحتاجها.</li>
+<li>شغّل <strong>استشعار التخزين</strong> ليحذف ويندوز الملفات المؤقتة ويفرغ سلة المحذوفات تلقائيًا.</li>
+</ol>
+<p class="muted">لا تحدد خيار «التنزيلات» في الملفات المؤقتة إلا بعد مراجعة المجلد، لأن ويندوز يحذف كل ما فيه.</p>
+
+<div class="tw"><table>
+<tr><th></th><th>FileSweep</th><th>إعدادات التخزين في ويندوز</th></tr>
+<tr><td>يجد نسخ ملفاتك أنت</td><td><strong>نعم، حتى لو اختلفت الأسماء</strong></td><td>لا</td></tr>
+<tr><td>يعرض المساحة قبل التنظيف</td><td><strong>نعم</strong></td><td>للملفات المؤقتة فقط</td></tr>
+<tr><td>يحتفظ بالأصل من كل ملف</td><td><strong>نعم، مع السبب</strong></td><td>لا ينطبق</td></tr>
+<tr><td>يحذف ملفات التحديثات والملفات المؤقتة</td><td>لا</td><td><strong>نعم</strong></td></tr>
+<tr><td>التكلفة</td><td>الفحص وحذف 10 ملفات مجانًا، ثم 14.99 دولار مرة واحدة</td><td>مجاني</td></tr>
+</table></div>
+<p>الاثنان يكمل أحدهما الآخر: ويندوز يحذف مخلفاته، وFileSweep يحذف نسخ صورك وفيديوهاتك ومستنداتك.</p>
+
+<h2>أين تذهب المساحة؟</h2>
+<ul>
+<li><strong>الملفات نفسها في أماكن كثيرة:</strong> مجلد نُسخ إلى سطح المكتب «احتياطًا»، وصور جوال نُقلت مرتين، وملفات عمل حُفظت مرة ثانية باسم جديد.</li>
+<li><strong>التنزيلات:</strong> برامج تثبيت وملفات نُزّلت أكثر من مرة، مثل <code>report (1).pdf</code>.</li>
+<li><strong>نسخ الأجهزة القديمة:</strong> لابتوب قديم كامل نُسخ في مجلد واحد.</li>
+<li><strong>ويندوز نفسه:</strong> ملفات التحديثات والملفات المؤقتة، وتحذفها الخطوة 3.</li>
+</ul>
+<p>للصور فقط، شاهد <a href="/ar/delete-duplicate-photos-windows-11/">طريقة حذف الصور المكررة في ويندوز 11</a>.</p>
+
+<h2>أسئلة شائعة</h2>
+""" + faq_html(CDRIVE_FAQ_AR),
+ "faq":CDRIVE_FAQ_AR},
+})
+
 # ---------------------------------------------------------------- Page 2: comparison
 PAGES.append({"slug":"best-duplicate-file-finder-windows", "kind":"article",
 "en": {"title":"Best Duplicate File Finder for Windows 10 and 11: Free and Paid (2026)",
