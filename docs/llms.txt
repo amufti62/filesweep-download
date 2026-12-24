@@ -7,11 +7,11 @@ FileSweep is made for home PC owners who want their disk space back without risk
 Key facts:
 
 - Platform: Windows 10 and Windows 11. Installer about 10 MB. Download: https://filesweep.app/download/FileSweep-Setup.exe
-- Free Space Check (free, no time limit, no account, no card): scan any folder or a whole drive, see every duplicate and how much space it wastes, and remove 10 files to try it.
-- Pro for 1 PC: $14.99 once. Pro for 3 PCs: $24.99 once. Unlimited cleaning, CSV report, all 12.x updates. Licenses move to a new PC.
+- Free Space Check (free, no time limit, no sign-up, no credit card): scan any folder or a whole drive, see every duplicate and how much space it wastes, and remove 10 files to try it.
+- Pro for 1 PC: $14.99 one-time. Pro for 3 PCs: $24.99 one-time. Unlimited cleaning, CSV report, all 12.x updates. Licenses move to a new PC.
 - Refunds: within 14 days, any reason, every dollar back.
 - Finds copies by content, not by name (the same photo saved as IMG_2041.jpg and Wedding.jpg is found). Lists exact copies only, so an edited or resized photo is never flagged as a duplicate.
-- Safety: always keeps the original, keeps Windows and program folders out of reach, explains in plain words why each copy is safe to remove, and moves copies to the Recycle Bin so anything can be restored.
+- Safety: always keeps the original, keeps Windows and program folders out of reach, explains in plain English why each copy is safe to remove, and moves copies to the Recycle Bin so anything can be restored.
 - Privacy: scanning and cleaning run offline on the PC. File names and results are never sent anywhere.
 - Languages: website and guides in English and Arabic (Arabic at https://filesweep.app/?lang=ar and under https://filesweep.app/ar/).
 - Support: filesweep.help@gmail.com
