@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حذف الصور المكررة في ويندوز 11 بأمان وبفحص مجاني</title>
+<meta name="description" content="طريقة حذف الصور المكررة من الكمبيوتر في ويندوز 11 دون أن تفقد الأصل. افحص مجانًا مع FileSweep، واعرف أي نسخة حذفها آمن، وتراجع من سلة المحذوفات.">
+<link rel="canonical" href="https://filesweep.app/ar/delete-duplicate-photos-windows-11/">
+<link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/delete-duplicate-photos-windows-11/">
+<link rel="alternate" hreflang="en" href="https://filesweep.app/delete-duplicate-photos-windows-11/">
+<link rel="alternate" hreflang="x-default" href="https://filesweep.app/delete-duplicate-photos-windows-11/">
+<meta property="og:title" content="حذف الصور المكررة في ويندوز 11 بأمان وبفحص مجاني">
+<meta property="og:description" content="طريقة حذف الصور المكررة من الكمبيوتر في ويندوز 11 دون أن تفقد الأصل. افحص مجانًا مع FileSweep، واعرف أي نسخة حذفها آمن، وتراجع من سلة المحذوفات.">
+<meta property="og:image" content="https://filesweep.app/img/app.jpg">
+<meta property="og:url" content="https://filesweep.app/ar/delete-duplicate-photos-windows-11/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preload" href="/fonts/plexar-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage";src:url(/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(/fonts/atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(/fonts/atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(/fonts/plexar-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(/fonts/plexar-700.woff2) format("woff2");font-weight:700;font-display:swap}
+body{margin:0;background:#F3F6FF;color:#161A3A;font:400 1.0625rem/1.7 "Atkinson",system-ui,sans-serif}
+html[lang="ar"] body{font-family:"PlexAr",system-ui,sans-serif;line-height:1.85}
+header,main,footer{width:min(780px,100% - 40px);margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+a{color:#4A1FE0}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#161A3A;font:800 1.25rem/1 "Bricolage",sans-serif}
+.brand img{width:32px;height:32px;border-radius:8px}
+.lang{font-weight:700;text-decoration:none}
+.crumb{font-size:.9rem;color:#565C82;margin-top:18px}
+.crumb a{color:#565C82}
+h1{font:800 clamp(2rem,5vw,2.9rem)/1.1 "Bricolage",sans-serif;letter-spacing:-.025em;margin:16px 0 12px}
+h2{font:800 1.45rem/1.3 "Bricolage",sans-serif;margin:44px 0 10px}
+h3{font-size:1.1rem;margin:26px 0 6px}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{font-family:"PlexAr",system-ui,sans-serif;letter-spacing:0;line-height:1.4}
+.lead{font-size:1.15rem;color:#2C3160}
+.muted{color:#565C82;font-size:.92rem}
+.box{background:#fff;border:1px solid #D9DFF3;border-radius:16px;padding:18px 22px;margin:22px 0}
+.box.warn{border-color:#FFC24A;background:#FFF9EC}
+pre{background:#121548;color:#E8EBFF;padding:16px 18px;border-radius:12px;overflow-x:auto;font-size:.88rem;line-height:1.55;direction:ltr;text-align:left}
+code{font-family:Consolas,"Cascadia Mono",monospace}
+p code,li code{background:#E6EAFA;padding:1px 6px;border-radius:6px;font-size:.92em}
+.tw{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:.95rem;min-width:620px}
+th,td{text-align:start;padding:11px 12px;border-bottom:1px solid #D9DFF3;vertical-align:top}
+th{background:#121548;color:#fff}
+th a{color:#fff}
+.cta{display:block;background:linear-gradient(135deg,#4A1FE0,#1E7BFF 60%,#14B8A6);color:#fff;border-radius:20px;padding:26px 26px;margin:40px 0;text-decoration:none}
+.cta strong{display:block;font:800 1.35rem/1.3 "Bricolage",sans-serif;margin-bottom:6px}
+html[lang="ar"] .cta strong{font-family:"PlexAr",system-ui,sans-serif}
+.btn{display:inline-block;background:#FFC24A;color:#161A3A;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none}
+.cta .btn{margin-top:12px}
+figure{margin:22px 0}
+figure img{display:block;width:100%;height:auto;border:1px solid #D9DFF3;border-radius:12px}
+figure.narrow img{max-width:520px}
+figcaption{color:#565C82;font-size:.92rem;margin-top:8px}
+table.slim{min-width:0}
+.related{margin:30px 0}
+.related a{display:block;margin:6px 0}
+footer{border-top:1px solid #D9DFF3;margin-top:50px;padding:22px 0 40px;font-size:.9rem;color:#565C82}
+footer a{color:#565C82;margin-inline-end:14px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "طريقة حذف الصور المكررة في ويندوز 11", "description": "طريقة حذف الصور المكررة من الكمبيوتر في ويندوز 11 دون أن تفقد الأصل. افحص مجانًا مع FileSweep، واعرف أي نسخة حذفها آمن، وتراجع من سلة المحذوفات.", "inLanguage": "ar", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://filesweep.app/ar/delete-duplicate-photos-windows-11/", "image": "https://filesweep.app/img/app.jpg", "author": {"@type": "Organization", "name": "FileSweep", "url": "https://filesweep.app/"}, "publisher": {"@type": "Organization", "name": "FileSweep", "logo": {"@type": "ImageObject", "url": "https://filesweep.app/img/logo.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FileSweep", "item": "https://filesweep.app/?lang=ar"}, {"@type": "ListItem", "position": 2, "name": "طريقة حذف الصور المكررة في ويندوز 11", "item": "https://filesweep.app/ar/delete-duplicate-photos-windows-11/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل في ويندوز 11 أداة لحذف الصور المكررة؟", "acceptedAnswer": {"@type": "Answer", "text": "لا توجد أداة مدمجة. مستكشف الملفات يرتب الصور حسب الاسم والحجم، لكنه لا يتحقق هل الصورتان ملف واحد فعلًا. FileSweep يقوم بهذا التحقق عنك، والفحص مجاني."}}, {"@type": "Question", "name": "هل يجد FileSweep الصور المتشابهة؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. FileSweep يجد النسخ المطابقة تمامًا فقط، حتى لو اختلفت أسماؤها. لقطتان لنفس المشهد، أو صورة معدّلة، أو صورة بحجم أصغر هي ملفات مختلفة، لذلك لا يقترح حذفها."}}, {"@type": "Question", "name": "هل تقل جودة صوري إذا حذفت المكرر؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. النسخة المطابقة لها نفس محتوى الأصل بالكامل، فالصورة التي تبقى عندك بنفس الجودة."}}, {"@type": "Question", "name": "ماذا لو حذفت صورة بالخطأ؟", "acceptedAnswer": {"@type": "Answer", "text": "FileSweep ينقل النسخ إلى سلة المحذوفات ولا يحذفها نهائيًا. افتح سلة المحذوفات، واضغط على الصورة بالزر الأيمن، ثم اختر «استعادة»."}}, {"@type": "Question", "name": "هل تُرفع صوري إلى الإنترنت؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. الفحص يجري على جهازك، ولا يرسل FileSweep أسماء ملفاتك أو النتائج إلى أي مكان."}}, {"@type": "Question", "name": "هل هو مجاني؟", "acceptedAnswer": {"@type": "Answer", "text": "الفحص مجاني بلا حد زمني، ويمكنك حذف 10 ملفات مجانًا. التنظيف غير المحدود بدفعة واحدة: 14.99 دولار لجهاز واحد أو 24.99 دولار لـ3 أجهزة، مع ضمان استرداد خلال 14 يومًا."}}]}</script>
+<script>
+  window.GA_ID = "G-1YM7K8WKH2";
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+    region: ["GB","AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","CH"] });
+  gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  window.fsInternal = !!navigator.webdriver;
+  try {
+    const q = new URLSearchParams(location.search).get("internal");
+    if (q === "1") localStorage.setItem("fs_internal", "1");
+    if (q === "0") localStorage.removeItem("fs_internal");
+    if (localStorage.getItem("fs_internal") === "1") window.fsInternal = true;
+  } catch (e) {}
+  if (!window.fsInternal) {
+    const s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + window.GA_ID;
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    gtag("config", window.GA_ID);
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-cta]");
+    if (a && typeof gtag === "function" && !window.fsInternal)
+      gtag("event", "guide_cta_click", { guide: document.body.dataset.guide, page_language: document.documentElement.lang });
+  });
+</script>
+</head>
+<body data-guide="delete-duplicate-photos-windows-11">
+<header>
+<a class="brand" href="/?lang=ar"><img src="/img/logo-128.png" alt="" width="32" height="32">FileSweep</a>
+<a class="lang" href="/delete-duplicate-photos-windows-11/" hreflang="en" lang="en">English</a>
+</header>
+<main>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/?lang=ar">FileSweep</a> › أدلة</nav>
+<article>
+<h1>طريقة حذف الصور المكررة في ويندوز 11</h1>
+<p class="muted">آخر تحديث: 22 ديسمبر 2026</p>
+
+<p class="lead">أسرع طريقة آمنة هي فحص مجلد الصور ببرنامج <strong>FileSweep</strong>. يجد النسخ المطابقة من صورك حتى لو اختلفت أسماؤها، ويوضح لك أيها الأصل، ولا ينقل إلى سلة المحذوفات إلا النسخ التي تختارها. والفحص مجاني.</p>
+<p><a class="btn" href="/?lang=ar" data-cta="1">حمّل FileSweep مجانًا</a></p>
+
+<h2>احذف الصور المكررة باستخدام FileSweep</h2>
+<ol>
+<li><strong>اختر مكان البحث.</strong> افتح FileSweep واضغط زر الاستعراض (Browse)، ثم اختر مجلد <strong>الصور</strong>. وإن كانت صورك موزعة في أكثر من مكان، فاختر القرص كاملًا.</li>
+<li><strong>ابدأ الفحص (Scan for Duplicates).</strong> يقارن FileSweep محتوى الملفات نفسها، لا أسماءها فقط.</li>
+<li><strong>اعرض الصور فقط.</strong> من قائمة النوع (Type) اختر الصور (Images). النسخ التي تهدر أكبر مساحة تظهر في الأعلى.</li>
+<li><strong>اضغط على أي صورة لتعرف لماذا هي نسخة.</strong> تخبرك اللوحة الجانبية هل حذفها آمن وأين يوجد الأصل.</li>
+<li><strong>حدّد النسخ وانقلها إلى سلة المحذوفات (Move selected to Recycle Bin).</strong> ويبقى الأصل في مكانه.</li>
+</ol>
+<figure class="narrow"><img src="/img/guide-photos-list.webp" width="782" height="545" loading="lazy" alt="نتائج FileSweep بعد اختيار الصور فقط: صورة أصلية ونسخها، وبعضها محفوظ بأسماء مختلفة">
+<figcaption>فحص حقيقي في FileSweep بعد اختيار الصور فقط. الصورة نفسها محفوظة بأسماء مختلفة، ومع ذلك جمع FileSweep نسخها معًا. الواجهة في الصورة بالإنجليزية، والبرنامج يدعم العربية.</figcaption></figure>
+<p>يمكنك حذف 10 ملفات مجانًا للتجربة. وإن كان عندك أكثر، فالتنظيف غير المحدود <strong>بـ14.99 دولار مرة واحدة</strong>، بدون اشتراك.</p>
+
+<h2>كيف تعرف أي صورة تحتفظ بها؟</h2>
+<p>لا تحتاج إلى التخمين. لكل نسخة يجيبك FileSweep عن سؤال واحد: <em>هل حذف هذا الملف آمن؟</em> ويبيّن لك أن المحتوى متطابق، وأي ملف هو الأصل ولماذا. ثم يعيد التحقق من الملف لحظة التنظيف.</p>
+<figure class="narrow"><img src="/img/guide-photos-safe.webp" width="680" height="600" loading="lazy" alt="لوحة في FileSweep توضح أن حذف النسخة آمن لأن المحتوى والحجم متطابقان والأصل محفوظ">
+<figcaption>الإجابة التي يعطيك إياها FileSweep عن كل نسخة: «آمن للحذف»، والمحتوى نفسه، والحجم نفسه، والأصل محفوظ.</figcaption></figure>
+
+<h2>ما الصور المكررة التي يجدها؟</h2>
+<p>يبحث FileSweep عن <strong>النسخ المطابقة تمامًا</strong>. وهذا سبب أمانه: لا يقترح عليك حذف صورة لمجرد أنها تشبه صورة أخرى.</p>
+<div class="tw"><table class="slim">
+<tr><th>صورك</th><th>هل يعرضها FileSweep؟</th></tr>
+<tr><td>الصورة نفسها في مجلدين</td><td><strong>نعم</strong></td></tr>
+<tr><td>الصورة نفسها باسم آخر، مثل <code>IMG_2041.jpg</code> و<code>Wedding.jpg</code></td><td><strong>نعم</strong></td></tr>
+<tr><td>صور الجوال المنقولة إلى الكمبيوتر مرتين</td><td><strong>نعم</strong>، ما دامت الملفات متطابقة</td></tr>
+<tr><td>صورة ونسختها الأصغر من تطبيق محادثة</td><td>لا، لأن التطبيق أنشأ ملفًا مختلفًا</td></tr>
+<tr><td>صورة ونسختها المعدّلة أو المقصوصة</td><td>لا، تبقى الاثنتان</td></tr>
+<tr><td>عدة لقطات للحظة نفسها</td><td>لا، اختيار الأجمل يعود لك</td></tr>
+</table></div>
+
+<h2>قبل أن تحذف أي صورة</h2>
+<ul>
+<li><strong>تأكد هل المجلد متزامن مع OneDrive.</strong> قد يحفظ ويندوز 11 مجلد الصور داخل OneDrive. وحذف صورة متزامنة من الكمبيوتر يحذفها أيضًا من OneDrive ومن أجهزتك الأخرى. في الحساب الشخصي يمكنك استعادتها من سلة محذوفات OneDrive خلال 30 يومًا.</li>
+<li><strong>احتفظ بنسخة احتياطية من الصور التي لا تُعوَّض.</strong> النسخة الثانية على قرص خارجي هي نسخة احتياطية وليست فوضى، فلا تحذفها.</li>
+<li><strong>راجع قبل أن تفرغ سلة المحذوفات.</strong> المساحة لا ترجع إلا بعد تفريغها، فألقِ نظرة على ألبوماتك أولًا.</li>
+</ul>
+
+<h2>هل يمكنك حذفها يدويًا؟</h2>
+<p>نعم، إن كان المجلد صغيرًا. هاتان طريقتان لا تحتاجان إلى تنزيل أي شيء.</p>
+<h3>مستكشف الملفات</h3>
+<ol>
+<li>افتح مجلد <strong>الصور</strong> واكتب في مربع البحث <code>نسخة</code> أو <code dir="ltr">- Copy</code>، ثم جرّب <code>(1)</code>.</li>
+<li>من قائمة <strong>عرض</strong> اختر <strong>التفاصيل</strong>، ثم اضغط على عمود <strong>الحجم</strong>.</li>
+<li>افتح الصور التي لها الحجم نفسه، وقارنها بعينك، ثم احذف الزائدة.</li>
+</ol>
+<p class="muted">هذه الطريقة لا تجد النسخ ذات الأسماء المختلفة، وعليك فتح كل صورتين بنفسك.</p>
+<h3>أمر PowerShell</h3>
+<p>افتح <strong>Windows PowerShell</strong> من قائمة «ابدأ» والصق هذا الأمر. يعرض الصور المتطابقة في مجلد الصور ولا يحذف شيئًا.</p>
+<pre><code>Get-ChildItem ([Environment]::GetFolderPath('MyPictures')) -Recurse -File -Include *.jpg,*.jpeg,*.png,*.heic |
+  Group-Object Length | Where-Object Count -gt 1 | ForEach-Object { $_.Group } |
+  Get-FileHash | Group-Object Hash | Where-Object Count -gt 1 |
+  ForEach-Object { $_.Group.Path; "" }</code></pre>
+<p class="muted">كل مجموعة أسطر هي صورة واحدة ونسخها. لا يحدد الأمر أيها الأصل، وتحذف كل نسخة بنفسك. وقد تُنزَّل الصور المحفوظة في OneDrive فقط حتى تمكن قراءتها.</p>
+
+<div class="tw"><table>
+<tr><th></th><th>FileSweep</th><th>مستكشف الملفات</th><th>PowerShell</th></tr>
+<tr><td>يجد النسخ ذات الأسماء المختلفة</td><td><strong>نعم</strong></td><td>لا</td><td>نعم</td></tr>
+<tr><td>يوضح أي صورة هي الأصل</td><td><strong>نعم، مع السبب</strong></td><td>لا</td><td>لا</td></tr>
+<tr><td>يعرض المساحة التي تستعيدها</td><td><strong>نعم</strong></td><td>لا</td><td>لا</td></tr>
+<tr><td>حذف النسخ</td><td><strong>دفعة واحدة إلى سلة المحذوفات</strong></td><td>يدويًا</td><td>يدويًا</td></tr>
+<tr><td>التكلفة</td><td>الفحص وحذف 10 ملفات مجانًا، ثم 14.99 دولار مرة واحدة</td><td>مجاني</td><td>مجاني</td></tr>
+</table></div>
+
+<h2>من أين تأتي الصور المكررة؟</h2>
+<ul>
+<li><strong>نقل صور الجوال:</strong> نسخت مجلد الكاميرا كاملًا مرة ثانية بدل الصور الجديدة فقط.</li>
+<li><strong>التنزيلات:</strong> الصورة التي حفظتها مرتين تصبح <code>photo (1).jpg</code>.</li>
+<li><strong>اللابتوب القديم:</strong> نُقل مجلد صوره كاملًا «احتياطًا».</li>
+<li><strong>ألبومات صُنعت بالنسخ:</strong> الصورة في المجلد الرئيسي، ومرة ثانية في «أجمل صور 2025».</li>
+</ul>
+<p>نسخ الفيديو والمستندات تتراكم بالطريقة نفسها. شاهد <a href="/ar/find-duplicate-files-windows-11/">طريقة البحث عن كل الملفات المكررة في ويندوز 11</a>.</p>
+
+<h2>أسئلة شائعة</h2>
+<h3>هل في ويندوز 11 أداة لحذف الصور المكررة؟</h3>
+<p>لا توجد أداة مدمجة. مستكشف الملفات يرتب الصور حسب الاسم والحجم، لكنه لا يتحقق هل الصورتان ملف واحد فعلًا. FileSweep يقوم بهذا التحقق عنك، والفحص مجاني.</p>
+<h3>هل يجد FileSweep الصور المتشابهة؟</h3>
+<p>لا. FileSweep يجد النسخ المطابقة تمامًا فقط، حتى لو اختلفت أسماؤها. لقطتان لنفس المشهد، أو صورة معدّلة، أو صورة بحجم أصغر هي ملفات مختلفة، لذلك لا يقترح حذفها.</p>
+<h3>هل تقل جودة صوري إذا حذفت المكرر؟</h3>
+<p>لا. النسخة المطابقة لها نفس محتوى الأصل بالكامل، فالصورة التي تبقى عندك بنفس الجودة.</p>
+<h3>ماذا لو حذفت صورة بالخطأ؟</h3>
+<p>FileSweep ينقل النسخ إلى سلة المحذوفات ولا يحذفها نهائيًا. افتح سلة المحذوفات، واضغط على الصورة بالزر الأيمن، ثم اختر «استعادة».</p>
+<h3>هل تُرفع صوري إلى الإنترنت؟</h3>
+<p>لا. الفحص يجري على جهازك، ولا يرسل FileSweep أسماء ملفاتك أو النتائج إلى أي مكان.</p>
+<h3>هل هو مجاني؟</h3>
+<p>الفحص مجاني بلا حد زمني، ويمكنك حذف 10 ملفات مجانًا. التنظيف غير المحدود بدفعة واحدة: 14.99 دولار لجهاز واحد أو 24.99 دولار لـ3 أجهزة، مع ضمان استرداد خلال 14 يومًا.</p>
+
+<a class="cta" href="/?lang=ar" data-cta="1"><strong>اعرف صورك المكررة الآن، مجانًا</strong>افحص مجلد الصور أو القرص كاملًا، وشاهد كل نسخة مطابقة والمساحة التي تأخذها. بدون حساب وبدون بطاقة. لويندوز 10 و11.<br><span class="btn">حمّل FileSweep مجانًا</span></a>
+<p class="muted">كتبه فريق FileSweep. المعلومات عن البرامج الأخرى من مواقعها الرسمية. تمت المراجعة في ديسمبر 2026.</p>
+</article>
+<section class="related"><h2>أدلة أخرى</h2><a href="/ar/find-duplicate-files-windows-11/">طريقة البحث عن الملفات المكررة وحذفها في ويندوز 11</a><a href="/ar/best-duplicate-file-finder-windows/">أفضل برنامج للبحث عن الملفات المكررة لويندوز: الأسهل والأكثر أمانًا</a><a href="/ar/dupeguru-alternative/">تبحث عن بديل لبرنامج dupeGuru على ويندوز؟</a><a href="/ar/duplicate-cleaner-pro-alternative/">تبحث عن بديل لبرنامج Duplicate Cleaner Pro؟</a><a href="/ar/easy-duplicate-finder-alternative/">تبحث عن بديل لبرنامج Easy Duplicate Finder؟</a></section>
+</main>
+<footer><a href="/?lang=ar">FileSweep</a><a href="/privacy.html">الخصوصية</a><a href="mailto:filesweep.help@gmail.com">الدعم</a><br>© 2026 FileSweep</footer>
+</body>
+</html>
