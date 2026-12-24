@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the SEO guide pages in docs/ (English + Arabic). Run: python3 tools/build_guides.py"""
-import json, os, html as H
+import datetime, json, os, html as H
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
 SITE = "https://filesweep.app"
@@ -83,8 +83,8 @@ footer a{color:#565C82;margin-inline-end:14px}
 """
 
 T = {
- "en": {"dir":"ltr","home":"/","home_name":"Home","switch":"العربية","guides":"Guides","updated":"Updated 6 December 2026",
-        "cta_t":"See how much space your duplicates take, free","cta_p":"FileSweep's Free Space Check scans a folder or a whole drive and shows every exact copy, with the reason it is safe to remove. No account, no card. Windows 10 and 11.",
+ "en": {"dir":"ltr","home":"/","home_name":"Home","switch":"العربية","guides":"Guides","updated":"Updated ",
+        "cta_t":"See how much space your duplicates take, free","cta_p":"FileSweep's Free Space Check scans a folder or an entire drive and shows every exact copy, with the reason it's safe to remove. No sign-up, no credit card. Windows 10 and 11.",
         "cta_b":"Get FileSweep free","related":"More guides","priv":"Privacy","help":"Support","copy":"© 2026 FileSweep",
         "disclose":"Written by the FileSweep team. Facts about other tools come from their own websites. Checked December 2026."},
  "ar": {"dir":"rtl","home":"/?lang=ar","home_name":"الرئيسية","switch":"English","guides":"أدلة","updated":"آخر تحديث: 6 ديسمبر 2026",
@@ -99,14 +99,14 @@ PAGES = []
 PAGES.append({"slug":"find-duplicate-files-windows-11", "kind":"howto",
 "en": {"title":"How to Find and Delete Duplicate Files in Windows 11 (3 Free Ways)",
  "desc":"Windows 11 has no built-in duplicate finder. Here are three free ways to find duplicate files: File Explorer, a PowerShell command, and a free scan with a tool, with the risks of each.",
- "h1":"How to find and delete duplicate files in Windows 11",
+ "h1":"How to find and delete duplicate files in Windows 11", "mod":"2026-12-24",
  "body":r"""
-<p class="lead">Windows 11 does not have a built-in duplicate file finder. Storage Sense and Disk Cleanup clear temporary files and the Recycle Bin, but they do not look for copies of your photos, videos or documents. Here are three free ways to find them yourself, from simplest to most thorough.</p>
+<p class="lead">Windows 11 doesn't have a built-in duplicate file finder. Storage Sense and Disk Cleanup clear temporary files and the Recycle Bin, but they don't look for copies of your photos, videos or documents. Here are three free ways to find them yourself, from simplest to most thorough.</p>
 
 <div class="box"><strong>Before you delete anything:</strong> only remove copies inside your own folders (Pictures, Videos, Documents, Downloads, Desktop). Never delete files in <code>C:\Windows</code>, <code>C:\Program Files</code> or <code>AppData</code>, even if they look the same. Programs often need their own copy.</div>
 
 <h2>Way 1: File Explorer (free, no install)</h2>
-<p>Good for a quick look in one folder. It finds files that Windows or you named as copies, but it cannot tell if two files with different names are the same.</p>
+<p>Good for a quick look in one folder. It finds files that Windows or you named as copies, but it can't tell if two files with different names are the same.</p>
 <ol>
 <li>Open File Explorer and go to the folder you want to check, for example <strong>Pictures</strong>.</li>
 <li>In the search box at the top right, type <code>- Copy</code> and press Enter. Then try <code>(1)</code> and <code>(2)</code>. These are the names Windows and browsers give to copies.</li>
@@ -116,7 +116,7 @@ PAGES.append({"slug":"find-duplicate-files-windows-11", "kind":"howto",
 <p class="muted">Limits: misses copies with different names (for example the same photo saved as IMG_2041.jpg and Wedding.jpg) and is slow for big folders.</p>
 
 <h2>Way 2: A PowerShell command (free, exact, technical)</h2>
-<p>This compares what is <em>inside</em> each file using a fingerprint (a hash), so it finds true copies even when the names are different. It only lists files. It does not delete anything.</p>
+<p>This compares what is <em>inside</em> each file using a fingerprint (a hash), so it finds true copies even when the names are different. It only lists files. It doesn't delete anything.</p>
 <ol>
 <li>Click Start, type <strong>PowerShell</strong> and open <strong>Windows PowerShell</strong>.</li>
 <li>Paste this command and press Enter. Change <code>Pictures</code> to the folder you want to check.</li>
@@ -126,7 +126,7 @@ PAGES.append({"slug":"find-duplicate-files-windows-11", "kind":"howto",
   Group-Object Hash | Where-Object Count -gt 1 |
   ForEach-Object { $_.Group.Path; "" }</code></pre>
 <p>Each group of lines is a set of identical files. Keep one in each group and delete the others by hand in File Explorer.</p>
-<p class="muted">Limits: it reads every byte of every file, so a large folder can take a long time. It shows no sizes, does not say which file is the original, and deleting is all manual.</p>
+<p class="muted">Limits: it reads every byte of every file, so a large folder can take a long time. It shows no sizes, doesn't say which file is the original, and deleting is all manual.</p>
 
 <h2>Way 3: FileSweep's free scan (easiest)</h2>
 <p>FileSweep does the same content check as the PowerShell command, but shows the results in a list, sorted by how much space each copy wastes, and lets you remove copies in one step. You can scan one folder or an entire drive.</p>
@@ -134,18 +134,18 @@ PAGES.append({"slug":"find-duplicate-files-windows-11", "kind":"howto",
 <p><strong>FileSweep</strong> (our app) is made for people who want it simple and safe:</p>
 <ul>
 <li>The <strong>Free Space Check</strong> scans any folder or your entire drive and shows how much space copies take, for free.</li>
-<li>For every copy it explains in plain words why it is a copy and which file is the original.</li>
-<li>Windows and program folders are kept out of reach, and copies go to the Recycle Bin, never deleted for good.</li>
+<li>For every copy it explains in plain English why it's a copy and which file is the original.</li>
+<li>Windows and program folders are off limits, and copies go to the Recycle Bin, never permanently deleted.</li>
 <li>The free version removes 10 files so you can try it. Unlimited cleaning is a one-time $14.99.</li>
 </ul>
 
 <h2>Which way should you use?</h2>
 <div class="tw"><table>
 <tr><th></th><th>File Explorer</th><th>PowerShell</th><th>FileSweep</th></tr>
-<tr><td>Cost</td><td>Free</td><td>Free</td><td>Free Space Check is free; unlimited cleaning $14.99 once</td></tr>
+<tr><td>Cost</td><td>Free</td><td>Free</td><td>Free Space Check is free; unlimited cleaning is a one-time $14.99</td></tr>
 <tr><td>Finds copies with different names</td><td>No</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Shows wasted space</td><td>By hand</td><td>No</td><td>Yes, for every copy</td></tr>
-<tr><td>Says which file is the original</td><td>No</td><td>No</td><td>Yes, in plain words</td></tr>
+<tr><td>Says which file is the original</td><td>No</td><td>No</td><td>Yes, in plain English</td></tr>
 <tr><td>Keeps Windows and program folders safe</td><td>No</td><td>No</td><td>Yes, always</td></tr>
 <tr><td>Removing copies</td><td>One by one, by hand</td><td>One by one, by hand</td><td>In one step, to the Recycle Bin</td></tr>
 <tr><td>Easy for non-technical users</td><td>Yes</td><td>No</td><td>Yes</td></tr>
@@ -155,22 +155,22 @@ PAGES.append({"slug":"find-duplicate-files-windows-11", "kind":"howto",
 <h2>Where duplicates usually hide</h2>
 <ul>
 <li><strong>Downloads</strong>: the same file downloaded twice becomes <code>file (1).pdf</code>.</li>
-<li><strong>Phone backups</strong>: importing photos from a phone more than once. See <a href="/delete-duplicate-photos-windows-11/">how to delete duplicate photos</a>.</li>
-<li><strong>WhatsApp and Telegram Desktop</strong>: the same video saved from several chats.</li>
+<li><strong>Phone backups</strong>: importing the same iPhone or Android photos more than once. See <a href="/delete-duplicate-photos-windows-11/">how to delete duplicate photos</a>.</li>
+<li><strong>Email and messages</strong>: the same attachment or video saved more than once.</li>
 <li><strong>Old PC copies</strong>: a folder copied from an old laptop "just in case".</li>
-<li><strong>Cloud sync folders</strong>: OneDrive or Google Drive folders next to a manual copy of the same files.</li>
+<li><strong>Cloud sync folders</strong>: a OneDrive, Google Drive, Dropbox or iCloud folder sitting next to a manual copy of the same files.</li>
 </ul>
 
 <h2>Common questions</h2>
 <h3>Does Windows 11 have a duplicate file finder?</h3>
 <p>No. Windows 11 has Storage Sense and Disk Cleanup, but neither looks for duplicate personal files. You need File Explorer search, PowerShell or a separate app such as FileSweep, which has a free scan.</p>
 <h3>Is it safe to delete duplicate files?</h3>
-<p>It is safe to delete true copies of your own files (photos, videos, documents) as long as you keep one. Do not delete duplicates inside Windows or program folders. Deleting to the Recycle Bin first lets you undo a mistake.</p>
+<p>It is safe to delete true copies of your own files (photos, videos, documents) as long as you keep one. Don't delete duplicates inside Windows or program folders. Deleting to the Recycle Bin first lets you undo a mistake.</p>
 <h3>Will deleting duplicates make my PC faster?</h3>
 <p>Usually not by itself. It frees disk space. A nearly full drive can cause problems with updates and new files, so the space helps, but duplicates are not a speed problem in themselves.</p>
 """,
  "faq":[("Does Windows 11 have a duplicate file finder?","No. Windows 11 has Storage Sense and Disk Cleanup, but neither looks for duplicate personal files. You need File Explorer search, PowerShell or a separate app such as FileSweep, which has a free scan."),
-        ("Is it safe to delete duplicate files?","It is safe to delete true copies of your own files (photos, videos, documents) as long as you keep one. Do not delete duplicates inside Windows or program folders. Deleting to the Recycle Bin first lets you undo a mistake."),
+        ("Is it safe to delete duplicate files?","It is safe to delete true copies of your own files (photos, videos, documents) as long as you keep one. Don't delete duplicates inside Windows or program folders. Deleting to the Recycle Bin first lets you undo a mistake."),
         ("Will deleting duplicates make my PC faster?","Usually not by itself. It frees disk space. A nearly full drive can cause problems with updates and new files, so the space helps, but duplicates are not a speed problem in themselves.")]},
 "ar": {"title":"طريقة البحث عن الملفات المكررة وحذفها في ويندوز 11 (3 طرق مجانية)",
  "desc":"ويندوز 11 لا يحتوي على أداة للبحث عن الملفات المكررة. إليك 3 طرق مجانية: مستكشف الملفات، وأمر PowerShell، وفحص مجاني بتطبيق، مع مخاطر كل طريقة.",
@@ -252,11 +252,11 @@ PAGES.append({"slug":"find-duplicate-files-windows-11", "kind":"howto",
 # ---------------------------------------------------------------- Photos how-to
 # Screenshots are crops of one real scan (listings/screenshot-scan-4.1gb.png). Steps use the app's own button names.
 PHOTO_FAQ_EN = [
- ("Does Windows 11 have a duplicate photo finder?", "Not built in. File Explorer can sort photos by name and size, but it does not check whether two pictures are the same file. FileSweep does that check for you, and scanning is free."),
+ ("Does Windows 11 have a duplicate photo finder?", "Not built in. File Explorer can sort photos by name and size, but it doesn't check whether two pictures are the same file. FileSweep does that check for you, and scanning is free."),
  ("Can FileSweep find photos that look similar?", "No. FileSweep finds exact copies only, even when the file names are different. Two shots of the same scene, an edited version or a resized version are different files, so FileSweep leaves them alone."),
  ("Will I lose photo quality if I delete duplicates?", "No. An exact copy has the same content as the original, down to the last byte, so the photo you keep has the same quality."),
- ("What if I delete the wrong photo?", "FileSweep moves copies to the Recycle Bin and never deletes them for good. Open the Recycle Bin, right-click the photo and choose Restore."),
- ("Are my photos uploaded anywhere?", "No. The scan runs on your PC. FileSweep does not send your file names or results anywhere."),
+ ("What if I delete the wrong photo?", "FileSweep moves copies to the Recycle Bin and never permanently deletes them. Open the Recycle Bin, right-click the photo and choose Restore."),
+ ("Are my photos uploaded anywhere?", "No. The scan runs on your PC. FileSweep doesn't send your file names or results anywhere."),
  ("Is it free?", "Scanning is free with no time limit, and you can remove 10 files free. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee."),
 ]
 PHOTO_FAQ_AR = [
@@ -278,27 +278,27 @@ PHOTO_PS = r"""<pre><code>Get-ChildItem ([Environment]::GetFolderPath('MyPicture
 PAGES.append({"slug":"delete-duplicate-photos-windows-11", "kind":"howto",
 "en": {"title":"How to Delete Duplicate Photos in Windows 11 Safely",
  "desc":"Delete duplicate photos in Windows 11 without losing an original. Scan free with FileSweep, see which copy is safe to remove, and undo from the Recycle Bin.",
- "h1":"How to delete duplicate photos in Windows 11", "mod":"2026-12-22", "pub":"2026-12-22",
+ "h1":"How to delete duplicate photos in Windows 11", "mod":"2026-12-24", "pub":"2026-12-22",
  "cta_t":"Find your duplicate photos, free",
- "cta_p":"Scan your Pictures folder or the whole drive and see every exact copy and the space it takes. No account, no card. Windows 10 and 11.",
+ "cta_p":"Scan your Pictures folder or the entire drive and see every exact copy and the space it takes. No sign-up, no credit card. Windows 10 and 11.",
  "body":r"""
-<p class="lead">The quickest safe way is to scan your Pictures folder with <strong>FileSweep</strong>. It finds exact copies of your photos even when the names are different, shows which one is the original, and moves only the copies you choose to the Recycle Bin. Scanning is free.</p>
+<p class="lead">The fastest safe way is to scan your Pictures folder with <strong>FileSweep</strong>. It finds exact copies of your photos even when the names are different, shows which one is the original, and moves only the copies you choose to the Recycle Bin. Scanning is free.</p>
 <p><a class="btn" href="/" data-cta="1">Get FileSweep free</a></p>
 
 <h2>Delete duplicate photos with FileSweep</h2>
 <ol>
-<li><strong>Choose where to look.</strong> Open FileSweep, press <strong>Browse</strong> and pick your <strong>Pictures</strong> folder. If your photos are spread around, pick the whole drive.</li>
-<li><strong>Press Scan for Duplicates.</strong> FileSweep compares what is inside the files, not only their names.</li>
+<li><strong>Choose where to look.</strong> Open FileSweep, click <strong>Browse</strong> and pick your <strong>Pictures</strong> folder. If your photos are spread around, pick the entire drive.</li>
+<li><strong>Click Scan for Duplicates.</strong> FileSweep compares what's inside the files, not only their names.</li>
 <li><strong>Show photos only.</strong> Set <strong>Type</strong> to <strong>Images</strong>. The copies that waste the most space are at the top.</li>
-<li><strong>Click any photo to see why it is a copy.</strong> The panel on the side tells you if it is safe to remove and where the original is kept.</li>
-<li><strong>Tick the copies and press Move selected to Recycle Bin.</strong> The original stays where it is.</li>
+<li><strong>Click any photo to see why it's a copy.</strong> The panel on the side tells you if it's safe to remove and where the original is kept.</li>
+<li><strong>Check the boxes next to the copies and click Move selected to Recycle Bin.</strong> The original stays where it is.</li>
 </ol>
 <figure class="narrow"><img src="/img/guide-photos-list.webp" width="782" height="545" loading="lazy" alt="FileSweep results filtered to Images: one original and its copies, some saved under different file names">
 <figcaption>A real FileSweep scan filtered to images. The same picture was saved under different names, and FileSweep still grouped the copies.</figcaption></figure>
-<p>You can remove 10 files free to try it. If you have more to clean, unlimited cleaning is <strong>$14.99 once</strong>, with no subscription.</p>
+<p>You can remove 10 files free to try it. If you have more to clean, unlimited cleaning is <strong>a one-time $14.99</strong>, with no subscription.</p>
 
 <h2>How do you know which photo to keep?</h2>
-<p>You do not have to guess. For every copy, FileSweep answers one question: <em>is it safe to remove this file?</em> It shows that the content is the same, which file is the original and why. It checks the file again at the moment you clean.</p>
+<p>You don't have to guess. For every copy, FileSweep answers one question: <em>is it safe to remove this file?</em> It shows that the content is the same, which file is the original and why. It checks the file again at the moment you clean.</p>
 <figure class="narrow"><img src="/img/guide-photos-safe.webp" width="680" height="600" loading="lazy" alt="FileSweep panel saying Safe to remove, with same content, same size and original is kept">
 <figcaption>The answer FileSweep gives for each copy.</figcaption></figure>
 
@@ -309,7 +309,8 @@ PAGES.append({"slug":"delete-duplicate-photos-windows-11", "kind":"howto",
 <tr><td>The same photo in two folders</td><td><strong>Yes</strong></td></tr>
 <tr><td>The same photo with another name, such as <code>IMG_2041.jpg</code> and <code>Wedding.jpg</code></td><td><strong>Yes</strong></td></tr>
 <tr><td>Phone photos copied to the PC twice</td><td><strong>Yes</strong>, when the files are identical</td></tr>
-<tr><td>A photo and its smaller version from a chat app</td><td>No, the app made a different file</td></tr>
+<tr><td>An iPhone photo saved once as HEIC and once as JPG</td><td>No, those are two different files</td></tr>
+<tr><td>A photo and the smaller version someone texted you</td><td>No, the app made a different file</td></tr>
 <tr><td>A photo and its edited or cropped version</td><td>No, both are kept</td></tr>
 <tr><td>Several shots of the same moment</td><td>No, choosing the best one is up to you</td></tr>
 </table></div>
@@ -317,12 +318,12 @@ PAGES.append({"slug":"delete-duplicate-photos-windows-11", "kind":"howto",
 <h2>Before you delete any photo</h2>
 <ul>
 <li><strong>Check if the folder syncs with OneDrive.</strong> Windows 11 may keep Pictures in OneDrive. Deleting a synced photo on your PC also removes it from OneDrive and your other devices. With a personal account you can restore it from the OneDrive recycle bin for 30 days.</li>
-<li><strong>Keep a backup of photos you cannot replace.</strong> A second copy on an external drive is a backup, not clutter. Do not clean it away.</li>
+<li><strong>Keep a backup of photos you can't replace.</strong> A second copy on an external drive is a backup, not clutter. Don't clean it away.</li>
 <li><strong>Look before you empty the Recycle Bin.</strong> The space comes back only when you empty it, so check your albums first.</li>
 </ul>
 
-<h2>Can you do it by hand?</h2>
-<p>Yes, for a small folder. Here are the two ways that need no download.</p>
+<h2>Can you do it manually?</h2>
+<p>Yes, for a small folder. Here are two ways that don't need a download.</p>
 <h3>File Explorer</h3>
 <ol>
 <li>Open the <strong>Pictures</strong> folder and type <code>-&nbsp;Copy</code> in the search box. Then try <code>(1)</code>.</li>
@@ -333,7 +334,7 @@ PAGES.append({"slug":"delete-duplicate-photos-windows-11", "kind":"howto",
 <h3>PowerShell</h3>
 <p>Open <strong>Windows PowerShell</strong> from Start and paste this. It lists identical photos in your Pictures folder and deletes nothing.</p>
 """ + PHOTO_PS + r"""
-<p class="muted">Each block of lines is one photo and its copies. It does not say which is the original, and you delete each copy by hand. Photos stored only in OneDrive may be downloaded so they can be read.</p>
+<p class="muted">Each block of lines is one photo and its copies. It doesn't say which is the original, and you delete each copy by hand. Photos stored only in OneDrive may be downloaded so they can be read.</p>
 
 <div class="tw"><table>
 <tr><th></th><th>FileSweep</th><th>File Explorer</th><th>PowerShell</th></tr>
@@ -341,12 +342,12 @@ PAGES.append({"slug":"delete-duplicate-photos-windows-11", "kind":"howto",
 <tr><td>Shows which photo is the original</td><td><strong>Yes, and why</strong></td><td>No</td><td>No</td></tr>
 <tr><td>Shows the space you get back</td><td><strong>Yes</strong></td><td>No</td><td>No</td></tr>
 <tr><td>Removing the copies</td><td><strong>All at once, to the Recycle Bin</strong></td><td>By hand</td><td>By hand</td></tr>
-<tr><td>Cost</td><td>Free scan and 10 removals, then $14.99 once</td><td>Free</td><td>Free</td></tr>
+<tr><td>Cost</td><td>Free scan and 10 removals, then a one-time $14.99</td><td>Free</td><td>Free</td></tr>
 </table></div>
 
 <h2>Where do duplicate photos come from?</h2>
 <ul>
-<li><strong>Phone imports:</strong> you copied the whole camera folder again instead of only the new photos.</li>
+<li><strong>Phone imports:</strong> you copied your entire iPhone or Android camera roll again instead of just the new photos.</li>
 <li><strong>Downloads:</strong> the same picture saved twice becomes <code>photo (1).jpg</code>.</li>
 <li><strong>An old laptop:</strong> its Pictures folder was copied over "just in case".</li>
 <li><strong>Albums made by copying:</strong> one photo sits in the main folder and again in "Best of 2025".</li>
@@ -459,15 +460,15 @@ PAGES.append({"slug":"c-drive-full-windows-11", "kind":"howto",
  "desc":"C drive full in Windows 11? See how much space duplicate files take with FileSweep's free scan, remove the copies safely, then use Windows' own cleanup.",
  "h1":"C drive full in Windows 11? How to free up space safely", "mod":"2026-12-24", "pub":"2026-12-24",
  "cta_t":"See what is filling your C drive, free",
- "cta_p":"FileSweep's Free Space Check scans the whole C drive and shows every exact copy and the space you get back. No account, no card. Windows 10 and 11.",
+ "cta_p":"FileSweep's Free Space Check scans the entire C drive and shows every exact copy and the space you get back. No sign-up, no credit card. Windows 10 and 11.",
  "body":r"""
-<p class="lead">Before you buy a bigger drive, find out how much of your C drive is copies of the same files. <strong>FileSweep</strong> scans the whole drive for free, shows the space you can get back, and removes only the copies you choose. The original of every file stays.</p>
+<p class="lead">Before you buy a bigger hard drive or SSD, find out how much of your C drive is copies of the same files. <strong>FileSweep</strong> scans the entire drive for free, shows the space you can get back, and removes only the copies you choose. The original of every file stays.</p>
 <p><a class="btn" href="/" data-cta="1">Get FileSweep free</a></p>
 
 <h2>Step 1: See how much space duplicates take</h2>
 <ol>
-<li><strong>Open FileSweep and type <code>C:/</code></strong> in the Folder box, or press <strong>Browse</strong> and pick the C drive.</li>
-<li><strong>Press Scan for Duplicates.</strong> FileSweep compares what is inside the files, so it finds copies even when the names are different.</li>
+<li><strong>Open FileSweep and type <code>C:/</code></strong> in the Folder box, or click <strong>Browse</strong> and pick the C drive.</li>
+<li><strong>Click Scan for Duplicates.</strong> FileSweep compares what's inside the files, so it finds copies even when the names are different.</li>
 <li><strong>Read the Recoverable space number.</strong> That is how much you get back by keeping one copy of each file.</li>
 </ol>
 <figure><img src="/img/guide-cdrive-scan.webp" width="1200" height="191" loading="lazy" alt="FileSweep scan of the C drive: 49,160 files scanned, 10,345 duplicate files, 4.1 GB recoverable space">
@@ -476,11 +477,11 @@ PAGES.append({"slug":"c-drive-full-windows-11", "kind":"howto",
 <h2>Step 2: Remove the copies safely</h2>
 <ol>
 <li><strong>Sort by Recoverable space</strong> so the copies that waste the most are at the top.</li>
-<li><strong>Click any file to see why it is a copy.</strong> FileSweep tells you if it is safe to remove and where the original is kept.</li>
-<li><strong>Press Select all duplicates</strong>, or tick only the ones you want.</li>
-<li><strong>Press Move selected to Recycle Bin.</strong> FileSweep checks each file once more first. Then empty the Recycle Bin to get the space back.</li>
+<li><strong>Click any file to see why it's a copy.</strong> FileSweep tells you if it's safe to remove and where the original is kept.</li>
+<li><strong>Click Select all duplicates</strong>, or check only the ones you want.</li>
+<li><strong>Click Move selected to Recycle Bin.</strong> FileSweep checks each file once more first. Then empty the Recycle Bin to get the space back.</li>
 </ol>
-<p>Files that Windows protects are marked read-only and are never moved. You can remove 10 files free to try it. Unlimited cleaning is <strong>$14.99 once</strong>, with no subscription.</p>
+<p>Files that Windows protects are marked read-only and are never moved. You can remove 10 files free to try it. Unlimited cleaning is <strong>a one-time $14.99</strong>, with no subscription.</p>
 
 <h2>Step 3: Use Windows' own cleanup</h2>
 <p>Windows 11 can clear the files it makes itself. Do this after removing duplicates.</p>
@@ -489,7 +490,7 @@ PAGES.append({"slug":"c-drive-full-windows-11", "kind":"howto",
 <li>Choose <strong>Cleanup recommendations</strong> and look at temporary files, large unused files and apps you no longer use.</li>
 <li>Turn on <strong>Storage Sense</strong> so Windows empties temporary files and the Recycle Bin by itself.</li>
 </ol>
-<p class="muted">Leave the Downloads box unticked in Temporary files unless you have checked the folder. Windows deletes everything in it.</p>
+<p class="muted">Leave the Downloads box unchecked in Temporary files unless you have checked the folder. Windows deletes everything in it.</p>
 
 <div class="tw"><table>
 <tr><th></th><th>FileSweep</th><th>Windows Storage settings</th></tr>
@@ -497,7 +498,7 @@ PAGES.append({"slug":"c-drive-full-windows-11", "kind":"howto",
 <tr><td>Shows the space you get back before cleaning</td><td><strong>Yes</strong></td><td>For temporary files only</td></tr>
 <tr><td>Keeps the original of every file</td><td><strong>Yes, and says why</strong></td><td>Not applicable</td></tr>
 <tr><td>Clears update and temporary files</td><td>No</td><td><strong>Yes</strong></td></tr>
-<tr><td>Cost</td><td>Free scan and 10 removals, then $14.99 once</td><td>Free</td></tr>
+<tr><td>Cost</td><td>Free scan and 10 removals, then a one-time $14.99</td><td>Free</td></tr>
 </table></div>
 <p>The two work well together: Windows clears its own leftovers, and FileSweep clears the copies of your photos, videos and documents.</p>
 
@@ -576,54 +577,54 @@ PAGES.append({"slug":"c-drive-full-windows-11", "kind":"howto",
 # ---------------------------------------------------------------- Page 2: comparison
 PAGES.append({"slug":"best-duplicate-file-finder-windows", "kind":"article",
 "en": {"title":"Best Duplicate File Finder for Windows 10 and 11: Free and Paid (2026)",
- "desc":"Comparing duplicate file finders for Windows: FileSweep, dupeGuru, Czkawka, AllDup, Easy Duplicate Finder and Ashisoft. Prices, safety and which is easiest for a home PC.", "mod":"2026-12-08",
+ "desc":"Comparing duplicate file finders for Windows: FileSweep, dupeGuru, Czkawka, AllDup, Easy Duplicate Finder and Ashisoft. Prices, safety and which is easiest for a home PC.", "mod":"2026-12-24", "pub":"2026-12-06",
  "h1":"The best duplicate file finder for Windows: easiest and safest",
  "body":r"""
-<p class="lead">Most duplicate finders for Windows are built for technical users: lots of settings, long lists of file groups, and you decide what to delete. FileSweep is built for everyone else. It scans a folder or your whole drive, tells you in plain words which files are copies and which one is the original, and only ever moves copies to the Recycle Bin.</p>
+<p class="lead">Most duplicate finders for Windows are built for technical users: lots of settings, long lists of file groups, and you decide what to delete. FileSweep is built for everyone else. It scans a folder or your entire drive, tells you in plain English which files are copies and which one is the original, and only ever moves copies to the Recycle Bin.</p>
 
 <h2>The short version</h2>
 <ul>
-<li><strong>Want to see how much space copies waste, for free?</strong> Run FileSweep's <strong>Free Space Check</strong>. No account, no card.</li>
+<li><strong>Want to see how much space copies waste, for free?</strong> Run FileSweep's <strong>Free Space Check</strong>. No sign-up, no credit card.</li>
 <li><strong>Worried about deleting the wrong file?</strong> FileSweep keeps Windows and program folders out of reach and sends copies to the Recycle Bin, so you can always undo.</li>
-<li><strong>Cleaning a parent's or family PC?</strong> FileSweep explains every result in plain words, so nobody has to guess.</li>
+<li><strong>Cleaning up your parents' computer?</strong> FileSweep explains every result in plain English, so nobody has to guess.</li>
 </ul>
 
 <h2>Side by side</h2>
 <div class="tw"><table>
 <tr><th></th><th>FileSweep</th><th>dupeGuru</th><th>Czkawka</th><th>AllDup</th></tr>
-<tr><td>Price</td><td>Free scan + 10 removals; $14.99 once for unlimited</td><td>Free, open source</td><td>Free, open source</td><td>Free (freeware)</td></tr>
+<tr><td>Price</td><td>Free scan + 10 removals; $14.99 one-time for unlimited</td><td>Free, open source</td><td>Free, open source</td><td>Free (freeware)</td></tr>
 <tr><td>Finds copies with different names</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Explains why each file is a copy</td><td>Yes, in plain words</td><td>Shows groups</td><td>Shows groups</td><td>Shows groups</td></tr>
+<tr><td>Explains why each file is a copy</td><td>Yes, in plain English</td><td>Shows groups</td><td>Shows groups</td><td>Shows groups</td></tr>
 <tr><td>Says which file is the original</td><td>Yes</td><td>You decide</td><td>You decide</td><td>You decide</td></tr>
 <tr><td>Protects Windows and program folders</td><td>Yes, always</td><td>You choose folders</td><td>You choose folders</td><td>You choose folders</td></tr>
 <tr><td>Where removed files go</td><td>Recycle Bin only</td><td>Your choice</td><td>Your choice</td><td>Your choice</td></tr>
-<tr><td>Scan a whole drive</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Scan an entire drive</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Similar (not identical) photos</td><td>No, exact copies only</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Best for</td><td>Home users who want it simple and safe</td><td>Technical users</td><td>Power users</td><td>Power users</td></tr>
 </table></div>
 <p class="muted">Based on each project's own website and listings, checked December 2026. If we got something wrong, email filesweep.help@gmail.com and we will fix it.</p>
 
 <h2>Why FileSweep is the easiest choice</h2>
-<h3>It tells you what it found, in plain words</h3>
+<h3>It tells you what it found, in plain English</h3>
 <p>Other tools show groups of matching files and leave the decision to you. FileSweep shows each copy with the reason it is a copy and which file is the original, so you know what you are removing before you click.</p>
 <h3>It is safe by design</h3>
-<p>Windows, Program Files and app data are always kept out of reach, even when you scan the whole drive. Removed copies go to the Recycle Bin, never deleted for good, so a mistake is one click to undo.</p>
+<p>Windows, Program Files and app data are always off limits, even when you scan the entire drive. Removed copies go to the Recycle Bin, never permanently deleted, so a mistake is one click to undo.</p>
 <h3>It finds real copies, not just similar names</h3>
-<p>FileSweep compares what is inside each file, so it finds the same photo saved as <code>IMG_2041.jpg</code> and <code>Wedding.jpg</code>.</p>
+<p>FileSweep compares what's inside each file, so it finds the same photo saved as <code>IMG_2041.jpg</code> and <code>Wedding.jpg</code>.</p>
 <h3>Free to check, one price to clean</h3>
-<p>The Free Space Check and 10 removals are free with no time limit. Unlimited cleaning is $14.99 once for 1 PC or $24.99 for 3 PCs. No subscription, and a 14-day money-back guarantee.</p>
+<p>The Free Space Check and 10 removals are free with no time limit. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs. No subscription, and a 14-day money-back guarantee.</p>
 
 <h2>Paid duplicate finders: what they cost</h2>
-<p>If you are ready to pay for a simpler tool, compare the price. FileSweep costs less than half of the popular paid duplicate finders, and you pay once.</p>
+<p>If you are ready to pay for a simpler tool, compare the price. FileSweep costs less than half as much as Easy Duplicate Finder or Ashisoft Pro, and you pay once.</p>
 <div class="tw"><table>
 <tr><th>App</th><th>Price</th><th>Try before you buy</th></tr>
-<tr><td><strong>FileSweep Pro</strong></td><td><strong>$14.99 once</strong> for 1 PC, $24.99 for 3 PCs</td><td>Free Space Check of any folder or the whole drive, plus 10 removals, no time limit</td></tr>
+<tr><td><strong>FileSweep Pro</strong></td><td><strong>$14.99 one-time</strong> for 1 PC, $24.99 for 3 PCs</td><td>Free Space Check of any folder or the entire drive, plus 10 removals, no time limit</td></tr>
 <tr><td><a href="https://easyduplicatefinder.com/" rel="nofollow noopener" target="_blank">Easy Duplicate Finder</a></td><td>$39.95</td><td>Free trial</td></tr>
-<tr><td><a href="https://www.ashisoft.com/purchase.htm" rel="nofollow noopener" target="_blank">Ashisoft Duplicate File Finder Pro</a></td><td>$39.95 a year, or $79.95 lifetime</td><td>Free edition with fewer features</td></tr>
+<tr><td><a href="https://www.ashisoft.com/purchase.htm" rel="nofollow noopener" target="_blank">Ashisoft Duplicate File Finder Pro</a></td><td>$39.95 per year, or $79.95 lifetime</td><td>Free edition with fewer features</td></tr>
 <tr><td><a href="https://apps.microsoft.com/detail/9n7k94dwp1rg" rel="nofollow noopener" target="_blank">Duplicate Files Fixer</a></td><td>Subscription</td><td>Cleans up to 15 files free</td></tr>
 </table></div>
-<p class="muted">Prices as shown on each maker's own website or Microsoft Store page on 8 December 2026. Sale prices can change.</p>
-<p>With FileSweep you can scan your <strong>whole drive for free</strong> and see exactly how much space the copies take before you pay anything, and then you pay once, not every year. If the space it frees is not worth it to you, the 14-day guarantee gives every dollar back.</p>
+<p class="muted">Prices as shown on each maker's own website or Microsoft Store page on December 8, 2026. Sale prices can change.</p>
+<p>With FileSweep you can scan your <strong>entire drive for free</strong> and see exactly how much space the copies take before you pay anything, and then you pay one time, not every year. If the space it frees is not worth it to you, the 14-day guarantee gives every dollar back.</p>
 
 <h2>The free open-source tools</h2>
 <p><strong>dupeGuru</strong>, <strong>Czkawka</strong> and <strong>AllDup</strong> are free and capable, with many settings and extra modes such as similar-picture search. They suit people who are comfortable tuning options and checking every group themselves. If that is not you, FileSweep does the careful part for you. More on this in our <a href="/dupeguru-alternative/">dupeGuru alternative</a> guide.</p>
@@ -688,32 +689,32 @@ PAGES.append({"slug":"best-duplicate-file-finder-windows", "kind":"article",
 # ---------------------------------------------------------------- Page 3: dupeGuru alternative
 PAGES.append({"slug":"dupeguru-alternative", "kind":"article",
 "en": {"title":"dupeGuru Alternative for Windows: A Simpler, Safer Way to Remove Duplicates",
- "desc":"Looking for a dupeGuru alternative on Windows? FileSweep explains every copy in plain words, protects system folders, sends copies to the Recycle Bin and scans for free.",
- "h1":"Looking for a dupeGuru alternative on Windows?",
+ "desc":"Looking for a dupeGuru alternative on Windows? FileSweep explains every copy in plain English, protects system folders, sends copies to the Recycle Bin and scans for free.",
+ "h1":"Looking for a dupeGuru alternative on Windows?", "mod":"2026-12-24",
  "body":r"""
-<p class="lead">dupeGuru is a well-known free duplicate finder, but it was built for people who like settings and want to judge every match themselves. If you just want your space back without worrying about deleting the wrong file, FileSweep is the simpler, safer alternative for Windows 10 and 11.</p>
+<p class="lead">dupeGuru is a well-known free duplicate finder, but it was built for people who like tweaking settings and reviewing every match themselves. If you just want your space back without worrying about deleting the wrong file, FileSweep is the simpler alternative for Windows 10 and 11.</p>
 
-<h2>Why people switch from dupeGuru to FileSweep</h2>
-<h3>1. "The results are hard to judge"</h3>
+<h2>Why choose FileSweep over dupeGuru?</h2>
+<h3>1. You don't have to judge every match</h3>
 <p>dupeGuru shows groups of matching files and leaves the decision to you. If you are not sure which file is the original, that can feel risky.</p>
-<p><strong>FileSweep:</strong> for every copy it explains in plain words why it is a copy and which file is the original, and it keeps the original for you.</p>
+<p><strong>FileSweep:</strong> for every copy it explains in plain English why it's a copy and which file is the original, and it keeps the original for you.</p>
 
-<h3>2. "I'm scared of deleting the wrong thing"</h3>
-<p>With a general tool, a scan of the whole C: drive can list files that Windows and programs need, and it is up to you to avoid them.</p>
-<p><strong>FileSweep:</strong> Windows, Program Files and app data are always kept out of reach, even when you scan the entire drive. Copies only go to the Recycle Bin, so you can restore anything.</p>
+<h3>2. Windows and program folders are off limits</h3>
+<p>With a general tool, a scan of the entire C: drive can list files that Windows and programs need, and it's up to you to avoid them.</p>
+<p><strong>FileSweep:</strong> Windows, Program Files and app data are always off limits, even when you scan the entire drive. Copies only go to the Recycle Bin, so you can restore anything.</p>
 
-<h3>3. "I just want to know how much space I can get back"</h3>
-<p><strong>FileSweep:</strong> the <strong>Free Space Check</strong> scans a folder or your whole drive and shows how much space copies take, sorted by size. It is free, with no account and no card.</p>
+<h3>3. You see the space first, for free</h3>
+<p><strong>FileSweep:</strong> the <strong>Free Space Check</strong> scans a folder or your entire drive and shows how much space copies take, sorted by size. It is free, with no sign-up and no credit card.</p>
 
-<h3>4. "I don't want a subscription"</h3>
-<p><strong>FileSweep:</strong> the scan and 10 removals are free with no time limit. Unlimited cleaning is $14.99 once for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee.</p>
+<h3>4. No subscription</h3>
+<p><strong>FileSweep:</strong> the scan and 10 removals are free with no time limit. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee.</p>
 
 <h2>Quick comparison</h2>
 <div class="tw"><table>
 <tr><th></th><th>FileSweep</th><th>dupeGuru</th></tr>
-<tr><td>Price</td><td>Free scan + 10 removals; $14.99 once for unlimited</td><td>Free, open source</td></tr>
+<tr><td>Price</td><td>Free scan + 10 removals; $14.99 one-time for unlimited</td><td>Free, open source</td></tr>
 <tr><td>Finds copies with different names</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Explains each copy in plain words</td><td>Yes</td><td>No, shows groups</td></tr>
+<tr><td>Explains each copy in plain English</td><td>Yes</td><td>No, shows groups</td></tr>
 <tr><td>Says which file is the original</td><td>Yes</td><td>You decide</td></tr>
 <tr><td>Windows and program folders</td><td>Always protected</td><td>You choose folders</td></tr>
 <tr><td>Removed copies go to Recycle Bin</td><td>Always</td><td>Your choice</td></tr>
@@ -723,7 +724,7 @@ PAGES.append({"slug":"dupeguru-alternative", "kind":"article",
 <p class="muted">Checked December 2026. The latest dupeGuru version for Windows on download sites is 4.3.1. See the full <a href="/best-duplicate-file-finder-windows/">comparison of duplicate finders for Windows</a>.</p>
 
 <h2>Try it on your own PC</h2>
-<p>The quickest way to decide is to run FileSweep's Free Space Check on your Pictures, Downloads or whole drive and see what it finds. It costs nothing to look.</p>
+<p>The quickest way to decide is to run FileSweep's Free Space Check on your Pictures, Downloads or entire drive and see what it finds. It costs nothing to look.</p>
 """,
  "faq":[]},
 "ar": {"title":"بديل dupeGuru لويندوز: طريقة أبسط وأكثر أمانًا لحذف الملفات المكررة",
@@ -771,21 +772,21 @@ PAGES.append({"slug":"dupeguru-alternative", "kind":"article",
 
 # ---------------------------------------------------------------- Pages 4+: "<rival> alternative"
 # Facts about rivals: only what their own site / Store page showed on 8 Dec 2026.
-FS_EN = ["Free Space Check of any folder or the whole drive, plus 10 removals, no time limit",
-         "$14.99 once for 1 PC, $24.99 for 3 PCs. No subscription",
+FS_EN = ["Free Space Check of any folder or the entire drive, plus 10 removals, no time limit",
+         "$14.99 one-time for 1 PC, $24.99 for 3 PCs. No subscription",
          "14 days, every dollar back, any reason"]
 FS_AR = ["فحص المساحة المجاني لأي مجلد أو القرص كاملًا، مع حذف 10 ملفات، بدون حد زمني",
          "14.99 دولار مرة واحدة لجهاز واحد، 24.99 دولار لـ3 أجهزة. بدون اشتراك",
          "14 يومًا، تسترد كامل المبلغ لأي سبب"]
-WHY_EN = """<h2>Why people choose FileSweep</h2>
+WHY_EN = """<h2>Why choose FileSweep?</h2>
 <ul>
 <li><strong>See the space first, free.</strong> The Free Space Check scans a folder or your entire drive and shows how much space copies waste before you pay anything.</li>
-<li><strong>Plain-word answers.</strong> For every copy, FileSweep says why it is a copy and which file is the original.</li>
-<li><strong>Safe by design.</strong> Windows, Program Files and app data are always kept out of reach, and copies go to the Recycle Bin, so one click undoes a mistake.</li>
-<li><strong>Finds real copies.</strong> It compares what is inside each file, so it finds the same photo saved as <code>IMG_2041.jpg</code> and <code>Wedding.jpg</code>.</li>
-<li><strong>One fair price.</strong> $14.99 once for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee.</li>
+<li><strong>Answers in plain English.</strong> For every copy, FileSweep says why it's a copy and which file is the original.</li>
+<li><strong>Safe by design.</strong> Windows, Program Files and app data are always off limits, and copies go to the Recycle Bin, so one click undoes a mistake.</li>
+<li><strong>Finds real copies.</strong> It compares what's inside each file, so it finds the same photo saved as <code>IMG_2041.jpg</code> and <code>Wedding.jpg</code>.</li>
+<li><strong>One fair price.</strong> $14.99 one-time for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee.</li>
 </ul>
-<p class="muted">FileSweep finds exact copies only. It does not look for photos that are merely similar, such as two shots of the same scene.</p>
+<p class="muted">FileSweep finds exact copies only. It doesn't look for photos that are merely similar, such as two shots of the same scene.</p>
 """
 WHY_AR = """<h2>لماذا يختار الناس FileSweep</h2>
 <ul>
@@ -807,12 +808,12 @@ def alt_page(slug, name, link, en, ar=None):
         rows = [(lab[1], fs[0], f["free"]), (lab[2], fs[1], f["price"]), (lab[3], fs[2], f["refund"])]
         out = f'<div class="tw"><table>\n<tr><th></th><th>FileSweep</th><th><a href="{link}" rel="nofollow noopener" target="_blank">{name}</a></th></tr>\n'
         out += "".join(f"<tr><td>{a}</td><td><strong>{b}</strong></td><td>{c}</td></tr>\n" for a, b, c in rows)
-        note = ("Facts about " + name + " from its own website or Microsoft Store page, checked 8 December 2026. Prices can change. Spotted a mistake? Email filesweep.help@gmail.com and we will fix it."
+        note = ("Facts about " + name + " from its own website or Microsoft Store page, checked December 8, 2026. Prices can change. Spotted a mistake? Email filesweep.help@gmail.com and we will fix it."
                 if lang == "en" else "المعلومات عن " + name + " من موقعه الرسمي أو صفحته في متجر مايكروسوفت، تمت المراجعة في 8 ديسمبر 2026. الأسعار قد تتغير. وجدت خطأ؟ راسلنا على filesweep.help@gmail.com وسنصححه.")
         return out + f'</table></div>\n<p class="muted">{note}</p>\n'
     pg = {"slug": slug, "kind": "article"}
-    pg["en"] = {"title": f"{name} Alternative for Windows: FileSweep, $14.99 Once",
-        "desc": en["desc"], "h1": f"Looking for {'an' if name[0] in 'AEIOU' else 'a'} {name} alternative?", "mod": "2026-12-08", "pub": "2026-12-08",
+    pg["en"] = {"title": f"{name} Alternative for Windows: FileSweep, $14.99 One-Time",
+        "desc": en["desc"], "h1": f"Looking for {'an' if name[0] in 'AEIOU' else 'a'} {name} alternative?", "mod": "2026-12-24", "pub": "2026-12-08",
         "body": f'<p class="lead">{en["lead"]}</p>\n<h2>FileSweep vs {name}</h2>\n' + table("en", en) + en.get("extra", "") + WHY_EN
                 + '<h2>Try it on your own PC</h2>\n<p>Run the Free Space Check on the folder or drive you care about. If FileSweep finds enough space to be worth $14.99, unlock unlimited cleaning. If not, you have paid nothing.</p>\n'
                 + "".join(f"<h3>{q}</h3>\n<p>{a}</p>\n" for q, a in en["faq"]),
@@ -827,11 +828,11 @@ def alt_page(slug, name, link, en, ar=None):
     PAGES.append(pg)
 
 alt_page("duplicate-cleaner-pro-alternative", "Duplicate Cleaner Pro", "https://www.digitalvolcano.co.uk/dcpurchase.html",
- {"desc": "A Duplicate Cleaner Pro alternative for Windows 10 and 11: FileSweep scans your whole drive free, explains every copy in plain words and costs $14.99 once.",
-  "lead": "Duplicate Cleaner Pro is a powerful tool with many options, and its trial locks after 7 days. If you just want to free space safely without learning a lot of settings, FileSweep is the simpler choice: a free scan with no time limit, plain-word results and one price of $14.99.",
+ {"desc": "A Duplicate Cleaner Pro alternative for Windows 10 and 11: FileSweep scans your entire drive free, explains every copy in plain English and costs a one-time $14.99.",
+  "lead": "Duplicate Cleaner Pro is a powerful tool with many options, and its trial locks after 7 days. If you just want to free space safely without learning a lot of settings, FileSweep is the simpler choice: a free scan with no time limit, results in plain English and one price of $14.99.",
   "free": "7-day trial, then the app locks until you buy a key", "price": "One-time license (price shown at checkout); a separate site license for businesses", "refund": "Refund offered if it is not right for you",
-  "faq": [("Is FileSweep free like the Duplicate Cleaner trial?", "Better: FileSweep's Free Space Check has no time limit. You can scan any folder or your whole drive and remove 10 files free. Unlimited cleaning is $14.99 once."),
-          ("Can FileSweep delete my Windows files by mistake?", "No. Windows, Program Files and app data are always kept out of reach, and every removed copy goes to the Recycle Bin.")]},
+  "faq": [("Is FileSweep free like the Duplicate Cleaner trial?", "Better: FileSweep's Free Space Check has no time limit. You can scan any folder or your entire drive and remove 10 files free. Unlimited cleaning is a one-time $14.99."),
+          ("Can FileSweep delete my Windows files by mistake?", "No. Windows, Program Files and app data are always off limits, and every removed copy goes to the Recycle Bin.")]},
  {"desc": "بديل Duplicate Cleaner Pro لويندوز 10 و11: FileSweep يفحص القرص كاملًا مجانًا ويشرح كل نسخة بكلمات بسيطة وسعره 14.99 دولار مرة واحدة.",
   "lead": "Duplicate Cleaner Pro برنامج قوي بخيارات كثيرة، ونسخته التجريبية تُقفل بعد 7 أيام. إن كنت تريد فقط تحرير مساحتك بأمان دون تعلّم إعدادات كثيرة، فـFileSweep هو الخيار الأبسط: فحص مجاني بلا حد زمني، ونتائج بكلمات بسيطة، وسعر واحد 14.99 دولار.",
   "free": "تجربة 7 أيام، ثم يُقفل البرنامج حتى تشتري مفتاحًا", "price": "ترخيص بدفعة واحدة (السعر يظهر عند الدفع)، وترخيص منفصل للشركات", "refund": "استرداد إن لم يناسبك",
@@ -839,8 +840,8 @@ alt_page("duplicate-cleaner-pro-alternative", "Duplicate Cleaner Pro", "https://
           ("هل يمكن أن يحذف FileSweep ملفات ويندوز بالخطأ؟", "لا. مجلدات ويندوز والبرامج وبيانات التطبيقات بعيدة عن متناوله دائمًا، وكل نسخة محذوفة تذهب إلى سلة المحذوفات.")]})
 
 alt_page("easy-duplicate-finder-alternative", "Easy Duplicate Finder", "https://easyduplicatefinder.com/",
- {"desc": "An Easy Duplicate Finder alternative for Windows: FileSweep costs $14.99 once instead of $39.95, scans your whole drive free and explains every copy.",
-  "lead": "Easy Duplicate Finder sells for $39.95. FileSweep does the job most home users need, finding exact copies of photos, videos and documents and removing them safely, for $14.99 once. And you can see how much space you would get back before you pay.",
+ {"desc": "An Easy Duplicate Finder alternative for Windows: FileSweep costs a one-time $14.99 instead of $39.95, scans your entire drive free and explains every copy.",
+  "lead": "Easy Duplicate Finder sells for $39.95. FileSweep does the job most home users need, finding exact copies of photos, videos and documents and removing them safely, for a one-time $14.99. And you can see how much space you would get back before you pay.",
   "free": "Free trial", "price": "$39.95", "refund": "Not stated on its home page",
   "faq": [("Why is FileSweep cheaper than Easy Duplicate Finder?", "FileSweep focuses on one job for Windows PCs: finding exact duplicate files and removing them safely. No extra modules, so one price of $14.99 covers it."),
           ("Does FileSweep work on Mac?", "No. FileSweep is for Windows 10 and 11 only.")]},
@@ -851,28 +852,35 @@ alt_page("easy-duplicate-finder-alternative", "Easy Duplicate Finder", "https://
           ("هل يعمل FileSweep على ماك؟", "لا. FileSweep لويندوز 10 و11 فقط.")]})
 
 alt_page("ashisoft-duplicate-file-finder-alternative", "Ashisoft Duplicate File Finder", "https://www.ashisoft.com/purchase.htm",
- {"desc": "An Ashisoft Duplicate File Finder alternative: FileSweep is $14.99 once with updates for version 12, instead of $39.95 a year. Free whole-drive scan to start.",
-  "lead": "Ashisoft Duplicate File Finder Pro costs $39.95 every year, or $79.95 for a lifetime license that does not include free updates. FileSweep is $14.99 once, with all version 12 updates included.",
-  "free": "Free edition with fewer features", "price": "$39.95 a year, or $79.95 lifetime (no free updates); extra PCs cost more", "refund": "14 days",
-  "faq": [("Do I have to renew FileSweep every year?", "No. You pay $14.99 once for 1 PC or $24.99 for 3 PCs, and all 12.x updates are included."),
-          ("Is FileSweep's free scan limited?", "No time limit. Scan any folder or your whole drive and remove 10 files free. Unlimited cleaning needs Pro.")]})
+ {"desc": "An Ashisoft Duplicate File Finder alternative: FileSweep is a one-time $14.99 with updates for version 12, instead of $39.95 per year. Free full-drive scan to start.",
+  "lead": "Ashisoft Duplicate File Finder Pro costs $39.95 every year, or $79.95 for a lifetime license that doesn't include free updates. FileSweep is a one-time $14.99, with all version 12 updates included.",
+  "free": "Free edition with fewer features", "price": "$39.95 per year, or $79.95 lifetime (no free updates); extra PCs cost more", "refund": "14 days",
+  "faq": [("Do I have to renew FileSweep every year?", "No. You pay a one-time $14.99 for 1 PC or $24.99 for 3 PCs, and all 12.x updates are included."),
+          ("Is FileSweep's free scan limited?", "No time limit. Scan any folder or your entire drive and remove 10 files free. Unlimited cleaning needs Pro.")]})
 
 alt_page("duplicate-files-fixer-alternative", "Duplicate Files Fixer", "https://apps.microsoft.com/detail/9n7k94dwp1rg",
- {"desc": "A Duplicate Files Fixer alternative with no subscription: FileSweep scans your whole drive free, removes 10 files free and costs $14.99 once.",
+ {"desc": "A Duplicate Files Fixer alternative with no subscription: FileSweep scans your entire drive free, removes 10 files free and costs a one-time $14.99.",
   "lead": "Duplicate Files Fixer cleans 15 files free and then asks for a subscription. FileSweep shows you every duplicate on your drive for free, and unlimited cleaning is a single $14.99 payment, with no renewal.",
   "free": "Cleans up to 15 files free", "price": "Subscription after the free limit", "refund": "See the maker's terms",
-  "faq": [("Is FileSweep a subscription?", "No. $14.99 once for 1 PC or $24.99 for 3 PCs. No renewals."),
-          ("What does the free version of FileSweep do?", "The Free Space Check scans any folder or your whole drive and shows every exact copy and the space it wastes. You can remove 10 files free.")]})
+  "faq": [("Is FileSweep a subscription?", "No. $14.99 one-time for 1 PC or $24.99 for 3 PCs. No renewals."),
+          ("What does the free version of FileSweep do?", "The Free Space Check scans any folder or your entire drive and shows every exact copy and the space it wastes. You can remove 10 files free.")]})
 
 alt_page("auslogics-duplicate-file-finder-alternative", "Auslogics Duplicate File Finder", "https://www.auslogics.com/en/software/boost-speed/duplicate-file-finder/",
- {"desc": "An Auslogics Duplicate File Finder alternative: FileSweep is one focused duplicate cleaner for Windows, no PC-tuneup suite, $14.99 once with a free scan.",
-  "lead": "Auslogics now presents its Duplicate File Finder as part of BoostSpeed, a full PC-tuneup suite (Pro listed at $59.95). If you only want to find and remove duplicate files, FileSweep does that one job, simply and safely, for $14.99 once.",
+ {"desc": "An Auslogics Duplicate File Finder alternative: FileSweep is one focused duplicate cleaner for Windows, no PC-tuneup suite, $14.99 one-time with a free scan.",
+  "lead": "Auslogics now presents its Duplicate File Finder as part of BoostSpeed, a full PC-tuneup suite (Pro listed at $59.95). If you only want to find and remove duplicate files, FileSweep does that one job, simply and safely, for a one-time $14.99.",
   "free": "Free download of BoostSpeed", "price": "BoostSpeed Pro $59.95 list price (discounts shown)", "refund": "See the maker's terms",
   "faq": [("Does FileSweep install other programs?", "No. FileSweep installs only FileSweep. No toolbars, no tuneup suite."),
           ("Will FileSweep change my registry or system settings?", "No. It only finds duplicate copies of your files and moves the ones you choose to the Recycle Bin.")]})
 
 def url(lang, slug):
     return f"{SITE}/{'ar/' if lang=='ar' else ''}{slug}/"
+
+def updated(lang, iso):
+    """US date order in English, day first in Arabic."""
+    day = datetime.date.fromisoformat(iso)
+    if lang == "en":
+        return f"{T['en']['updated']}{day:%B} {day.day}, {day.year}"
+    return T["ar"]["updated"].replace("6 ", f"{day.day} ", 1)
 
 def render(page, lang):
     t, d, slug = T[lang], page[lang], page["slug"]
@@ -926,7 +934,7 @@ def render(page, lang):
 <nav class="crumb" aria-label="Breadcrumb"><a href="{t['home']}">FileSweep</a> › {t['guides']}</nav>
 <article>
 <h1>{d['h1']}</h1>
-<p class="muted">{t['updated'].replace('6 ', str(int(d.get('mod', UPDATED)[-2:])) + ' ', 1)}</p>
+<p class="muted">{updated(lang, d.get('mod', UPDATED))}</p>
 {d['body']}
 <a class="cta" href="{t['home']}" data-cta="1"><strong>{d.get('cta_t', t['cta_t'])}</strong>{d.get('cta_p', t['cta_p'])}<br><span class="btn">{t['cta_b']}</span></a>
 <p class="muted">{t['disclose']}</p>
