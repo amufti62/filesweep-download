@@ -26,6 +26,8 @@ Key facts:
 ## Guides
 
 - [How to find and delete duplicate files in Windows 11](https://filesweep.app/find-duplicate-files-windows-11/): three free ways, with the risks of each
+- [C drive full in Windows 11? Free up space safely](https://filesweep.app/c-drive-full-windows-11/): where the space goes and how to get it back without risk
+- [How to delete duplicate photos in Windows 11 safely](https://filesweep.app/delete-duplicate-photos-windows-11/): find the same photo saved many times, even with different names
 - [Best duplicate file finder for Windows 10 and 11](https://filesweep.app/best-duplicate-file-finder-windows/): FileSweep compared with dupeGuru, Czkawka, AllDup, Easy Duplicate Finder and Ashisoft
 - [dupeGuru alternative for Windows](https://filesweep.app/dupeguru-alternative/)
 - [Duplicate Cleaner Pro alternative](https://filesweep.app/duplicate-cleaner-pro-alternative/)
@@ -37,6 +39,8 @@ Key facts:
 ## Arabic guides
 
 - [طريقة البحث عن الملفات المكررة وحذفها في ويندوز 11](https://filesweep.app/ar/find-duplicate-files-windows-11/)
+- [القرص C ممتلئ في ويندوز 11؟ وفّر المساحة بأمان](https://filesweep.app/ar/c-drive-full-windows-11/)
+- [حذف الصور المكررة في ويندوز 11 بأمان](https://filesweep.app/ar/delete-duplicate-photos-windows-11/)
 - [أفضل برنامج حذف الملفات المكررة لويندوز 10 و11](https://filesweep.app/ar/best-duplicate-file-finder-windows/)
 - [بديل dupeGuru لويندوز](https://filesweep.app/ar/dupeguru-alternative/)
 - [بديل Duplicate Cleaner Pro لويندوز](https://filesweep.app/ar/duplicate-cleaner-pro-alternative/)

@@ -109,6 +109,8 @@ Email us at filesweep.help@gmail.com .
 - Arabic home: https://filesweep.app/?lang=ar
 - Download (Windows 10 and 11): https://filesweep.app/download/FileSweep-Setup.exe
 - Guide, Windows 11: https://filesweep.app/find-duplicate-files-windows-11/
+- Guide, C drive full in Windows 11: https://filesweep.app/c-drive-full-windows-11/
+- Guide, delete duplicate photos in Windows 11: https://filesweep.app/delete-duplicate-photos-windows-11/
 - Best duplicate file finder for Windows: https://filesweep.app/best-duplicate-file-finder-windows/
 - Privacy policy: https://filesweep.app/privacy.html
 - Support: filesweep.help@gmail.com
