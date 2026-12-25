@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طريقة البحث عن الملفات المكررة في القرص الخارجي (ويندوز)</title>
+<meta name="description" content="امتلأ القرص الخارجي بالنسخ المكررة؟ ابحث عن الملفات المكررة في القرص الخارجي أو الفلاش على ويندوز 10 و11 بفحص FileSweep المجاني، واحذفها بأمان.">
+<link rel="canonical" href="https://filesweep.app/ar/find-duplicate-files-external-hard-drive/">
+<link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/find-duplicate-files-external-hard-drive/">
+<link rel="alternate" hreflang="en" href="https://filesweep.app/find-duplicate-files-external-hard-drive/">
+<link rel="alternate" hreflang="x-default" href="https://filesweep.app/find-duplicate-files-external-hard-drive/">
+<meta property="og:title" content="طريقة البحث عن الملفات المكررة في القرص الخارجي (ويندوز)">
+<meta property="og:description" content="امتلأ القرص الخارجي بالنسخ المكررة؟ ابحث عن الملفات المكررة في القرص الخارجي أو الفلاش على ويندوز 10 و11 بفحص FileSweep المجاني، واحذفها بأمان.">
+<meta property="og:image" content="https://filesweep.app/img/app.jpg">
+<meta property="og:url" content="https://filesweep.app/ar/find-duplicate-files-external-hard-drive/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preload" href="/fonts/plexar-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage";src:url(/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(/fonts/atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(/fonts/atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(/fonts/plexar-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(/fonts/plexar-700.woff2) format("woff2");font-weight:700;font-display:swap}
+body{margin:0;background:#F3F6FF;color:#161A3A;font:400 1.0625rem/1.7 "Atkinson",system-ui,sans-serif}
+html[lang="ar"] body{font-family:"PlexAr",system-ui,sans-serif;line-height:1.85}
+header,main,footer{width:min(780px,100% - 40px);margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+a{color:#4A1FE0}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#161A3A;font:800 1.25rem/1 "Bricolage",sans-serif}
+.brand img{width:32px;height:32px;border-radius:8px}
+.lang{font-weight:700;text-decoration:none}
+.crumb{font-size:.9rem;color:#565C82;margin-top:18px}
+.crumb a{color:#565C82}
+h1{font:800 clamp(2rem,5vw,2.9rem)/1.1 "Bricolage",sans-serif;letter-spacing:-.025em;margin:16px 0 12px}
+h2{font:800 1.45rem/1.3 "Bricolage",sans-serif;margin:44px 0 10px}
+h3{font-size:1.1rem;margin:26px 0 6px}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{font-family:"PlexAr",system-ui,sans-serif;letter-spacing:0;line-height:1.4}
+.lead{font-size:1.15rem;color:#2C3160}
+.muted{color:#565C82;font-size:.92rem}
+.box{background:#fff;border:1px solid #D9DFF3;border-radius:16px;padding:18px 22px;margin:22px 0}
+.box.warn{border-color:#FFC24A;background:#FFF9EC}
+pre{background:#121548;color:#E8EBFF;padding:16px 18px;border-radius:12px;overflow-x:auto;font-size:.88rem;line-height:1.55;direction:ltr;text-align:left}
+code{font-family:Consolas,"Cascadia Mono",monospace}
+p code,li code{background:#E6EAFA;padding:1px 6px;border-radius:6px;font-size:.92em}
+.tw{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:.95rem;min-width:620px}
+th,td{text-align:start;padding:11px 12px;border-bottom:1px solid #D9DFF3;vertical-align:top}
+th{background:#121548;color:#fff}
+th a{color:#fff}
+.cta{display:block;background:linear-gradient(135deg,#4A1FE0,#1E7BFF 60%,#14B8A6);color:#fff;border-radius:20px;padding:26px 26px;margin:40px 0;text-decoration:none}
+.cta strong{display:block;font:800 1.35rem/1.3 "Bricolage",sans-serif;margin-bottom:6px}
+html[lang="ar"] .cta strong{font-family:"PlexAr",system-ui,sans-serif}
+.btn{display:inline-block;background:#FFC24A;color:#161A3A;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none}
+.cta .btn{margin-top:12px}
+figure{margin:22px 0}
+figure img{display:block;width:100%;height:auto;border:1px solid #D9DFF3;border-radius:12px}
+figure.narrow img{max-width:520px}
+figcaption{color:#565C82;font-size:.92rem;margin-top:8px}
+table.slim{min-width:0}
+.related{margin:30px 0}
+.related a{display:block;margin:6px 0}
+footer{border-top:1px solid #D9DFF3;margin-top:50px;padding:22px 0 40px;font-size:.9rem;color:#565C82}
+footer a{color:#565C82;margin-inline-end:14px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "طريقة البحث عن الملفات المكررة في القرص الخارجي", "description": "امتلأ القرص الخارجي بالنسخ المكررة؟ ابحث عن الملفات المكررة في القرص الخارجي أو الفلاش على ويندوز 10 و11 بفحص FileSweep المجاني، واحذفها بأمان.", "inLanguage": "ar", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "mainEntityOfPage": "https://filesweep.app/ar/find-duplicate-files-external-hard-drive/", "image": "https://filesweep.app/img/app.jpg", "author": {"@type": "Organization", "name": "FileSweep", "url": "https://filesweep.app/"}, "publisher": {"@type": "Organization", "name": "FileSweep", "logo": {"@type": "ImageObject", "url": "https://filesweep.app/img/logo.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FileSweep", "item": "https://filesweep.app/?lang=ar"}, {"@type": "ListItem", "position": 2, "name": "طريقة البحث عن الملفات المكررة في القرص الخارجي", "item": "https://filesweep.app/ar/find-duplicate-files-external-hard-drive/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل يفحص FileSweep القرص الخارجي؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. وصّل القرص، واضغط زر الاستعراض (Browse) واختر حرفه، مثل E:. يفحص FileSweep الأقراص الخارجية وأقراص SSD والفلاشات بالطريقة نفسها التي يفحص بها القرص C. والفحص مجاني."}}, {"@type": "Question", "name": "هل يجد النسخ بين جهازي والقرص الاحتياطي؟", "acceptedAnswer": {"@type": "Answer", "text": "يفحص FileSweep مجلدًا أو قرصًا واحدًا في كل مرة، فيجد النسخ المكررة داخل ذلك القرص. وهذا مقصود: الملف الموجود على جهازك وعلى القرص الاحتياطي نسخة احتياطية وليس فوضى، فاحتفظ بالاثنين."}}, {"@type": "Question", "name": "ماذا يحدث للملفات التي أحذفها من الفلاش؟", "acceptedAnswer": {"@type": "Answer", "text": "الأقراص الخارجية بتنسيق NTFS لها عادةً سلة محذوفات خاصة بها. أما كثير من الفلاشات وبطاقات الذاكرة فليس لها سلة، فقد يحذف ويندوز الملفات منها مباشرة. راجع القائمة جيدًا قبل التنظيف فيها."}}, {"@type": "Question", "name": "هل يسرّع حذف المكرر النسخ الاحتياطي؟", "acceptedAnswer": {"@type": "Answer", "text": "غالبًا نعم. ملفات أقل تعني نسخًا أقل في المرة القادمة، ومساحة أكبر متبقية على القرص."}}, {"@type": "Question", "name": "كم السعر؟", "acceptedAnswer": {"@type": "Answer", "text": "الفحص مجاني بلا حد زمني، ويمكنك حذف 10 ملفات مجانًا. التنظيف غير المحدود بدفعة واحدة: 14.99 دولار لجهاز واحد أو 24.99 دولار لـ3 أجهزة، مع ضمان استرداد خلال 14 يومًا. بدون اشتراك."}}]}</script>
+<script>
+  window.GA_ID = "G-1YM7K8WKH2";
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+    region: ["GB","AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","CH"] });
+  gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  window.fsInternal = !!navigator.webdriver;
+  try {
+    const q = new URLSearchParams(location.search).get("internal");
+    if (q === "1") localStorage.setItem("fs_internal", "1");
+    if (q === "0") localStorage.removeItem("fs_internal");
+    if (localStorage.getItem("fs_internal") === "1") window.fsInternal = true;
+  } catch (e) {}
+  if (!window.fsInternal) {
+    const s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + window.GA_ID;
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    gtag("config", window.GA_ID);
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-cta]");
+    if (a && typeof gtag === "function" && !window.fsInternal)
+      gtag("event", "guide_cta_click", { guide: document.body.dataset.guide, page_language: document.documentElement.lang });
+  });
+</script>
+</head>
+<body data-guide="find-duplicate-files-external-hard-drive">
+<header>
+<a class="brand" href="/?lang=ar"><img src="/img/logo-128.png" alt="" width="32" height="32">FileSweep</a>
+<a class="lang" href="/find-duplicate-files-external-hard-drive/" hreflang="en" lang="en">English</a>
+</header>
+<main>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/?lang=ar">FileSweep</a> › أدلة</nav>
+<article>
+<h1>طريقة البحث عن الملفات المكررة في القرص الخارجي</h1>
+<p class="muted">آخر تحديث: 25 ديسمبر 2026</p>
+
+<p class="lead">إن كنت نسخت المجلدات نفسها احتياطيًا أكثر من مرة، فالقرص الخارجي غالبًا مليء بالنسخ المكررة. <strong>FileSweep</strong> يفحص القرص كاملًا مجانًا، ويجمع كل نسخة مطابقة حتى لو اختلف اسمها، ويتيح لك حذفها مع الاحتفاظ بنسخة واحدة من كل ملف.</p>
+<p><a class="btn" href="/?lang=ar" data-cta="1">حمّل FileSweep مجانًا</a></p>
+
+<h2>ابحث عن المكرر في القرص الخارجي باستخدام FileSweep</h2>
+<ol>
+<li><strong>وصّل القرص</strong> وانتظر حتى يظهر في مستكشف الملفات. لاحظ حرفه، مثل <code dir="ltr">E:</code>.</li>
+<li><strong>افتح FileSweep واضغط زر الاستعراض (Browse) واختر القرص.</strong> ويمكنك اختيار مجلد واحد فيه، مثل <code dir="ltr">E:\Backups</code>.</li>
+<li><strong>ابدأ الفحص (Scan for Duplicates).</strong> يقارن FileSweep محتوى الملفات لا أسماءها فقط. القرص الكبير قد يأخذ بضع دقائق.</li>
+<li><strong>انظر إلى رقم المساحة القابلة للاستعادة (Recoverable space).</strong> هذه المساحة التي ترجع لك إذا احتفظت بنسخة واحدة من كل ملف.</li>
+<li><strong>رتّب حسب المساحة، وراجع، ثم نظّف.</strong> اضغط على أي ملف لتعرف لماذا هو نسخة وأين الأصل. حدّد النسخ واضغط <strong>Move selected to Recycle Bin</strong>.</li>
+</ol>
+<figure><img src="/img/guide-cdrive-scan.webp" width="1200" height="191" loading="lazy" alt="نتائج فحص FileSweep: فحص 49,160 ملفًا، و10,345 ملفًا مكررًا، و4.1 جيجابايت قابلة للاستعادة">
+<figcaption>فحص حقيقي في FileSweep على جهاز واحد: 10,345 ملفًا مكررًا و4.1 جيجابايت يمكن استعادتها. هذا الفحص كان للقرص C، والقرص الخارجي يُفحص بالطريقة نفسها، ورقمك سيكون مختلفًا.</figcaption></figure>
+<p>يمكنك حذف 10 ملفات مجانًا للتجربة. والتنظيف غير المحدود <strong>بـ14.99 دولار مرة واحدة</strong>، بدون اشتراك.</p>
+
+<h2>لماذا يمتلئ القرص الاحتياطي بالنسخ؟</h2>
+<ul>
+<li><strong>نسخ «احتياطًا»:</strong> سحبت مجلد المستندات كاملًا مرة أخرى بدل ما تغيّر فقط، فصار عندك <code>Documents</code> و<code>Documents (2)</code> و«نسخة مارس».</li>
+<li><strong>الأجهزة القديمة:</strong> كلما غيّرت اللابتوب، نُقلت ملفاته كلها إلى مجلد جديد على القرص.</li>
+<li><strong>صور الجوال:</strong> ألبوم الكاميرا نفسه يُنقل كل بضعة أشهر ومعه كل الصور القديمة مرة أخرى.</li>
+<li><strong>نسخ بأسماء مختلفة:</strong> <code>IMG_2041.jpg</code> في مجلد هي «رحلة البحر.jpg» في مجلد آخر. البحث بالاسم لا يجدها، وFileSweep يجدها.</li>
+</ul>
+
+<h2>قبل أن تنظف القرص الاحتياطي</h2>
+<ul>
+<li><strong>احتفظ بنسختك الاحتياطية الحقيقية.</strong> الملف الموجود على جهازك وعلى القرص الخارجي نسخة احتياطية. يفحص FileSweep قرصًا واحدًا في كل مرة، فيجد النسخ <em>داخل</em> القرص الذي اخترته فقط، ولا يلمس ملفات جهازك.</li>
+<li><strong>اعرف هل للقرص سلة محذوفات.</strong> الأقراص الخارجية بتنسيق NTFS لها سلة عادةً. أما كثير من الفلاشات وبطاقات الذاكرة فليس لها سلة، فقد يحذف ويندوز الملفات منها مباشرة. راجع القائمة جيدًا قبل التنظيف فيها.</li>
+<li><strong>أفرغ سلة محذوفات القرص</strong> عندما تتأكد. المساحة لا ترجع إلا بعد ذلك.</li>
+</ul>
+
+<h2>هل يمكنك فعلها بدون برنامج؟</h2>
+<p>نعم، بأمر PowerShell. افتح <strong>Windows PowerShell</strong> من قائمة «ابدأ» والصق هذا الأمر، وغيّر <code dir="ltr">E:\</code> إلى حرف قرصك. يعرض الملفات المتطابقة ولا يحذف شيئًا.</p>
+<pre><code>Get-ChildItem E:\ -Recurse -File -ErrorAction SilentlyContinue |
+  Group-Object Length | Where-Object Count -gt 1 | ForEach-Object { $_.Group } |
+  Get-FileHash | Group-Object Hash | Where-Object Count -gt 1 |
+  ForEach-Object { $_.Group.Path; "" }</code></pre>
+<p class="muted">في القرص الكبير قد يأخذ وقتًا طويلًا ويطبع آلاف الأسطر. لا يحدد أي ملف هو الأصل ولا كم مساحة ستوفر، وتحذف كل نسخة بنفسك.</p>
+
+<div class="tw"><table>
+<tr><th></th><th>FileSweep</th><th>PowerShell</th></tr>
+<tr><td>يجد النسخ ذات الأسماء المختلفة</td><td><strong>نعم</strong></td><td>نعم</td></tr>
+<tr><td>يوضح أي ملف هو الأصل</td><td><strong>نعم، مع السبب</strong></td><td>لا</td></tr>
+<tr><td>يعرض المساحة التي تستعيدها</td><td><strong>نعم</strong></td><td>لا</td></tr>
+<tr><td>حذف النسخ</td><td><strong>دفعة واحدة بعد تحقق أخير</strong></td><td>واحدة واحدة يدويًا</td></tr>
+<tr><td>التكلفة</td><td>الفحص وحذف 10 ملفات مجانًا، ثم 14.99 دولار مرة واحدة</td><td>مجاني</td></tr>
+</table></div>
+
+<p>وإن كان جهازك ممتلئًا أيضًا، شاهد <a href="/ar/c-drive-full-windows-11/">ماذا تفعل عندما يمتلئ القرص C</a>.</p>
+
+<h2>أسئلة شائعة</h2>
+<h3>هل يفحص FileSweep القرص الخارجي؟</h3>
+<p>نعم. وصّل القرص، واضغط زر الاستعراض (Browse) واختر حرفه، مثل E:. يفحص FileSweep الأقراص الخارجية وأقراص SSD والفلاشات بالطريقة نفسها التي يفحص بها القرص C. والفحص مجاني.</p>
+<h3>هل يجد النسخ بين جهازي والقرص الاحتياطي؟</h3>
+<p>يفحص FileSweep مجلدًا أو قرصًا واحدًا في كل مرة، فيجد النسخ المكررة داخل ذلك القرص. وهذا مقصود: الملف الموجود على جهازك وعلى القرص الاحتياطي نسخة احتياطية وليس فوضى، فاحتفظ بالاثنين.</p>
+<h3>ماذا يحدث للملفات التي أحذفها من الفلاش؟</h3>
+<p>الأقراص الخارجية بتنسيق NTFS لها عادةً سلة محذوفات خاصة بها. أما كثير من الفلاشات وبطاقات الذاكرة فليس لها سلة، فقد يحذف ويندوز الملفات منها مباشرة. راجع القائمة جيدًا قبل التنظيف فيها.</p>
+<h3>هل يسرّع حذف المكرر النسخ الاحتياطي؟</h3>
+<p>غالبًا نعم. ملفات أقل تعني نسخًا أقل في المرة القادمة، ومساحة أكبر متبقية على القرص.</p>
+<h3>كم السعر؟</h3>
+<p>الفحص مجاني بلا حد زمني، ويمكنك حذف 10 ملفات مجانًا. التنظيف غير المحدود بدفعة واحدة: 14.99 دولار لجهاز واحد أو 24.99 دولار لـ3 أجهزة، مع ضمان استرداد خلال 14 يومًا. بدون اشتراك.</p>
+
+<a class="cta" href="/?lang=ar" data-cta="1"><strong>افحص القرص الخارجي مجانًا</strong>وصّله، واختر القرص، وشاهد كل نسخة مطابقة والمساحة التي تستعيدها. بدون حساب وبدون بطاقة. لويندوز 10 و11.<br><span class="btn">حمّل FileSweep مجانًا</span></a>
+<p class="muted">كتبه فريق FileSweep. المعلومات عن البرامج الأخرى من مواقعها الرسمية. تمت المراجعة في ديسمبر 2026.</p>
+</article>
+<section class="related"><h2>أدلة أخرى</h2><a href="/ar/find-duplicate-files-windows-11/">طريقة البحث عن الملفات المكررة وحذفها في ويندوز 11</a><a href="/ar/delete-duplicate-photos-windows-11/">طريقة حذف الصور المكررة في ويندوز 11</a><a href="/ar/c-drive-full-windows-11/">القرص C ممتلئ في ويندوز 11؟ طريقة توفير المساحة بأمان</a><a href="/ar/best-duplicate-file-finder-windows/">أفضل برنامج للبحث عن الملفات المكررة لويندوز: الأسهل والأكثر أمانًا</a><a href="/ar/dupeguru-alternative/">تبحث عن بديل لبرنامج dupeGuru على ويندوز؟</a><a href="/ar/duplicate-cleaner-pro-alternative/">تبحث عن بديل لبرنامج Duplicate Cleaner Pro؟</a><a href="/ar/easy-duplicate-finder-alternative/">تبحث عن بديل لبرنامج Easy Duplicate Finder؟</a></section>
+</main>
+<footer><a href="/?lang=ar">FileSweep</a><a href="/privacy.html">الخصوصية</a><a href="mailto:filesweep.help@gmail.com">الدعم</a><br>© 2026 FileSweep</footer>
+</body>
+</html>

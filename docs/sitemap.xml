@@ -134,4 +134,18 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/c-drive-full-windows-11/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/c-drive-full-windows-11/"/>
   </url>
+  <url>
+    <loc>https://filesweep.app/find-duplicate-files-external-hard-drive/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/find-duplicate-files-external-hard-drive/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/find-duplicate-files-external-hard-drive/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/find-duplicate-files-external-hard-drive/"/>
+  </url>
+  <url>
+    <loc>https://filesweep.app/ar/find-duplicate-files-external-hard-drive/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/find-duplicate-files-external-hard-drive/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/find-duplicate-files-external-hard-drive/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/find-duplicate-files-external-hard-drive/"/>
+  </url>
 </urlset>
