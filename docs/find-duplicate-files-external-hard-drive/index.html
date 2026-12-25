@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Find Duplicate Files on an External Hard Drive (Windows)</title>
+<meta name="description" content="Backup drive full of copies? Find duplicate files on an external hard drive or USB drive in Windows 10 and 11 with FileSweep&#x27;s free scan, and clean them safely.">
+<link rel="canonical" href="https://filesweep.app/find-duplicate-files-external-hard-drive/">
+<link rel="alternate" hreflang="en" href="https://filesweep.app/find-duplicate-files-external-hard-drive/">
+<link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/find-duplicate-files-external-hard-drive/">
+<link rel="alternate" hreflang="x-default" href="https://filesweep.app/find-duplicate-files-external-hard-drive/">
+<meta property="og:title" content="How to Find Duplicate Files on an External Hard Drive (Windows)">
+<meta property="og:description" content="Backup drive full of copies? Find duplicate files on an external hard drive or USB drive in Windows 10 and 11 with FileSweep&#x27;s free scan, and clean them safely.">
+<meta property="og:image" content="https://filesweep.app/img/app.jpg">
+<meta property="og:url" content="https://filesweep.app/find-duplicate-files-external-hard-drive/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage";src:url(/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(/fonts/atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(/fonts/atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(/fonts/plexar-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(/fonts/plexar-700.woff2) format("woff2");font-weight:700;font-display:swap}
+body{margin:0;background:#F3F6FF;color:#161A3A;font:400 1.0625rem/1.7 "Atkinson",system-ui,sans-serif}
+html[lang="ar"] body{font-family:"PlexAr",system-ui,sans-serif;line-height:1.85}
+header,main,footer{width:min(780px,100% - 40px);margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+a{color:#4A1FE0}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#161A3A;font:800 1.25rem/1 "Bricolage",sans-serif}
+.brand img{width:32px;height:32px;border-radius:8px}
+.lang{font-weight:700;text-decoration:none}
+.crumb{font-size:.9rem;color:#565C82;margin-top:18px}
+.crumb a{color:#565C82}
+h1{font:800 clamp(2rem,5vw,2.9rem)/1.1 "Bricolage",sans-serif;letter-spacing:-.025em;margin:16px 0 12px}
+h2{font:800 1.45rem/1.3 "Bricolage",sans-serif;margin:44px 0 10px}
+h3{font-size:1.1rem;margin:26px 0 6px}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{font-family:"PlexAr",system-ui,sans-serif;letter-spacing:0;line-height:1.4}
+.lead{font-size:1.15rem;color:#2C3160}
+.muted{color:#565C82;font-size:.92rem}
+.box{background:#fff;border:1px solid #D9DFF3;border-radius:16px;padding:18px 22px;margin:22px 0}
+.box.warn{border-color:#FFC24A;background:#FFF9EC}
+pre{background:#121548;color:#E8EBFF;padding:16px 18px;border-radius:12px;overflow-x:auto;font-size:.88rem;line-height:1.55;direction:ltr;text-align:left}
+code{font-family:Consolas,"Cascadia Mono",monospace}
+p code,li code{background:#E6EAFA;padding:1px 6px;border-radius:6px;font-size:.92em}
+.tw{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:.95rem;min-width:620px}
+th,td{text-align:start;padding:11px 12px;border-bottom:1px solid #D9DFF3;vertical-align:top}
+th{background:#121548;color:#fff}
+th a{color:#fff}
+.cta{display:block;background:linear-gradient(135deg,#4A1FE0,#1E7BFF 60%,#14B8A6);color:#fff;border-radius:20px;padding:26px 26px;margin:40px 0;text-decoration:none}
+.cta strong{display:block;font:800 1.35rem/1.3 "Bricolage",sans-serif;margin-bottom:6px}
+html[lang="ar"] .cta strong{font-family:"PlexAr",system-ui,sans-serif}
+.btn{display:inline-block;background:#FFC24A;color:#161A3A;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none}
+.cta .btn{margin-top:12px}
+figure{margin:22px 0}
+figure img{display:block;width:100%;height:auto;border:1px solid #D9DFF3;border-radius:12px}
+figure.narrow img{max-width:520px}
+figcaption{color:#565C82;font-size:.92rem;margin-top:8px}
+table.slim{min-width:0}
+.related{margin:30px 0}
+.related a{display:block;margin:6px 0}
+footer{border-top:1px solid #D9DFF3;margin-top:50px;padding:22px 0 40px;font-size:.9rem;color:#565C82}
+footer a{color:#565C82;margin-inline-end:14px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to find duplicate files on an external hard drive", "description": "Backup drive full of copies? Find duplicate files on an external hard drive or USB drive in Windows 10 and 11 with FileSweep's free scan, and clean them safely.", "inLanguage": "en", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "mainEntityOfPage": "https://filesweep.app/find-duplicate-files-external-hard-drive/", "image": "https://filesweep.app/img/app.jpg", "author": {"@type": "Organization", "name": "FileSweep", "url": "https://filesweep.app/"}, "publisher": {"@type": "Organization", "name": "FileSweep", "logo": {"@type": "ImageObject", "url": "https://filesweep.app/img/logo.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FileSweep", "item": "https://filesweep.app/"}, {"@type": "ListItem", "position": 2, "name": "How to find duplicate files on an external hard drive", "item": "https://filesweep.app/find-duplicate-files-external-hard-drive/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can FileSweep scan an external hard drive?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Plug the drive in, press Browse and pick its drive letter, like E:. FileSweep scans external hard drives, SSDs and USB flash drives the same way it scans your C: drive. The scan is free."}}, {"@type": "Question", "name": "Does it find duplicates between my PC and my backup drive?", "acceptedAnswer": {"@type": "Answer", "text": "FileSweep scans one folder or drive at a time, so it finds the copies inside that drive. That's on purpose: a file that exists on your PC and on your backup drive is a backup, not clutter, and you should keep both."}}, {"@type": "Question", "name": "What happens to files I remove from a flash drive?", "acceptedAnswer": {"@type": "Answer", "text": "External hard drives formatted as NTFS usually have their own Recycle Bin. Many USB flash drives and SD cards don't, so Windows may delete files from them right away. On those, check the list before you clean."}}, {"@type": "Question", "name": "Will cleaning duplicates speed up my backups?", "acceptedAnswer": {"@type": "Answer", "text": "Often, yes. Fewer files means less to copy the next time you back up, and there's more room left on the drive."}}, {"@type": "Question", "name": "How much does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Scanning is free with no time limit, and you can remove 10 files free. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee. No subscription."}}]}</script>
+<script>
+  window.GA_ID = "G-1YM7K8WKH2";
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+    region: ["GB","AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","CH"] });
+  gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  window.fsInternal = !!navigator.webdriver;
+  try {
+    const q = new URLSearchParams(location.search).get("internal");
+    if (q === "1") localStorage.setItem("fs_internal", "1");
+    if (q === "0") localStorage.removeItem("fs_internal");
+    if (localStorage.getItem("fs_internal") === "1") window.fsInternal = true;
+  } catch (e) {}
+  if (!window.fsInternal) {
+    const s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + window.GA_ID;
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    gtag("config", window.GA_ID);
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-cta]");
+    if (a && typeof gtag === "function" && !window.fsInternal)
+      gtag("event", "guide_cta_click", { guide: document.body.dataset.guide, page_language: document.documentElement.lang });
+  });
+</script>
+</head>
+<body data-guide="find-duplicate-files-external-hard-drive">
+<header>
+<a class="brand" href="/"><img src="/img/logo-128.png" alt="" width="32" height="32">FileSweep</a>
+<a class="lang" href="/ar/find-duplicate-files-external-hard-drive/" hreflang="ar" lang="ar">العربية</a>
+</header>
+<main>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">FileSweep</a> › Guides</nav>
+<article>
+<h1>How to find duplicate files on an external hard drive</h1>
+<p class="muted">Updated December 25, 2026</p>
+
+<p class="lead">If you've backed up the same folders more than once, your external drive is probably full of copies. <strong>FileSweep</strong> scans the whole drive for free, groups every exact copy (even ones with different names), and lets you clear them out while keeping one of each file.</p>
+<p><a class="btn" href="/" data-cta="1">Get FileSweep free</a></p>
+
+<h2>Find duplicates on your external drive with FileSweep</h2>
+<ol>
+<li><strong>Plug in the drive</strong> and wait for it to show up in File Explorer. Note its letter, like <code>E:</code>.</li>
+<li><strong>Open FileSweep, press Browse and pick the drive.</strong> You can also pick one folder on it, like <code>E:\Backups</code>.</li>
+<li><strong>Press Scan for Duplicates.</strong> FileSweep compares what's inside the files, not just the names. A big drive can take a few minutes.</li>
+<li><strong>Check the Recoverable space number.</strong> That's how much room you'd get back by keeping one copy of each file.</li>
+<li><strong>Sort by Recoverable space, review, and clean.</strong> Click any file to see why it's a copy and where the original is. Tick the copies and press <strong>Move selected to Recycle Bin</strong>.</li>
+</ol>
+<figure><img src="/img/guide-cdrive-scan.webp" width="1200" height="191" loading="lazy" alt="FileSweep scan results: 49,160 files scanned, 10,345 duplicate files, 4.1 GB recoverable space">
+<figcaption>A real FileSweep scan on one PC: 10,345 duplicate files and 4.1 GB to get back. This one was a C: drive; an external drive works the same way, and your number will be different.</figcaption></figure>
+<p>You can remove 10 files free to try it. Unlimited cleaning is <strong>$14.99, one time</strong>. No subscription.</p>
+
+<h2>Why backup drives fill up with copies</h2>
+<ul>
+<li><strong>"Just in case" backups:</strong> you dragged your whole Documents folder over again instead of only what changed. Now there's <code>Documents</code>, <code>Documents (2)</code> and <code>Backup March</code>.</li>
+<li><strong>Old computers:</strong> every time you replaced a laptop, its files got dumped into a new folder on the drive.</li>
+<li><strong>Phone photo dumps:</strong> the same camera roll copied over every few months, with all the old photos included again.</li>
+<li><strong>Renamed copies:</strong> <code>IMG_2041.jpg</code> in one folder is <code>Beach trip.jpg</code> in another. Searching by name won't catch these. FileSweep does.</li>
+</ul>
+
+<h2>Before you clean a backup drive</h2>
+<ul>
+<li><strong>Keep your real backup.</strong> A file that's on your PC and also on the external drive is a backup. FileSweep scans one drive at a time, so it only finds copies <em>inside</em> the drive you picked and won't touch the files on your PC.</li>
+<li><strong>Know whether the drive has a Recycle Bin.</strong> External hard drives formatted as NTFS usually do. Many USB flash drives and SD cards don't, so Windows may delete files from them right away. On those, review the list carefully before you clean.</li>
+<li><strong>Empty the drive's Recycle Bin</strong> when you're sure. The space comes back only after that.</li>
+</ul>
+
+<h2>Can you do it without an app?</h2>
+<p>Yes, with PowerShell. Open <strong>Windows PowerShell</strong> from Start and paste this. Change <code>E:\</code> to your drive letter. It lists identical files and deletes nothing.</p>
+<pre><code>Get-ChildItem E:\ -Recurse -File -ErrorAction SilentlyContinue |
+  Group-Object Length | Where-Object Count -gt 1 | ForEach-Object { $_.Group } |
+  Get-FileHash | Group-Object Hash | Where-Object Count -gt 1 |
+  ForEach-Object { $_.Group.Path; "" }</code></pre>
+<p class="muted">On a big drive this can take a long time and prints thousands of lines. It doesn't tell you which file is the original or how much space you'd save, and you delete each copy by hand.</p>
+
+<div class="tw"><table>
+<tr><th></th><th>FileSweep</th><th>PowerShell</th></tr>
+<tr><td>Finds copies with different names</td><td><strong>Yes</strong></td><td>Yes</td></tr>
+<tr><td>Shows which file is the original</td><td><strong>Yes, and why</strong></td><td>No</td></tr>
+<tr><td>Shows the space you'd get back</td><td><strong>Yes</strong></td><td>No</td></tr>
+<tr><td>Removing the copies</td><td><strong>All at once, after a final check</strong></td><td>One by one, by hand</td></tr>
+<tr><td>Cost</td><td>Free scan and 10 removals, then $14.99 once</td><td>Free</td></tr>
+</table></div>
+
+<p>Running low on your PC too? See <a href="/c-drive-full-windows-11/">what to do when your C: drive is full</a>.</p>
+
+<h2>Common questions</h2>
+<h3>Can FileSweep scan an external hard drive?</h3>
+<p>Yes. Plug the drive in, press Browse and pick its drive letter, like E:. FileSweep scans external hard drives, SSDs and USB flash drives the same way it scans your C: drive. The scan is free.</p>
+<h3>Does it find duplicates between my PC and my backup drive?</h3>
+<p>FileSweep scans one folder or drive at a time, so it finds the copies inside that drive. That's on purpose: a file that exists on your PC and on your backup drive is a backup, not clutter, and you should keep both.</p>
+<h3>What happens to files I remove from a flash drive?</h3>
+<p>External hard drives formatted as NTFS usually have their own Recycle Bin. Many USB flash drives and SD cards don't, so Windows may delete files from them right away. On those, check the list before you clean.</p>
+<h3>Will cleaning duplicates speed up my backups?</h3>
+<p>Often, yes. Fewer files means less to copy the next time you back up, and there's more room left on the drive.</p>
+<h3>How much does it cost?</h3>
+<p>Scanning is free with no time limit, and you can remove 10 files free. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee. No subscription.</p>
+
+<a class="cta" href="/" data-cta="1"><strong>Scan your external drive for duplicates, free</strong>Plug it in, pick the drive and see every exact copy and the space you'd get back. No sign-up, no credit card. Windows 10 and 11.<br><span class="btn">Get FileSweep free</span></a>
+<p class="muted">Written by the FileSweep team. Facts about other tools come from their own websites. Checked December 2026.</p>
+</article>
+<section class="related"><h2>More guides</h2><a href="/find-duplicate-files-windows-11/">How to find and delete duplicate files in Windows 11</a><a href="/delete-duplicate-photos-windows-11/">How to delete duplicate photos in Windows 11</a><a href="/c-drive-full-windows-11/">C drive full in Windows 11? How to free up space safely</a><a href="/best-duplicate-file-finder-windows/">The best duplicate file finder for Windows: easiest and safest</a><a href="/dupeguru-alternative/">Looking for a dupeGuru alternative on Windows?</a><a href="/duplicate-cleaner-pro-alternative/">Looking for a Duplicate Cleaner Pro alternative?</a><a href="/easy-duplicate-finder-alternative/">Looking for an Easy Duplicate Finder alternative?</a><a href="/ashisoft-duplicate-file-finder-alternative/">Looking for an Ashisoft Duplicate File Finder alternative?</a><a href="/duplicate-files-fixer-alternative/">Looking for a Duplicate Files Fixer alternative?</a><a href="/auslogics-duplicate-file-finder-alternative/">Looking for an Auslogics Duplicate File Finder alternative?</a></section>
+</main>
+<footer><a href="/">FileSweep</a><a href="/privacy.html">Privacy</a><a href="mailto:filesweep.help@gmail.com">Support</a><br>© 2026 FileSweep</footer>
+</body>
+</html>

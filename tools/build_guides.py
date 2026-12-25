@@ -574,6 +574,139 @@ PAGES.append({"slug":"c-drive-full-windows-11", "kind":"howto",
  "faq":CDRIVE_FAQ_AR},
 })
 
+# ---------------------------------------------------------------- External drive how-to (25 Dec 2026, English written first for US readers)
+EXT_FAQ_EN = [
+ ("Can FileSweep scan an external hard drive?", "Yes. Plug the drive in, press Browse and pick its drive letter, like E:. FileSweep scans external hard drives, SSDs and USB flash drives the same way it scans your C: drive. The scan is free."),
+ ("Does it find duplicates between my PC and my backup drive?", "FileSweep scans one folder or drive at a time, so it finds the copies inside that drive. That's on purpose: a file that exists on your PC and on your backup drive is a backup, not clutter, and you should keep both."),
+ ("What happens to files I remove from a flash drive?", "External hard drives formatted as NTFS usually have their own Recycle Bin. Many USB flash drives and SD cards don't, so Windows may delete files from them right away. On those, check the list before you clean."),
+ ("Will cleaning duplicates speed up my backups?", "Often, yes. Fewer files means less to copy the next time you back up, and there's more room left on the drive."),
+ ("How much does it cost?", "Scanning is free with no time limit, and you can remove 10 files free. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee. No subscription."),
+]
+EXT_FAQ_AR = [
+ ("هل يفحص FileSweep القرص الخارجي؟", "نعم. وصّل القرص، واضغط زر الاستعراض (Browse) واختر حرفه، مثل E:. يفحص FileSweep الأقراص الخارجية وأقراص SSD والفلاشات بالطريقة نفسها التي يفحص بها القرص C. والفحص مجاني."),
+ ("هل يجد النسخ بين جهازي والقرص الاحتياطي؟", "يفحص FileSweep مجلدًا أو قرصًا واحدًا في كل مرة، فيجد النسخ المكررة داخل ذلك القرص. وهذا مقصود: الملف الموجود على جهازك وعلى القرص الاحتياطي نسخة احتياطية وليس فوضى، فاحتفظ بالاثنين."),
+ ("ماذا يحدث للملفات التي أحذفها من الفلاش؟", "الأقراص الخارجية بتنسيق NTFS لها عادةً سلة محذوفات خاصة بها. أما كثير من الفلاشات وبطاقات الذاكرة فليس لها سلة، فقد يحذف ويندوز الملفات منها مباشرة. راجع القائمة جيدًا قبل التنظيف فيها."),
+ ("هل يسرّع حذف المكرر النسخ الاحتياطي؟", "غالبًا نعم. ملفات أقل تعني نسخًا أقل في المرة القادمة، ومساحة أكبر متبقية على القرص."),
+ ("كم السعر؟", "الفحص مجاني بلا حد زمني، ويمكنك حذف 10 ملفات مجانًا. التنظيف غير المحدود بدفعة واحدة: 14.99 دولار لجهاز واحد أو 24.99 دولار لـ3 أجهزة، مع ضمان استرداد خلال 14 يومًا. بدون اشتراك."),
+]
+EXT_PS = r"""<pre><code>Get-ChildItem E:\ -Recurse -File -ErrorAction SilentlyContinue |
+  Group-Object Length | Where-Object Count -gt 1 | ForEach-Object { $_.Group } |
+  Get-FileHash | Group-Object Hash | Where-Object Count -gt 1 |
+  ForEach-Object { $_.Group.Path; "" }</code></pre>"""
+
+PAGES.append({"slug":"find-duplicate-files-external-hard-drive", "kind":"howto",
+"en": {"title":"How to Find Duplicate Files on an External Hard Drive (Windows)",
+ "desc":"Backup drive full of copies? Find duplicate files on an external hard drive or USB drive in Windows 10 and 11 with FileSweep's free scan, and clean them safely.",
+ "h1":"How to find duplicate files on an external hard drive", "mod":"2026-12-25", "pub":"2026-12-25",
+ "cta_t":"Scan your external drive for duplicates, free",
+ "cta_p":"Plug it in, pick the drive and see every exact copy and the space you'd get back. No sign-up, no credit card. Windows 10 and 11.",
+ "body":r"""
+<p class="lead">If you've backed up the same folders more than once, your external drive is probably full of copies. <strong>FileSweep</strong> scans the whole drive for free, groups every exact copy (even ones with different names), and lets you clear them out while keeping one of each file.</p>
+<p><a class="btn" href="/" data-cta="1">Get FileSweep free</a></p>
+
+<h2>Find duplicates on your external drive with FileSweep</h2>
+<ol>
+<li><strong>Plug in the drive</strong> and wait for it to show up in File Explorer. Note its letter, like <code>E:</code>.</li>
+<li><strong>Open FileSweep, press Browse and pick the drive.</strong> You can also pick one folder on it, like <code>E:\Backups</code>.</li>
+<li><strong>Press Scan for Duplicates.</strong> FileSweep compares what's inside the files, not just the names. A big drive can take a few minutes.</li>
+<li><strong>Check the Recoverable space number.</strong> That's how much room you'd get back by keeping one copy of each file.</li>
+<li><strong>Sort by Recoverable space, review, and clean.</strong> Click any file to see why it's a copy and where the original is. Tick the copies and press <strong>Move selected to Recycle Bin</strong>.</li>
+</ol>
+<figure><img src="/img/guide-cdrive-scan.webp" width="1200" height="191" loading="lazy" alt="FileSweep scan results: 49,160 files scanned, 10,345 duplicate files, 4.1 GB recoverable space">
+<figcaption>A real FileSweep scan on one PC: 10,345 duplicate files and 4.1 GB to get back. This one was a C: drive; an external drive works the same way, and your number will be different.</figcaption></figure>
+<p>You can remove 10 files free to try it. Unlimited cleaning is <strong>$14.99, one time</strong>. No subscription.</p>
+
+<h2>Why backup drives fill up with copies</h2>
+<ul>
+<li><strong>"Just in case" backups:</strong> you dragged your whole Documents folder over again instead of only what changed. Now there's <code>Documents</code>, <code>Documents (2)</code> and <code>Backup March</code>.</li>
+<li><strong>Old computers:</strong> every time you replaced a laptop, its files got dumped into a new folder on the drive.</li>
+<li><strong>Phone photo dumps:</strong> the same camera roll copied over every few months, with all the old photos included again.</li>
+<li><strong>Renamed copies:</strong> <code>IMG_2041.jpg</code> in one folder is <code>Beach trip.jpg</code> in another. Searching by name won't catch these. FileSweep does.</li>
+</ul>
+
+<h2>Before you clean a backup drive</h2>
+<ul>
+<li><strong>Keep your real backup.</strong> A file that's on your PC and also on the external drive is a backup. FileSweep scans one drive at a time, so it only finds copies <em>inside</em> the drive you picked and won't touch the files on your PC.</li>
+<li><strong>Know whether the drive has a Recycle Bin.</strong> External hard drives formatted as NTFS usually do. Many USB flash drives and SD cards don't, so Windows may delete files from them right away. On those, review the list carefully before you clean.</li>
+<li><strong>Empty the drive's Recycle Bin</strong> when you're sure. The space comes back only after that.</li>
+</ul>
+
+<h2>Can you do it without an app?</h2>
+<p>Yes, with PowerShell. Open <strong>Windows PowerShell</strong> from Start and paste this. Change <code>E:\</code> to your drive letter. It lists identical files and deletes nothing.</p>
+""" + EXT_PS + r"""
+<p class="muted">On a big drive this can take a long time and prints thousands of lines. It doesn't tell you which file is the original or how much space you'd save, and you delete each copy by hand.</p>
+
+<div class="tw"><table>
+<tr><th></th><th>FileSweep</th><th>PowerShell</th></tr>
+<tr><td>Finds copies with different names</td><td><strong>Yes</strong></td><td>Yes</td></tr>
+<tr><td>Shows which file is the original</td><td><strong>Yes, and why</strong></td><td>No</td></tr>
+<tr><td>Shows the space you'd get back</td><td><strong>Yes</strong></td><td>No</td></tr>
+<tr><td>Removing the copies</td><td><strong>All at once, after a final check</strong></td><td>One by one, by hand</td></tr>
+<tr><td>Cost</td><td>Free scan and 10 removals, then $14.99 once</td><td>Free</td></tr>
+</table></div>
+
+<p>Running low on your PC too? See <a href="/c-drive-full-windows-11/">what to do when your C: drive is full</a>.</p>
+
+<h2>Common questions</h2>
+""" + faq_html(EXT_FAQ_EN),
+ "faq":EXT_FAQ_EN},
+"ar": {"title":"طريقة البحث عن الملفات المكررة في القرص الخارجي (ويندوز)",
+ "desc":"امتلأ القرص الخارجي بالنسخ المكررة؟ ابحث عن الملفات المكررة في القرص الخارجي أو الفلاش على ويندوز 10 و11 بفحص FileSweep المجاني، واحذفها بأمان.",
+ "h1":"طريقة البحث عن الملفات المكررة في القرص الخارجي", "mod":"2026-12-25", "pub":"2026-12-25",
+ "cta_t":"افحص القرص الخارجي مجانًا",
+ "cta_p":"وصّله، واختر القرص، وشاهد كل نسخة مطابقة والمساحة التي تستعيدها. بدون حساب وبدون بطاقة. لويندوز 10 و11.",
+ "body":r"""
+<p class="lead">إن كنت نسخت المجلدات نفسها احتياطيًا أكثر من مرة، فالقرص الخارجي غالبًا مليء بالنسخ المكررة. <strong>FileSweep</strong> يفحص القرص كاملًا مجانًا، ويجمع كل نسخة مطابقة حتى لو اختلف اسمها، ويتيح لك حذفها مع الاحتفاظ بنسخة واحدة من كل ملف.</p>
+<p><a class="btn" href="/?lang=ar" data-cta="1">حمّل FileSweep مجانًا</a></p>
+
+<h2>ابحث عن المكرر في القرص الخارجي باستخدام FileSweep</h2>
+<ol>
+<li><strong>وصّل القرص</strong> وانتظر حتى يظهر في مستكشف الملفات. لاحظ حرفه، مثل <code dir="ltr">E:</code>.</li>
+<li><strong>افتح FileSweep واضغط زر الاستعراض (Browse) واختر القرص.</strong> ويمكنك اختيار مجلد واحد فيه، مثل <code dir="ltr">E:\Backups</code>.</li>
+<li><strong>ابدأ الفحص (Scan for Duplicates).</strong> يقارن FileSweep محتوى الملفات لا أسماءها فقط. القرص الكبير قد يأخذ بضع دقائق.</li>
+<li><strong>انظر إلى رقم المساحة القابلة للاستعادة (Recoverable space).</strong> هذه المساحة التي ترجع لك إذا احتفظت بنسخة واحدة من كل ملف.</li>
+<li><strong>رتّب حسب المساحة، وراجع، ثم نظّف.</strong> اضغط على أي ملف لتعرف لماذا هو نسخة وأين الأصل. حدّد النسخ واضغط <strong>Move selected to Recycle Bin</strong>.</li>
+</ol>
+<figure><img src="/img/guide-cdrive-scan.webp" width="1200" height="191" loading="lazy" alt="نتائج فحص FileSweep: فحص 49,160 ملفًا، و10,345 ملفًا مكررًا، و4.1 جيجابايت قابلة للاستعادة">
+<figcaption>فحص حقيقي في FileSweep على جهاز واحد: 10,345 ملفًا مكررًا و4.1 جيجابايت يمكن استعادتها. هذا الفحص كان للقرص C، والقرص الخارجي يُفحص بالطريقة نفسها، ورقمك سيكون مختلفًا.</figcaption></figure>
+<p>يمكنك حذف 10 ملفات مجانًا للتجربة. والتنظيف غير المحدود <strong>بـ14.99 دولار مرة واحدة</strong>، بدون اشتراك.</p>
+
+<h2>لماذا يمتلئ القرص الاحتياطي بالنسخ؟</h2>
+<ul>
+<li><strong>نسخ «احتياطًا»:</strong> سحبت مجلد المستندات كاملًا مرة أخرى بدل ما تغيّر فقط، فصار عندك <code>Documents</code> و<code>Documents (2)</code> و«نسخة مارس».</li>
+<li><strong>الأجهزة القديمة:</strong> كلما غيّرت اللابتوب، نُقلت ملفاته كلها إلى مجلد جديد على القرص.</li>
+<li><strong>صور الجوال:</strong> ألبوم الكاميرا نفسه يُنقل كل بضعة أشهر ومعه كل الصور القديمة مرة أخرى.</li>
+<li><strong>نسخ بأسماء مختلفة:</strong> <code>IMG_2041.jpg</code> في مجلد هي «رحلة البحر.jpg» في مجلد آخر. البحث بالاسم لا يجدها، وFileSweep يجدها.</li>
+</ul>
+
+<h2>قبل أن تنظف القرص الاحتياطي</h2>
+<ul>
+<li><strong>احتفظ بنسختك الاحتياطية الحقيقية.</strong> الملف الموجود على جهازك وعلى القرص الخارجي نسخة احتياطية. يفحص FileSweep قرصًا واحدًا في كل مرة، فيجد النسخ <em>داخل</em> القرص الذي اخترته فقط، ولا يلمس ملفات جهازك.</li>
+<li><strong>اعرف هل للقرص سلة محذوفات.</strong> الأقراص الخارجية بتنسيق NTFS لها سلة عادةً. أما كثير من الفلاشات وبطاقات الذاكرة فليس لها سلة، فقد يحذف ويندوز الملفات منها مباشرة. راجع القائمة جيدًا قبل التنظيف فيها.</li>
+<li><strong>أفرغ سلة محذوفات القرص</strong> عندما تتأكد. المساحة لا ترجع إلا بعد ذلك.</li>
+</ul>
+
+<h2>هل يمكنك فعلها بدون برنامج؟</h2>
+<p>نعم، بأمر PowerShell. افتح <strong>Windows PowerShell</strong> من قائمة «ابدأ» والصق هذا الأمر، وغيّر <code dir="ltr">E:\</code> إلى حرف قرصك. يعرض الملفات المتطابقة ولا يحذف شيئًا.</p>
+""" + EXT_PS + r"""
+<p class="muted">في القرص الكبير قد يأخذ وقتًا طويلًا ويطبع آلاف الأسطر. لا يحدد أي ملف هو الأصل ولا كم مساحة ستوفر، وتحذف كل نسخة بنفسك.</p>
+
+<div class="tw"><table>
+<tr><th></th><th>FileSweep</th><th>PowerShell</th></tr>
+<tr><td>يجد النسخ ذات الأسماء المختلفة</td><td><strong>نعم</strong></td><td>نعم</td></tr>
+<tr><td>يوضح أي ملف هو الأصل</td><td><strong>نعم، مع السبب</strong></td><td>لا</td></tr>
+<tr><td>يعرض المساحة التي تستعيدها</td><td><strong>نعم</strong></td><td>لا</td></tr>
+<tr><td>حذف النسخ</td><td><strong>دفعة واحدة بعد تحقق أخير</strong></td><td>واحدة واحدة يدويًا</td></tr>
+<tr><td>التكلفة</td><td>الفحص وحذف 10 ملفات مجانًا، ثم 14.99 دولار مرة واحدة</td><td>مجاني</td></tr>
+</table></div>
+
+<p>وإن كان جهازك ممتلئًا أيضًا، شاهد <a href="/ar/c-drive-full-windows-11/">ماذا تفعل عندما يمتلئ القرص C</a>.</p>
+
+<h2>أسئلة شائعة</h2>
+""" + faq_html(EXT_FAQ_AR),
+ "faq":EXT_FAQ_AR},
+})
+
 # ---------------------------------------------------------------- Page 2: comparison
 PAGES.append({"slug":"best-duplicate-file-finder-windows", "kind":"article",
 "en": {"title":"Best Duplicate File Finder for Windows 10 and 11: Free and Paid (2026)",
