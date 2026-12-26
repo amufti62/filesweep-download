@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Delete Duplicate Music Files in Windows 10 and 11</title>
+<meta name="description" content="Same songs showing up two or three times? Find and delete duplicate music files (MP3, M4A, FLAC) in Windows with FileSweep&#x27;s free scan, without losing a track.">
+<link rel="canonical" href="https://filesweep.app/delete-duplicate-music-files-windows/">
+<link rel="alternate" hreflang="en" href="https://filesweep.app/delete-duplicate-music-files-windows/">
+<link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/delete-duplicate-music-files-windows/">
+<link rel="alternate" hreflang="x-default" href="https://filesweep.app/delete-duplicate-music-files-windows/">
+<meta property="og:title" content="How to Delete Duplicate Music Files in Windows 10 and 11">
+<meta property="og:description" content="Same songs showing up two or three times? Find and delete duplicate music files (MP3, M4A, FLAC) in Windows with FileSweep&#x27;s free scan, without losing a track.">
+<meta property="og:image" content="https://filesweep.app/img/app.jpg">
+<meta property="og:url" content="https://filesweep.app/delete-duplicate-music-files-windows/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage";src:url(/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(/fonts/atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(/fonts/atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(/fonts/plexar-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(/fonts/plexar-700.woff2) format("woff2");font-weight:700;font-display:swap}
+body{margin:0;background:#F3F6FF;color:#161A3A;font:400 1.0625rem/1.7 "Atkinson",system-ui,sans-serif}
+html[lang="ar"] body{font-family:"PlexAr",system-ui,sans-serif;line-height:1.85}
+header,main,footer{width:min(780px,100% - 40px);margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+a{color:#4A1FE0}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#161A3A;font:800 1.25rem/1 "Bricolage",sans-serif}
+.brand img{width:32px;height:32px;border-radius:8px}
+.lang{font-weight:700;text-decoration:none}
+.crumb{font-size:.9rem;color:#565C82;margin-top:18px}
+.crumb a{color:#565C82}
+h1{font:800 clamp(2rem,5vw,2.9rem)/1.1 "Bricolage",sans-serif;letter-spacing:-.025em;margin:16px 0 12px}
+h2{font:800 1.45rem/1.3 "Bricolage",sans-serif;margin:44px 0 10px}
+h3{font-size:1.1rem;margin:26px 0 6px}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{font-family:"PlexAr",system-ui,sans-serif;letter-spacing:0;line-height:1.4}
+.lead{font-size:1.15rem;color:#2C3160}
+.muted{color:#565C82;font-size:.92rem}
+.box{background:#fff;border:1px solid #D9DFF3;border-radius:16px;padding:18px 22px;margin:22px 0}
+.box.warn{border-color:#FFC24A;background:#FFF9EC}
+pre{background:#121548;color:#E8EBFF;padding:16px 18px;border-radius:12px;overflow-x:auto;font-size:.88rem;line-height:1.55;direction:ltr;text-align:left}
+code{font-family:Consolas,"Cascadia Mono",monospace}
+p code,li code{background:#E6EAFA;padding:1px 6px;border-radius:6px;font-size:.92em}
+.tw{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:.95rem;min-width:620px}
+th,td{text-align:start;padding:11px 12px;border-bottom:1px solid #D9DFF3;vertical-align:top}
+th{background:#121548;color:#fff}
+th a{color:#fff}
+.cta{display:block;background:linear-gradient(135deg,#4A1FE0,#1E7BFF 60%,#14B8A6);color:#fff;border-radius:20px;padding:26px 26px;margin:40px 0;text-decoration:none}
+.cta strong{display:block;font:800 1.35rem/1.3 "Bricolage",sans-serif;margin-bottom:6px}
+html[lang="ar"] .cta strong{font-family:"PlexAr",system-ui,sans-serif}
+.btn{display:inline-block;background:#FFC24A;color:#161A3A;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none}
+.cta .btn{margin-top:12px}
+figure{margin:22px 0}
+figure img{display:block;width:100%;height:auto;border:1px solid #D9DFF3;border-radius:12px}
+figure.narrow img{max-width:520px}
+figcaption{color:#565C82;font-size:.92rem;margin-top:8px}
+table.slim{min-width:0}
+.related{margin:30px 0}
+.related a{display:block;margin:6px 0}
+footer{border-top:1px solid #D9DFF3;margin-top:50px;padding:22px 0 40px;font-size:.9rem;color:#565C82}
+footer a{color:#565C82;margin-inline-end:14px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to delete duplicate music files in Windows", "description": "Same songs showing up two or three times? Find and delete duplicate music files (MP3, M4A, FLAC) in Windows with FileSweep's free scan, without losing a track.", "inLanguage": "en", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "mainEntityOfPage": "https://filesweep.app/delete-duplicate-music-files-windows/", "image": "https://filesweep.app/img/app.jpg", "author": {"@type": "Organization", "name": "FileSweep", "url": "https://filesweep.app/"}, "publisher": {"@type": "Organization", "name": "FileSweep", "logo": {"@type": "ImageObject", "url": "https://filesweep.app/img/logo.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FileSweep", "item": "https://filesweep.app/"}, {"@type": "ListItem", "position": 2, "name": "How to delete duplicate music files in Windows", "item": "https://filesweep.app/delete-duplicate-music-files-windows/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will FileSweep find the same song at a different quality?", "acceptedAnswer": {"@type": "Answer", "text": "No. A 128 kbps MP3 and a 320 kbps MP3 of the same song are different files, so FileSweep keeps both. It only lists exact copies, which is why it never removes a song you'd miss."}}, {"@type": "Question", "name": "Why are some obvious duplicates not listed?", "acceptedAnswer": {"@type": "Answer", "text": "If one copy had its tags edited (a new album name, artist or cover art), the file changed, so it's no longer an exact copy. FileSweep plays it safe and leaves those for you to decide."}}, {"@type": "Question", "name": "Will deleting duplicates break my playlists?", "acceptedAnswer": {"@type": "Answer", "text": "A playlist that points to a removed copy will show that song as missing. FileSweep keeps the original by location, name and dates, so most playlists that point to the original keep working. Check your main playlists after cleaning."}}, {"@type": "Question", "name": "Can I scan my iTunes or Apple Music folder?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pick the folder in FileSweep, usually Music\\iTunes\\iTunes Media. After cleaning, let iTunes or the Apple Music app find the missing items, or remove them from the library."}}, {"@type": "Question", "name": "Is FileSweep free?", "acceptedAnswer": {"@type": "Answer", "text": "Scanning is free with no time limit, and you can remove 10 files free. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee. No subscription."}}]}</script>
+<script>
+  window.GA_ID = "G-1YM7K8WKH2";
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+    region: ["GB","AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","CH"] });
+  gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  window.fsInternal = !!navigator.webdriver;
+  try {
+    const q = new URLSearchParams(location.search).get("internal");
+    if (q === "1") localStorage.setItem("fs_internal", "1");
+    if (q === "0") localStorage.removeItem("fs_internal");
+    if (localStorage.getItem("fs_internal") === "1") window.fsInternal = true;
+  } catch (e) {}
+  if (!window.fsInternal) {
+    const s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + window.GA_ID;
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    gtag("config", window.GA_ID);
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-cta]");
+    if (a && typeof gtag === "function" && !window.fsInternal)
+      gtag("event", "guide_cta_click", { guide: document.body.dataset.guide, page_language: document.documentElement.lang });
+  });
+</script>
+</head>
+<body data-guide="delete-duplicate-music-files-windows">
+<header>
+<a class="brand" href="/"><img src="/img/logo-128.png" alt="" width="32" height="32">FileSweep</a>
+<a class="lang" href="/ar/delete-duplicate-music-files-windows/" hreflang="ar" lang="ar">العربية</a>
+</header>
+<main>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">FileSweep</a> › Guides</nav>
+<article>
+<h1>How to delete duplicate music files in Windows</h1>
+<p class="muted">Updated December 26, 2026</p>
+
+<p class="lead">If the same songs show up two or three times in your library, you've got exact copies eating space. <strong>FileSweep</strong> scans your Music folder for free, finds every exact copy (even when the file names don't match), and clears them out while keeping one of each track.</p>
+<p><a class="btn" href="/" data-cta="1">Get FileSweep free</a></p>
+
+<h2>Delete duplicate songs with FileSweep</h2>
+<ol>
+<li><strong>Open FileSweep and press Browse.</strong> Pick your <strong>Music</strong> folder. If you use iTunes, pick <code>Music\iTunes\iTunes Media</code>. Music on an external drive works too.</li>
+<li><strong>Press Scan for Duplicates.</strong> FileSweep compares what's inside the files, so <code>01 Track.mp3</code> and <code>Song Title (1).mp3</code> still match if they're the same file.</li>
+<li><strong>Narrow it to music.</strong> Type <code>.mp3</code> (or <code>.m4a</code>, <code>.flac</code>) in the <strong>Search</strong> box to see just your songs.</li>
+<li><strong>Click a song to see why it's a copy.</strong> FileSweep tells you if it's safe to remove and which copy it keeps as the original.</li>
+<li><strong>Tick the copies and press Move selected to Recycle Bin.</strong> FileSweep checks each file one more time first.</li>
+</ol>
+<p>You can remove 10 files free to try it. Unlimited cleaning is <strong>$14.99, one time</strong>. No subscription.</p>
+
+<h2>What counts as a duplicate song?</h2>
+<p>FileSweep only lists <strong>exact copies</strong>. That's what keeps your library safe.</p>
+<div class="tw"><table class="slim">
+<tr><th>In your library</th><th>Does FileSweep list it?</th></tr>
+<tr><td>The same file in two folders</td><td><strong>Yes</strong></td></tr>
+<tr><td>The same file under another name, like <code>Track 03.mp3</code> and <code>Song (1).mp3</code></td><td><strong>Yes</strong></td></tr>
+<tr><td>An album you imported or downloaded twice</td><td><strong>Yes</strong>, when the files are identical</td></tr>
+<tr><td>The same song at a different quality (128 vs 320 kbps)</td><td>No, those are different files</td></tr>
+<tr><td>A copy whose tags or cover art were edited</td><td>No, editing tags changes the file</td></tr>
+<tr><td>A live version, remaster or radio edit</td><td>No, those are different recordings</td></tr>
+</table></div>
+
+<h2>Where duplicate music comes from</h2>
+<ul>
+<li><strong>Importing the same CD or album twice</strong>, often years apart.</li>
+<li><strong>Copying your library to a new PC</strong> on top of an old copy that was already there.</li>
+<li><strong>iTunes "Copy files to iTunes Media folder"</strong> making a second copy of songs you added from another folder.</li>
+<li><strong>Downloads saved twice</strong>, which Windows renames to <code>song (1).mp3</code>.</li>
+</ul>
+
+<h2>Before you clean your music</h2>
+<ul>
+<li><strong>Check your main playlists afterward.</strong> A playlist that pointed to a removed copy will show that song as missing.</li>
+<li><strong>Keep your backup.</strong> Music on an external drive that matches your PC is a backup. Scan each drive on its own.</li>
+<li><strong>Empty the Recycle Bin</strong> once you've played a few albums and everything's there.</li>
+</ul>
+
+<h2>Can you do it without an app?</h2>
+<p>Yes, with PowerShell. Open <strong>Windows PowerShell</strong> from Start and paste this. It lists identical songs in your Music folder and deletes nothing.</p>
+<pre><code>Get-ChildItem ([Environment]::GetFolderPath('MyMusic')) -Recurse -File -Include *.mp3,*.m4a,*.flac,*.wav,*.wma |
+  Group-Object Length | Where-Object Count -gt 1 | ForEach-Object { $_.Group } |
+  Get-FileHash | Group-Object Hash | Where-Object Count -gt 1 |
+  ForEach-Object { $_.Group.Path; "" }</code></pre>
+<p class="muted">Each block of lines is one song and its copies. It doesn't say which is the original, and you delete each copy by hand.</p>
+
+<div class="tw"><table>
+<tr><th></th><th>FileSweep</th><th>PowerShell</th></tr>
+<tr><td>Finds copies with different names</td><td><strong>Yes</strong></td><td>Yes</td></tr>
+<tr><td>Shows which copy is the original</td><td><strong>Yes, and why</strong></td><td>No</td></tr>
+<tr><td>Shows the space you'd get back</td><td><strong>Yes</strong></td><td>No</td></tr>
+<tr><td>Removing the copies</td><td><strong>All at once, to the Recycle Bin</strong></td><td>One by one, by hand</td></tr>
+<tr><td>Cost</td><td>Free scan and 10 removals, then $14.99 once</td><td>Free</td></tr>
+</table></div>
+
+<p>Photos piling up too? See <a href="/delete-duplicate-photos-windows-11/">how to delete duplicate photos in Windows 11</a>.</p>
+
+<h2>Common questions</h2>
+<h3>Will FileSweep find the same song at a different quality?</h3>
+<p>No. A 128 kbps MP3 and a 320 kbps MP3 of the same song are different files, so FileSweep keeps both. It only lists exact copies, which is why it never removes a song you'd miss.</p>
+<h3>Why are some obvious duplicates not listed?</h3>
+<p>If one copy had its tags edited (a new album name, artist or cover art), the file changed, so it's no longer an exact copy. FileSweep plays it safe and leaves those for you to decide.</p>
+<h3>Will deleting duplicates break my playlists?</h3>
+<p>A playlist that points to a removed copy will show that song as missing. FileSweep keeps the original by location, name and dates, so most playlists that point to the original keep working. Check your main playlists after cleaning.</p>
+<h3>Can I scan my iTunes or Apple Music folder?</h3>
+<p>Yes. Pick the folder in FileSweep, usually Music\iTunes\iTunes Media. After cleaning, let iTunes or the Apple Music app find the missing items, or remove them from the library.</p>
+<h3>Is FileSweep free?</h3>
+<p>Scanning is free with no time limit, and you can remove 10 files free. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee. No subscription.</p>
+
+<a class="cta" href="/" data-cta="1"><strong>Find the duplicate songs in your library, free</strong>Scan your Music folder and see every exact copy and the space it takes. No sign-up, no credit card. Windows 10 and 11.<br><span class="btn">Get FileSweep free</span></a>
+<p class="muted">Written by the FileSweep team. Facts about other tools come from their own websites. Checked December 2026.</p>
+</article>
+<section class="related"><h2>More guides</h2><a href="/find-duplicate-files-windows-11/">How to find and delete duplicate files in Windows 11</a><a href="/delete-duplicate-photos-windows-11/">How to delete duplicate photos in Windows 11</a><a href="/c-drive-full-windows-11/">C drive full in Windows 11? How to free up space safely</a><a href="/find-duplicate-files-external-hard-drive/">How to find duplicate files on an external hard drive</a><a href="/best-duplicate-file-finder-windows/">The best duplicate file finder for Windows: easiest and safest</a><a href="/dupeguru-alternative/">Looking for a dupeGuru alternative on Windows?</a><a href="/duplicate-cleaner-pro-alternative/">Looking for a Duplicate Cleaner Pro alternative?</a><a href="/easy-duplicate-finder-alternative/">Looking for an Easy Duplicate Finder alternative?</a><a href="/ashisoft-duplicate-file-finder-alternative/">Looking for an Ashisoft Duplicate File Finder alternative?</a><a href="/duplicate-files-fixer-alternative/">Looking for a Duplicate Files Fixer alternative?</a><a href="/auslogics-duplicate-file-finder-alternative/">Looking for an Auslogics Duplicate File Finder alternative?</a></section>
+</main>
+<footer><a href="/">FileSweep</a><a href="/privacy.html">Privacy</a><a href="mailto:filesweep.help@gmail.com">Support</a><br>© 2026 FileSweep</footer>
+</body>
+</html>
