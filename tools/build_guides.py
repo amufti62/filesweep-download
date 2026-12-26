@@ -707,6 +707,159 @@ PAGES.append({"slug":"find-duplicate-files-external-hard-drive", "kind":"howto",
  "faq":EXT_FAQ_AR},
 })
 
+# ---------------------------------------------------------------- Duplicate music how-to (26 Dec 2026, English written first for US readers)
+MUSIC_FAQ_EN = [
+ ("Will FileSweep find the same song at a different quality?", "No. A 128 kbps MP3 and a 320 kbps MP3 of the same song are different files, so FileSweep keeps both. It only lists exact copies, which is why it never removes a song you'd miss."),
+ ("Why are some obvious duplicates not listed?", "If one copy had its tags edited (a new album name, artist or cover art), the file changed, so it's no longer an exact copy. FileSweep plays it safe and leaves those for you to decide."),
+ ("Will deleting duplicates break my playlists?", "A playlist that points to a removed copy will show that song as missing. FileSweep keeps the original by location, name and dates, so most playlists that point to the original keep working. Check your main playlists after cleaning."),
+ ("Can I scan my iTunes or Apple Music folder?", "Yes. Pick the folder in FileSweep, usually Music\\iTunes\\iTunes Media. After cleaning, let iTunes or the Apple Music app find the missing items, or remove them from the library."),
+ ("Is FileSweep free?", "Scanning is free with no time limit, and you can remove 10 files free. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee. No subscription."),
+]
+MUSIC_FAQ_AR = [
+ ("هل يجد FileSweep الأغنية نفسها بجودة مختلفة؟", "لا. ملف MP3 بجودة 128 وآخر بجودة 320 للمقطع نفسه ملفان مختلفان، فيحتفظ FileSweep بالاثنين. هو يعرض النسخ المطابقة تمامًا فقط، ولهذا لا يحذف مقطعًا قد تحتاجه."),
+ ("لماذا لا تظهر بعض النسخ الواضحة؟", "إن عُدّلت بيانات إحدى النسخ (اسم الألبوم أو الفنان أو صورة الغلاف)، فقد تغيّر الملف ولم يعد نسخة مطابقة. يترك FileSweep هذه النسخ لتقرر أنت، احتياطًا."),
+ ("هل يخرب حذف المكرر قوائم التشغيل؟", "قائمة التشغيل التي تشير إلى نسخة محذوفة ستظهر المقطع مفقودًا. يحتفظ FileSweep بالأصل حسب المكان والاسم والتواريخ، فأغلب القوائم التي تشير إلى الأصل تبقى سليمة. راجع قوائمك المهمة بعد التنظيف."),
+ ("هل أستطيع فحص مجلد iTunes؟", "نعم. اختر المجلد في FileSweep، وهو غالبًا Music\\iTunes\\iTunes Media. بعد التنظيف، دع iTunes أو تطبيق Apple Music يبحث عن العناصر المفقودة أو احذفها من المكتبة."),
+ ("هل FileSweep مجاني؟", "الفحص مجاني بلا حد زمني، ويمكنك حذف 10 ملفات مجانًا. التنظيف غير المحدود بدفعة واحدة: 14.99 دولار لجهاز واحد أو 24.99 دولار لـ3 أجهزة، مع ضمان استرداد خلال 14 يومًا. بدون اشتراك."),
+]
+MUSIC_PS = r"""<pre><code>Get-ChildItem ([Environment]::GetFolderPath('MyMusic')) -Recurse -File -Include *.mp3,*.m4a,*.flac,*.wav,*.wma |
+  Group-Object Length | Where-Object Count -gt 1 | ForEach-Object { $_.Group } |
+  Get-FileHash | Group-Object Hash | Where-Object Count -gt 1 |
+  ForEach-Object { $_.Group.Path; "" }</code></pre>"""
+
+PAGES.append({"slug":"delete-duplicate-music-files-windows", "kind":"howto",
+"en": {"title":"How to Delete Duplicate Music Files in Windows 10 and 11",
+ "desc":"Same songs showing up two or three times? Find and delete duplicate music files (MP3, M4A, FLAC) in Windows with FileSweep's free scan, without losing a track.",
+ "h1":"How to delete duplicate music files in Windows", "mod":"2026-12-26", "pub":"2026-12-26",
+ "cta_t":"Find the duplicate songs in your library, free",
+ "cta_p":"Scan your Music folder and see every exact copy and the space it takes. No sign-up, no credit card. Windows 10 and 11.",
+ "body":r"""
+<p class="lead">If the same songs show up two or three times in your library, you've got exact copies eating space. <strong>FileSweep</strong> scans your Music folder for free, finds every exact copy (even when the file names don't match), and clears them out while keeping one of each track.</p>
+<p><a class="btn" href="/" data-cta="1">Get FileSweep free</a></p>
+
+<h2>Delete duplicate songs with FileSweep</h2>
+<ol>
+<li><strong>Open FileSweep and press Browse.</strong> Pick your <strong>Music</strong> folder. If you use iTunes, pick <code>Music\iTunes\iTunes Media</code>. Music on an external drive works too.</li>
+<li><strong>Press Scan for Duplicates.</strong> FileSweep compares what's inside the files, so <code>01 Track.mp3</code> and <code>Song Title (1).mp3</code> still match if they're the same file.</li>
+<li><strong>Narrow it to music.</strong> Type <code>.mp3</code> (or <code>.m4a</code>, <code>.flac</code>) in the <strong>Search</strong> box to see just your songs.</li>
+<li><strong>Click a song to see why it's a copy.</strong> FileSweep tells you if it's safe to remove and which copy it keeps as the original.</li>
+<li><strong>Tick the copies and press Move selected to Recycle Bin.</strong> FileSweep checks each file one more time first.</li>
+</ol>
+<p>You can remove 10 files free to try it. Unlimited cleaning is <strong>$14.99, one time</strong>. No subscription.</p>
+
+<h2>What counts as a duplicate song?</h2>
+<p>FileSweep only lists <strong>exact copies</strong>. That's what keeps your library safe.</p>
+<div class="tw"><table class="slim">
+<tr><th>In your library</th><th>Does FileSweep list it?</th></tr>
+<tr><td>The same file in two folders</td><td><strong>Yes</strong></td></tr>
+<tr><td>The same file under another name, like <code>Track 03.mp3</code> and <code>Song (1).mp3</code></td><td><strong>Yes</strong></td></tr>
+<tr><td>An album you imported or downloaded twice</td><td><strong>Yes</strong>, when the files are identical</td></tr>
+<tr><td>The same song at a different quality (128 vs 320 kbps)</td><td>No, those are different files</td></tr>
+<tr><td>A copy whose tags or cover art were edited</td><td>No, editing tags changes the file</td></tr>
+<tr><td>A live version, remaster or radio edit</td><td>No, those are different recordings</td></tr>
+</table></div>
+
+<h2>Where duplicate music comes from</h2>
+<ul>
+<li><strong>Importing the same CD or album twice</strong>, often years apart.</li>
+<li><strong>Copying your library to a new PC</strong> on top of an old copy that was already there.</li>
+<li><strong>iTunes "Copy files to iTunes Media folder"</strong> making a second copy of songs you added from another folder.</li>
+<li><strong>Downloads saved twice</strong>, which Windows renames to <code>song (1).mp3</code>.</li>
+</ul>
+
+<h2>Before you clean your music</h2>
+<ul>
+<li><strong>Check your main playlists afterward.</strong> A playlist that pointed to a removed copy will show that song as missing.</li>
+<li><strong>Keep your backup.</strong> Music on an external drive that matches your PC is a backup. Scan each drive on its own.</li>
+<li><strong>Empty the Recycle Bin</strong> once you've played a few albums and everything's there.</li>
+</ul>
+
+<h2>Can you do it without an app?</h2>
+<p>Yes, with PowerShell. Open <strong>Windows PowerShell</strong> from Start and paste this. It lists identical songs in your Music folder and deletes nothing.</p>
+""" + MUSIC_PS + r"""
+<p class="muted">Each block of lines is one song and its copies. It doesn't say which is the original, and you delete each copy by hand.</p>
+
+<div class="tw"><table>
+<tr><th></th><th>FileSweep</th><th>PowerShell</th></tr>
+<tr><td>Finds copies with different names</td><td><strong>Yes</strong></td><td>Yes</td></tr>
+<tr><td>Shows which copy is the original</td><td><strong>Yes, and why</strong></td><td>No</td></tr>
+<tr><td>Shows the space you'd get back</td><td><strong>Yes</strong></td><td>No</td></tr>
+<tr><td>Removing the copies</td><td><strong>All at once, to the Recycle Bin</strong></td><td>One by one, by hand</td></tr>
+<tr><td>Cost</td><td>Free scan and 10 removals, then $14.99 once</td><td>Free</td></tr>
+</table></div>
+
+<p>Photos piling up too? See <a href="/delete-duplicate-photos-windows-11/">how to delete duplicate photos in Windows 11</a>.</p>
+
+<h2>Common questions</h2>
+""" + faq_html(MUSIC_FAQ_EN),
+ "faq":MUSIC_FAQ_EN},
+"ar": {"title":"طريقة حذف الأغاني والملفات الصوتية المكررة في ويندوز 10 و11",
+ "desc":"نفس المقاطع تظهر مرتين أو ثلاثًا؟ ابحث عن الملفات الصوتية المكررة (MP3 وM4A وFLAC) واحذفها في ويندوز بفحص FileSweep المجاني، دون أن تفقد أي مقطع.",
+ "h1":"طريقة حذف الملفات الصوتية المكررة في ويندوز", "mod":"2026-12-26", "pub":"2026-12-26",
+ "cta_t":"اعرف المقاطع المكررة في مكتبتك، مجانًا",
+ "cta_p":"افحص مجلد الموسيقى وشاهد كل نسخة مطابقة والمساحة التي تأخذها. بدون حساب وبدون بطاقة. لويندوز 10 و11.",
+ "body":r"""
+<p class="lead">إن كانت المقاطع نفسها تظهر مرتين أو ثلاثًا في مكتبتك، فعندك نسخ مطابقة تأكل المساحة. <strong>FileSweep</strong> يفحص مجلد الموسيقى مجانًا، ويجد كل نسخة مطابقة حتى لو اختلفت الأسماء، ويحذفها مع الاحتفاظ بنسخة واحدة من كل مقطع.</p>
+<p><a class="btn" href="/?lang=ar" data-cta="1">حمّل FileSweep مجانًا</a></p>
+
+<h2>احذف المقاطع المكررة باستخدام FileSweep</h2>
+<ol>
+<li><strong>افتح FileSweep واضغط زر الاستعراض (Browse).</strong> اختر مجلد <strong>الموسيقى</strong>. وإن كنت تستخدم iTunes فاختر <code dir="ltr">Music\iTunes\iTunes Media</code>. والموسيقى على قرص خارجي تُفحص أيضًا.</li>
+<li><strong>ابدأ الفحص (Scan for Duplicates).</strong> يقارن FileSweep محتوى الملفات، فيتطابق <code>01 Track.mp3</code> و<code>Song Title (1).mp3</code> ما داما الملف نفسه.</li>
+<li><strong>اعرض الملفات الصوتية فقط.</strong> اكتب <code>.mp3</code> (أو <code>.m4a</code> أو <code>.flac</code>) في خانة البحث (Search).</li>
+<li><strong>اضغط على أي مقطع لتعرف لماذا هو نسخة.</strong> يخبرك FileSweep هل حذفه آمن وأي نسخة يحتفظ بها كأصل.</li>
+<li><strong>حدّد النسخ واضغط Move selected to Recycle Bin.</strong> يتحقق FileSweep من كل ملف مرة أخيرة قبل النقل.</li>
+</ol>
+<p>يمكنك حذف 10 ملفات مجانًا للتجربة. والتنظيف غير المحدود <strong>بـ14.99 دولار مرة واحدة</strong>، بدون اشتراك.</p>
+
+<h2>ما الذي يُعد مقطعًا مكررًا؟</h2>
+<p>يعرض FileSweep <strong>النسخ المطابقة تمامًا</strong> فقط، وهذا ما يحفظ مكتبتك.</p>
+<div class="tw"><table class="slim">
+<tr><th>في مكتبتك</th><th>هل يعرضه FileSweep؟</th></tr>
+<tr><td>الملف نفسه في مجلدين</td><td><strong>نعم</strong></td></tr>
+<tr><td>الملف نفسه باسم آخر، مثل <code>Track 03.mp3</code> و<code>Song (1).mp3</code></td><td><strong>نعم</strong></td></tr>
+<tr><td>ألبوم نقلته أو نزّلته مرتين</td><td><strong>نعم</strong>، ما دامت الملفات متطابقة</td></tr>
+<tr><td>المقطع نفسه بجودة مختلفة (128 مقابل 320)</td><td>لا، هما ملفان مختلفان</td></tr>
+<tr><td>نسخة عُدّلت بياناتها أو صورة غلافها</td><td>لا، تعديل البيانات يغيّر الملف</td></tr>
+<tr><td>تسجيل مباشر أو نسخة معاد إنتاجها</td><td>لا، تسجيلان مختلفان</td></tr>
+</table></div>
+
+<h2>من أين تأتي المقاطع المكررة؟</h2>
+<ul>
+<li><strong>نقل الألبوم نفسه مرتين</strong>، وغالبًا بفارق سنوات.</li>
+<li><strong>نسخ المكتبة إلى جهاز جديد</strong> فوق نسخة قديمة كانت موجودة.</li>
+<li><strong>خيار iTunes «نسخ الملفات إلى مجلد iTunes Media»</strong> الذي يصنع نسخة ثانية من مقاطع أضفتها من مجلد آخر.</li>
+<li><strong>تنزيلات محفوظة مرتين</strong>، فيسميها ويندوز <code>song (1).mp3</code>.</li>
+</ul>
+
+<h2>قبل أن تنظف مكتبتك</h2>
+<ul>
+<li><strong>راجع قوائم التشغيل المهمة بعد التنظيف.</strong> القائمة التي كانت تشير إلى نسخة محذوفة ستظهر المقطع مفقودًا.</li>
+<li><strong>احتفظ بنسختك الاحتياطية.</strong> الموسيقى على قرص خارجي تطابق جهازك هي نسخة احتياطية. افحص كل قرص وحده.</li>
+<li><strong>أفرغ سلة المحذوفات</strong> بعد أن تشغّل بعض الألبومات وتتأكد أن كل شيء موجود.</li>
+</ul>
+
+<h2>هل يمكنك فعلها بدون برنامج؟</h2>
+<p>نعم، بأمر PowerShell. افتح <strong>Windows PowerShell</strong> من قائمة «ابدأ» والصق هذا الأمر. يعرض المقاطع المتطابقة في مجلد الموسيقى ولا يحذف شيئًا.</p>
+""" + MUSIC_PS + r"""
+<p class="muted">كل مجموعة أسطر هي مقطع واحد ونسخه. لا يحدد الأمر أيها الأصل، وتحذف كل نسخة بنفسك.</p>
+
+<div class="tw"><table>
+<tr><th></th><th>FileSweep</th><th>PowerShell</th></tr>
+<tr><td>يجد النسخ ذات الأسماء المختلفة</td><td><strong>نعم</strong></td><td>نعم</td></tr>
+<tr><td>يوضح أي نسخة هي الأصل</td><td><strong>نعم، مع السبب</strong></td><td>لا</td></tr>
+<tr><td>يعرض المساحة التي تستعيدها</td><td><strong>نعم</strong></td><td>لا</td></tr>
+<tr><td>حذف النسخ</td><td><strong>دفعة واحدة إلى سلة المحذوفات</strong></td><td>واحدة واحدة يدويًا</td></tr>
+<tr><td>التكلفة</td><td>الفحص وحذف 10 ملفات مجانًا، ثم 14.99 دولار مرة واحدة</td><td>مجاني</td></tr>
+</table></div>
+
+<p>والصور أيضًا؟ شاهد <a href="/ar/delete-duplicate-photos-windows-11/">طريقة حذف الصور المكررة في ويندوز 11</a>.</p>
+
+<h2>أسئلة شائعة</h2>
+""" + faq_html(MUSIC_FAQ_AR),
+ "faq":MUSIC_FAQ_AR},
+})
+
 # ---------------------------------------------------------------- Page 2: comparison
 PAGES.append({"slug":"best-duplicate-file-finder-windows", "kind":"article",
 "en": {"title":"Best Duplicate File Finder for Windows 10 and 11: Free and Paid (2026)",
