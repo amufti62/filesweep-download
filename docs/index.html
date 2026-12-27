@@ -41,6 +41,7 @@ img,svg{display:block}
 a{color:var(--violet)}
 :focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.probs{padding:56px 0 8px}.probs h2{font:800 clamp(1.5rem,3vw,2rem)/1.2 var(--display);letter-spacing:-.02em;margin:0 0 18px}.probs .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.probs a{display:block;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px 20px;color:var(--ink);text-decoration:none}.probs a:hover{border-color:var(--ink)}.probs b{display:block;font-size:1.05rem;margin-bottom:4px}.probs span{color:var(--muted);font-size:.93rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- buttons ---------- */
@@ -757,6 +758,18 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
   </div>
 </section>
 
+<section class="probs" aria-labelledby="probs_h">
+  <div class="wrap">
+    <h2 id="probs_h" data-i18n="pr_h">Got one of these problems? There's a guide for it.</h2>
+    <div class="pgrid">
+      <a href="c-drive-full-windows-11/" data-guide="c-drive-full-windows-11"><b data-i18n="pr1_t">C: drive full?</b><span data-i18n="pr1_p">Free up space before you buy a bigger drive.</span></a>
+      <a href="delete-duplicate-photos-windows-11/" data-guide="delete-duplicate-photos-windows-11"><b data-i18n="pr2_t">Same photos saved twice?</b><span data-i18n="pr2_p">Delete duplicate photos and keep every original.</span></a>
+      <a href="find-duplicate-files-external-hard-drive/" data-guide="find-duplicate-files-external-hard-drive"><b data-i18n="pr3_t">Backup drive full of copies?</b><span data-i18n="pr3_p">Find duplicates on an external hard drive.</span></a>
+      <a href="delete-duplicate-music-files-windows/" data-guide="delete-duplicate-music-files-windows"><b data-i18n="pr4_t">Songs showing up twice?</b><span data-i18n="pr4_p">Clean duplicate music without losing a track.</span></a>
+    </div>
+  </div>
+</section>
+
 <section class="final">
   <div class="wrap">
     <h2 data-i18n="fin_h">How many gigabytes could you get back?</h2>
@@ -851,6 +864,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
     ws_scan_h:"جاهز للفحص", ws_scan_p:"اختر مجلدًا أو قرصًا كاملًا. الفحص مجاني.", ws_scan:"ابدأ الفحص",
     w_pause:"إيقاف مؤقت", w_play:"تشغيل",
     fin_h:"كم غيغابايت تختبئ على جهازك؟", fin_p:"اعرف خلال دقائق مع فحص المساحة المجاني.",
+    pr_h:"عندك واحدة من هذه المشاكل؟ لها دليل.", pr1_t:"القرص C ممتلئ؟", pr1_p:"وفّر المساحة قبل أن تشتري قرصًا أكبر.", pr2_t:"صور محفوظة مرتين؟", pr2_p:"احذف الصور المكررة واحتفظ بكل أصل.", pr3_t:"القرص الاحتياطي مليء بالنسخ؟", pr3_p:"ابحث عن المكرر في القرص الخارجي.", pr4_t:"مقاطع تظهر مرتين؟", pr4_p:"نظّف الملفات الصوتية المكررة دون أن تفقد مقطعًا.",
     ft_copy:"© 2026 FileSweep. المدفوعات والتراخيص عبر Freemius.", ft_priv:"الخصوصية", ft_guide:"دليل ويندوز 11", ft_photos:"حذف الصور المكررة", ft_compare:"مقارنة البرامج", ft_help:"الدعم",
     pb:"داخل الموقع من جوالك؟ البرنامج يعمل على أجهزة ويندوز. نرسل لك الرابط على بريدك وتفتحه من جهازك.",
     mm_h:"لست على جهازك الآن؟ أرسل رابط التنزيل إلى بريدك.", mm_label:"بريدك الإلكتروني", mm_btn:"أرسل لي الرابط",
@@ -879,6 +893,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
     document.getElementById("photosLink").href = pre + "delete-duplicate-photos-windows-11/";
     document.getElementById("compareLink").href = pre + "best-duplicate-file-finder-windows/";
     document.getElementById("compareLink2").href = pre + "best-duplicate-file-finder-windows/";
+    document.querySelectorAll("[data-guide]").forEach(a => { a.href = pre + a.dataset.guide + "/"; });
   }
   document.getElementById("lang").addEventListener("click", () => { setLang(lang === "ar" ? "en" : "ar"); keepLangInUrl(); });
 
