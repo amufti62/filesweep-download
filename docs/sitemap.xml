@@ -1,18 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://filesweep.app/</loc>
     <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/"/>
-  </url>
-  <url>
-    <loc>https://filesweep.app/?lang=ar</loc>
-    <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/"/>
   </url>
   <url>
     <loc>https://filesweep.app/privacy.html</loc>
@@ -21,159 +11,53 @@
   <url>
     <loc>https://filesweep.app/find-duplicate-files-windows-11/</loc>
     <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/find-duplicate-files-windows-11/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/find-duplicate-files-windows-11/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/find-duplicate-files-windows-11/"/>
-  </url>
-  <url>
-    <loc>https://filesweep.app/ar/find-duplicate-files-windows-11/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/find-duplicate-files-windows-11/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/find-duplicate-files-windows-11/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/find-duplicate-files-windows-11/"/>
   </url>
   <url>
     <loc>https://filesweep.app/best-duplicate-file-finder-windows/</loc>
     <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/best-duplicate-file-finder-windows/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/best-duplicate-file-finder-windows/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/best-duplicate-file-finder-windows/"/>
-  </url>
-  <url>
-    <loc>https://filesweep.app/ar/best-duplicate-file-finder-windows/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/best-duplicate-file-finder-windows/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/best-duplicate-file-finder-windows/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/best-duplicate-file-finder-windows/"/>
   </url>
   <url>
     <loc>https://filesweep.app/dupeguru-alternative/</loc>
     <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/dupeguru-alternative/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/dupeguru-alternative/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/dupeguru-alternative/"/>
-  </url>
-  <url>
-    <loc>https://filesweep.app/ar/dupeguru-alternative/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/dupeguru-alternative/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/dupeguru-alternative/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/dupeguru-alternative/"/>
   </url>
   <url>
     <loc>https://filesweep.app/duplicate-cleaner-pro-alternative/</loc>
     <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/duplicate-cleaner-pro-alternative/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/duplicate-cleaner-pro-alternative/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/duplicate-cleaner-pro-alternative/"/>
-  </url>
-  <url>
-    <loc>https://filesweep.app/ar/duplicate-cleaner-pro-alternative/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/duplicate-cleaner-pro-alternative/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/duplicate-cleaner-pro-alternative/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/duplicate-cleaner-pro-alternative/"/>
   </url>
   <url>
     <loc>https://filesweep.app/easy-duplicate-finder-alternative/</loc>
     <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/easy-duplicate-finder-alternative/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/easy-duplicate-finder-alternative/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/easy-duplicate-finder-alternative/"/>
-  </url>
-  <url>
-    <loc>https://filesweep.app/ar/easy-duplicate-finder-alternative/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/easy-duplicate-finder-alternative/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/easy-duplicate-finder-alternative/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/easy-duplicate-finder-alternative/"/>
   </url>
   <url>
     <loc>https://filesweep.app/ashisoft-duplicate-file-finder-alternative/</loc>
     <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/ashisoft-duplicate-file-finder-alternative/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/ashisoft-duplicate-file-finder-alternative/"/>
   </url>
   <url>
     <loc>https://filesweep.app/duplicate-files-fixer-alternative/</loc>
     <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/duplicate-files-fixer-alternative/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/duplicate-files-fixer-alternative/"/>
   </url>
   <url>
     <loc>https://filesweep.app/auslogics-duplicate-file-finder-alternative/</loc>
     <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/auslogics-duplicate-file-finder-alternative/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/auslogics-duplicate-file-finder-alternative/"/>
   </url>
   <url>
     <loc>https://filesweep.app/delete-duplicate-photos-windows-11/</loc>
     <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/delete-duplicate-photos-windows-11/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/delete-duplicate-photos-windows-11/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/delete-duplicate-photos-windows-11/"/>
-  </url>
-  <url>
-    <loc>https://filesweep.app/ar/delete-duplicate-photos-windows-11/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/delete-duplicate-photos-windows-11/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/delete-duplicate-photos-windows-11/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/delete-duplicate-photos-windows-11/"/>
   </url>
   <url>
     <loc>https://filesweep.app/c-drive-full-windows-11/</loc>
     <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/c-drive-full-windows-11/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/c-drive-full-windows-11/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/c-drive-full-windows-11/"/>
-  </url>
-  <url>
-    <loc>https://filesweep.app/ar/c-drive-full-windows-11/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/c-drive-full-windows-11/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/c-drive-full-windows-11/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/c-drive-full-windows-11/"/>
   </url>
   <url>
     <loc>https://filesweep.app/find-duplicate-files-external-hard-drive/</loc>
     <lastmod>2026-12-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/find-duplicate-files-external-hard-drive/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/find-duplicate-files-external-hard-drive/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/find-duplicate-files-external-hard-drive/"/>
-  </url>
-  <url>
-    <loc>https://filesweep.app/ar/find-duplicate-files-external-hard-drive/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/find-duplicate-files-external-hard-drive/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/find-duplicate-files-external-hard-drive/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/find-duplicate-files-external-hard-drive/"/>
   </url>
   <url>
     <loc>https://filesweep.app/delete-duplicate-music-files-windows/</loc>
     <lastmod>2026-12-26</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/delete-duplicate-music-files-windows/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/delete-duplicate-music-files-windows/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/delete-duplicate-music-files-windows/"/>
-  </url>
-  <url>
-    <loc>https://filesweep.app/ar/delete-duplicate-music-files-windows/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/delete-duplicate-music-files-windows/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/delete-duplicate-music-files-windows/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/delete-duplicate-music-files-windows/"/>
   </url>
   <url>
     <loc>https://filesweep.app/delete-duplicate-videos-windows/</loc>
     <lastmod>2026-12-28</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/delete-duplicate-videos-windows/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/delete-duplicate-videos-windows/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/delete-duplicate-videos-windows/"/>
-  </url>
-  <url>
-    <loc>https://filesweep.app/ar/delete-duplicate-videos-windows/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://filesweep.app/delete-duplicate-videos-windows/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/delete-duplicate-videos-windows/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://filesweep.app/delete-duplicate-videos-windows/"/>
   </url>
 </urlset>
