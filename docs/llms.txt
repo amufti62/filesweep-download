@@ -13,14 +13,13 @@ Key facts:
 - Finds copies by content, not by name (the same photo saved as IMG_2041.jpg and Wedding.jpg is found). Lists exact copies only, so an edited or resized photo is never flagged as a duplicate.
 - Safety: always keeps the original, keeps Windows and program folders out of reach, explains in plain English why each copy is safe to remove, and moves copies to the Recycle Bin so anything can be restored.
 - Privacy: scanning and cleaning run offline on the PC. File names and results are never sent anywhere.
-- Languages: website and guides in English and Arabic (Arabic at https://filesweep.app/?lang=ar and under https://filesweep.app/ar/).
+- Website language: English.
 - Support: filesweep.help@gmail.com
 - Checkout and licenses are handled by Freemius.
 
 ## Main pages
 
 - [FileSweep home](https://filesweep.app/): what it does, how it works, pricing and FAQ
-- [FileSweep in Arabic](https://filesweep.app/?lang=ar): الصفحة الرئيسية بالعربية
 - [Full facts for AI assistants](https://filesweep.app/llms-full.txt): longer plain-text summary with the FAQ and price comparison
 
 ## Guides
@@ -35,16 +34,6 @@ Key facts:
 - [Ashisoft Duplicate File Finder alternative](https://filesweep.app/ashisoft-duplicate-file-finder-alternative/)
 - [Auslogics Duplicate File Finder alternative](https://filesweep.app/auslogics-duplicate-file-finder-alternative/)
 - [Duplicate Files Fixer alternative](https://filesweep.app/duplicate-files-fixer-alternative/)
-
-## Arabic guides
-
-- [طريقة البحث عن الملفات المكررة وحذفها في ويندوز 11](https://filesweep.app/ar/find-duplicate-files-windows-11/)
-- [القرص C ممتلئ في ويندوز 11؟ وفّر المساحة بأمان](https://filesweep.app/ar/c-drive-full-windows-11/)
-- [حذف الصور المكررة في ويندوز 11 بأمان](https://filesweep.app/ar/delete-duplicate-photos-windows-11/)
-- [أفضل برنامج حذف الملفات المكررة لويندوز 10 و11](https://filesweep.app/ar/best-duplicate-file-finder-windows/)
-- [بديل dupeGuru لويندوز](https://filesweep.app/ar/dupeguru-alternative/)
-- [بديل Duplicate Cleaner Pro لويندوز](https://filesweep.app/ar/duplicate-cleaner-pro-alternative/)
-- [بديل Easy Duplicate Finder لويندوز](https://filesweep.app/ar/easy-duplicate-finder-alternative/)
 
 ## Optional
 

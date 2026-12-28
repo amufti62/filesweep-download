@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Builds the SEO guide pages in docs/ (English + Arabic). Run: python3 tools/build_guides.py"""
+"""Builds the SEO guide pages in docs/. Run: python3 tools/build_guides.py
+
+English only since 2026-12-28: the Arabic texts stay in this file, but /ar/ pages are written as
+redirects to the matching English page. Set PUBLISH_AR = True to build them again (tools/arabic/README.md).
+New pages need no "ar" entry."""
 import datetime, json, os, html as H
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
 SITE = "https://filesweep.app"
+PUBLISH_AR = False
 UPDATED = "2026-12-06"
 
 GA = r"""<script>
@@ -81,6 +86,8 @@ table.slim{min-width:0}
 footer{border-top:1px solid #D9DFF3;margin-top:50px;padding:22px 0 40px;font-size:.9rem;color:#565C82}
 footer a{color:#565C82;margin-inline-end:14px}
 """
+
+CSS_EN = "\n".join(l for l in CSS.split("\n") if "PlexAr" not in l and 'lang="ar"' not in l and not l.startswith(".lang"))
 
 T = {
  "en": {"dir":"ltr","home":"/","home_name":"Home","switch":"العربية","guides":"Guides","updated":"Updated ",
@@ -1313,11 +1320,27 @@ def updated(lang, iso):
         return f"{T['en']['updated']}{day:%B} {day.day}, {day.year}"
     return T["ar"]["updated"].replace("6 ", f"{day.day} ", 1)
 
+def redirect(slug):
+    """Old Arabic address -> English page, keeping campaign tags. GitHub Pages has no server redirects."""
+    to = f"/{slug}/"
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FileSweep</title>
+<link rel="canonical" href="{url('en', slug)}">
+<script>location.replace("{to}" + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url={to}">
+</head>
+<body><p><a href="{to}">Continue to FileSweep</a></p></body>
+</html>
+"""
+
 def render(page, lang):
     t, d, slug = T[lang], page[lang], page["slug"]
     other = "en" if lang == "ar" else "ar"
     me, them = url(lang, slug), url(other, slug)
-    has_other = other in page
+    has_other = other in page and PUBLISH_AR
     switch_href = them.replace(SITE,"") if has_other else T[other]["home"]
     ld = [{"@context":"https://schema.org","@type":"Article","headline":d["h1"],"description":d["desc"],
            "inLanguage":lang,"datePublished":d.get("pub",UPDATED),"dateModified":d.get("mod",UPDATED),"mainEntityOfPage":me,
@@ -1331,6 +1354,8 @@ def render(page, lang):
             {"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in d["faq"]]})
     rel = "".join(f'<a href="/{"ar/" if lang=="ar" else ""}{p["slug"]}/">{H.escape(p[lang]["h1"])}</a>'
                   for p in PAGES if p is not page and lang in p)
+    alternates = "\n".join(f'<link rel="alternate" hreflang="{h}" href="{u}">' for h, u in
+                           ((lang, me), (other, them), ("x-default", url("en", slug)))) if has_other else ""
     ldjs = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     return f"""<!DOCTYPE html>
 <html lang="{lang}" dir="{t['dir']}">
@@ -1340,9 +1365,7 @@ def render(page, lang):
 <title>{H.escape(d['title'])}</title>
 <meta name="description" content="{H.escape(d['desc'])}">
 <link rel="canonical" href="{me}">
-<link rel="alternate" hreflang="{lang}" href="{me}">
-{f'<link rel="alternate" hreflang="{other}" href="{them}">' if has_other else ""}
-<link rel="alternate" hreflang="x-default" href="{url('en', slug)}">
+{alternates}
 <meta property="og:title" content="{H.escape(d['title'])}">
 <meta property="og:description" content="{H.escape(d['desc'])}">
 <meta property="og:image" content="{SITE}/img/app.jpg">
@@ -1352,14 +1375,14 @@ def render(page, lang):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/favicon.png">
 <link rel="preload" href="/fonts/{'plexar-400' if lang=='ar' else 'atkinson-400'}.woff2" as="font" type="font/woff2" crossorigin>
-<style>{CSS}</style>
+<style>{CSS if PUBLISH_AR else CSS_EN}</style>
 {ldjs}
 {GA}
 </head>
 <body data-guide="{slug}">
 <header>
 <a class="brand" href="{t['home']}"><img src="/img/logo-128.png" alt="" width="32" height="32">FileSweep</a>
-<a class="lang" href="{switch_href}" hreflang="{other}" lang="{other}">{t['switch']}</a>
+{f'<a class="lang" href="{switch_href}" hreflang="{other}" lang="{other}">{t["switch"]}</a>' if PUBLISH_AR else ""}
 </header>
 <main>
 <nav class="crumb" aria-label="Breadcrumb"><a href="{t['home']}">FileSweep</a> › {t['guides']}</nav>
@@ -1382,5 +1405,5 @@ for p in PAGES:
         d = os.path.join(ROOT, "ar" if lang == "ar" else "", p["slug"])
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
-            f.write(render(p, lang))
+            f.write(render(p, lang) if lang == "en" or PUBLISH_AR else redirect(p["slug"]))
         print("wrote", os.path.relpath(os.path.join(d, "index.html"), ROOT))

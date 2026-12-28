@@ -13,7 +13,7 @@ Key facts:
 - Finds copies by content, not by name (the same photo saved as IMG_2041.jpg and Wedding.jpg is found). Lists exact copies only, so an edited or resized photo is never flagged as a duplicate.
 - Safety: always keeps the original, keeps Windows and program folders out of reach, explains in plain English why each copy is safe to remove, and moves copies to the Recycle Bin so anything can be restored.
 - Privacy: scanning and cleaning run offline on the PC. File names and results are never sent anywhere.
-- Languages: website and guides in English and Arabic (Arabic at https://filesweep.app/?lang=ar and under https://filesweep.app/ar/).
+- Website language: English.
 - Support: filesweep.help@gmail.com
 - Checkout and licenses are handled by Freemius.
 
@@ -110,7 +110,6 @@ Email us at filesweep.help@gmail.com .
 ## Links
 
 - Home: https://filesweep.app/
-- Arabic home: https://filesweep.app/?lang=ar
 - Download (Windows 10 and 11): https://filesweep.app/download/FileSweep-Setup.exe
 - Guide, Windows 11: https://filesweep.app/find-duplicate-files-windows-11/
 - Guide, C drive full in Windows 11: https://filesweep.app/c-drive-full-windows-11/

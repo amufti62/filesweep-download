@@ -12,9 +12,6 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://filesweep.app/">
-<link rel="alternate" hreflang="en" href="https://filesweep.app/">
-<link rel="alternate" hreflang="ar" href="https://filesweep.app/?lang=ar">
-<link rel="alternate" hreflang="x-default" href="https://filesweep.app/">
 <meta name="google-site-verification" content="e0inB4dIjauZONv7UYbgJ_Np-ZJEGTp9eY4ZPs0Dw1E">
 <meta name="google-site-verification" content="UZyc1rKxHDWvVgdiv0LbaMDdMWzUY3a9YvIi5Pl0edM">
 <link rel="icon" href="img/favicon.png">
@@ -22,9 +19,6 @@
 @font-face{font-family:"Bricolage";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"Atkinson";src:url(fonts/atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Atkinson";src:url(fonts/atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"PlexAr";src:url(fonts/plexar-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"PlexAr";src:url(fonts/plexar-600.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"PlexAr";src:url(fonts/plexar-700.woff2) format("woff2");font-weight:700;font-display:swap}
 
 :root{
   --ink:#161A3A; --muted:#565C82; --paper:#F3F6FF; --white:#FFFFFF;
@@ -33,7 +27,6 @@
   --display:"Bricolage",system-ui,sans-serif; --body:"Atkinson",system-ui,sans-serif;
   --r-tile:12px; --r-panel:22px; --r-btn:14px;
 }
-html[lang="ar"]{--display:"PlexAr",system-ui,sans-serif; --body:"PlexAr",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;overflow-x:hidden;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
@@ -62,14 +55,12 @@ a{color:var(--violet)}
 .nav{display:flex;gap:22px;margin-inline-start:auto}
 .nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem}
 .nav a:hover{color:var(--violet)}
-.lang{font:700 .9rem/1 var(--body);background:var(--white);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:.55rem .8rem;cursor:pointer}
 .top .btn{padding:.7rem 1rem;font-size:.92rem;box-shadow:0 4px 0 var(--gold-deep)}
 
 /* ---------- hero ---------- */
 .hero{padding:64px 0 88px}
 .hero .wrap{display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:center}
 .hero h1{font:800 clamp(2.5rem,5.4vw,4.4rem)/.98 var(--display);letter-spacing:-.035em;margin:0 0 22px;text-wrap:balance}
-html[lang="ar"] .hero h1{line-height:1.25;letter-spacing:0}
 .hero p.lead{font-size:1.2rem;color:var(--muted);max-width:34em;margin:0 0 30px}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .fine{margin:18px 0 0;color:var(--muted);font-size:.92rem}
@@ -128,7 +119,6 @@ section{padding:96px 0}
 main>section+section{border-top:1px solid var(--line)}
 .walk+section{border-top:0}
 h2{font:800 clamp(2rem,3.6vw,3rem)/1.05 var(--display);letter-spacing:-.03em;margin:0 0 16px;text-wrap:balance}
-html[lang="ar"] h2{line-height:1.3;letter-spacing:0}
 .intro-text{color:var(--muted);font-size:1.15rem;max-width:40em;margin:0 0 48px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;counter-reset:s;list-style:none;padding:0;margin:0}
 .steps li{position:relative;padding-top:64px}
@@ -354,7 +344,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
   .hero .wrap,.safety .wrap{grid-template-columns:1fr;gap:44px}
   .prices{grid-template-columns:1fr;max-width:460px;margin-inline:auto}
   .nav{display:none}
-  .top .lang{margin-inline-start:auto}
+  .top .btn.dl{margin-inline-start:auto}
 }
 @media (max-width:640px){
   .hero{padding:36px 0 64px}
@@ -377,7 +367,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "FileSweep", "url": "https://filesweep.app/"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "FileSweep", "description": "FileSweep is a duplicate file finder and cleaner for Windows 10 and 11. It compares what is inside each file, so it finds exact copies even when they have different names, in a folder or across a whole drive. The Free Space Check is free; unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Duplicate file finder", "operatingSystem": "Windows 10, Windows 11", "url": "https://filesweep.app/", "downloadUrl": "https://filesweep.app/download/FileSweep-Setup.exe", "fileSize": "10 MB", "image": "https://filesweep.app/img/logo.png", "screenshot": "https://filesweep.app/img/app.jpg", "isAccessibleForFree": true, "featureList": ["Free Space Check: free scan that shows how much space duplicate files take", "Scans a folder or a whole drive", "Compares file contents, so it finds copies with different names", "Explains in plain words which copy is the original and why removing the others is safe", "Keeps Windows and program folders out of reach", "Moves copies to the Recycle Bin, so anything can be restored", "Works offline; file names and results never leave the PC", "Website and guides in English and Arabic"], "offers": [{"@type": "Offer", "name": "Free Space Check", "price": "0", "priceCurrency": "USD", "description": "Free scan of any folder or drive, see every duplicate, remove 10 files to try it.", "url": "https://filesweep.app/#pricing", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "FileSweep Pro for 1 PC", "price": "14.99", "priceCurrency": "USD", "description": "One-time payment, no subscription. Unlimited cleaning, CSV report, all 12.x updates.", "url": "https://filesweep.app/#pricing", "availability": "https://schema.org/InStock", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 14, "refundType": "https://schema.org/FullRefund", "returnFees": "https://schema.org/FreeReturn"}}, {"@type": "Offer", "name": "FileSweep Pro for 3 PCs", "price": "24.99", "priceCurrency": "USD", "description": "One-time payment, no subscription. Everything in Pro on 3 PCs, all 12.x updates.", "url": "https://filesweep.app/#pricing", "availability": "https://schema.org/InStock", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 14, "refundType": "https://schema.org/FullRefund", "returnFees": "https://schema.org/FreeReturn"}}], "publisher": {"@type": "Organization", "name": "FileSweep", "url": "https://filesweep.app/", "logo": "https://filesweep.app/img/logo.png", "email": "filesweep.help@gmail.com", "sameAs": ["https://www.tiktok.com/@filesweep.app", "https://www.instagram.com/filesweep.app/"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "FileSweep", "description": "FileSweep is a duplicate file finder and cleaner for Windows 10 and 11. It compares what is inside each file, so it finds exact copies even when they have different names, in a folder or across a whole drive. The Free Space Check is free; unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Duplicate file finder", "operatingSystem": "Windows 10, Windows 11", "url": "https://filesweep.app/", "downloadUrl": "https://filesweep.app/download/FileSweep-Setup.exe", "fileSize": "10 MB", "image": "https://filesweep.app/img/logo.png", "screenshot": "https://filesweep.app/img/app.jpg", "isAccessibleForFree": true, "featureList": ["Free Space Check: free scan that shows how much space duplicate files take", "Scans a folder or a whole drive", "Compares file contents, so it finds copies with different names", "Explains in plain words which copy is the original and why removing the others is safe", "Keeps Windows and program folders out of reach", "Moves copies to the Recycle Bin, so anything can be restored", "Works offline; file names and results never leave the PC", "Website and guides in English"], "offers": [{"@type": "Offer", "name": "Free Space Check", "price": "0", "priceCurrency": "USD", "description": "Free scan of any folder or drive, see every duplicate, remove 10 files to try it.", "url": "https://filesweep.app/#pricing", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "FileSweep Pro for 1 PC", "price": "14.99", "priceCurrency": "USD", "description": "One-time payment, no subscription. Unlimited cleaning, CSV report, all 12.x updates.", "url": "https://filesweep.app/#pricing", "availability": "https://schema.org/InStock", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 14, "refundType": "https://schema.org/FullRefund", "returnFees": "https://schema.org/FreeReturn"}}, {"@type": "Offer", "name": "FileSweep Pro for 3 PCs", "price": "24.99", "priceCurrency": "USD", "description": "One-time payment, no subscription. Everything in Pro on 3 PCs, all 12.x updates.", "url": "https://filesweep.app/#pricing", "availability": "https://schema.org/InStock", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 14, "refundType": "https://schema.org/FullRefund", "returnFees": "https://schema.org/FreeReturn"}}], "publisher": {"@type": "Organization", "name": "FileSweep", "url": "https://filesweep.app/", "logo": "https://filesweep.app/img/logo.png", "email": "filesweep.help@gmail.com", "sameAs": ["https://www.tiktok.com/@filesweep.app", "https://www.instagram.com/filesweep.app/"]}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is FileSweep?", "acceptedAnswer": {"@type": "Answer", "text": "FileSweep is a Windows 10 and 11 app that finds duplicate files and removes them safely. It compares what is inside each file, so it finds true copies even when they have different names, in one folder or across a whole drive. The Free Space Check is free and shows how much space duplicates take on your PC. Unlimited cleaning is a one-time payment of $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee."}}, {"@type": "Question", "name": "Is FileSweep really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the Free Space Check is free with no time limit. You can see every duplicate, read why each one is safe to remove, and remove 10 files to try it out. Unlimited cleaning is a one-time payment of $14.99 for 1 PC or $24.99 for 3 PCs. It's not a subscription, so there's nothing to cancel."}}, {"@type": "Question", "name": "Does it find copies with different names?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. FileSweep compares what is inside each file, not its name, so the same photo saved as IMG_2041.jpg and Wedding.jpg is found as a copy. It lists exact copies only: an edited or resized photo is a different file, so it is never shown as a duplicate."}}, {"@type": "Question", "name": "How do I know this isn't another sketchy PC cleaner?", "acceptedAnswer": {"@type": "Answer", "text": "Fair question. FileSweep doesn't scare you with virus warnings or \"errors\" to fix. It does one thing: it finds duplicate files. The scan is free with no email, phone number, or credit card, and you see every result before you decide to pay. If you do buy, it's one payment with a 14-day refund."}}, {"@type": "Question", "name": "Windows says \"Windows protected your PC\". Is that a problem?", "acceptedAnswer": {"@type": "Answer", "text": "No. Windows shows this message for apps it hasn't seen often yet. FileSweep is new, so you may see it once while installing. 1. Click \"More info\". 2. Click \"Run anyway\". 3. Click \"Install\". FileSweep opens by itself."}}, {"@type": "Question", "name": "Can FileSweep delete something important?", "acceptedAnswer": {"@type": "Answer", "text": "It's built not to. It only lists files whose contents are identical, always keeps the original, stays out of Windows and program folders, and moves copies to the Recycle Bin, so you can restore anything until you empty it."}}, {"@type": "Question", "name": "What happens after I buy? How do I activate Pro?", "acceptedAnswer": {"@type": "Answer", "text": "1. Pick Pro for 1 PC or 3 PCs and pay once at the secure Freemius checkout. 2. Your license key arrives by email right after payment. 3. In FileSweep, click License, paste the key, then click Activate. If you copied the key first, FileSweep fills it in for you."}}, {"@type": "Question", "name": "I got a new PC. Do I have to buy it again?", "acceptedAnswer": {"@type": "Answer", "text": "No. On the old PC open License and choose \"Deactivate this PC\", then activate the same key on the new one."}}, {"@type": "Question", "name": "How do I uninstall FileSweep?", "acceptedAnswer": {"@type": "Answer", "text": "Like any Windows app, in about a minute. 1. Open Start, then Settings, then Apps, then Installed apps (on Windows 10: Apps & features). 2. Find FileSweep, click the \"...\" button, then Uninstall. 3. Confirm to finish. If you bought Pro, open License and choose \"Deactivate this PC\" first, so you can use your key on another PC. Uninstalling removes the app only. Your own files stay where they are, and anything FileSweep moved to the Recycle Bin stays there until you empty it."}}, {"@type": "Question", "name": "Does it need an internet connection?", "acceptedAnswer": {"@type": "Answer", "text": "No, scanning and cleaning work offline. After you buy, FileSweep checks your license about once a day and keeps working for up to 14 days without internet."}}, {"@type": "Question", "name": "What if it's not for me?", "acceptedAnswer": {"@type": "Answer", "text": "If FileSweep doesn't free up enough space, or it just isn't for you, email us within 14 days and we'll refund every dollar. No questions asked. The license stops working after a refund."}}, {"@type": "Question", "name": "How do I get help?", "acceptedAnswer": {"@type": "Answer", "text": "Email us at filesweep.help@gmail.com ."}}]}</script>
 <!-- Google Analytics 4: counts visits and Download / Buy clicks. -->
 <script>
@@ -439,7 +429,6 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
       <a href="#pricing" data-i18n="nav_price">Pricing</a>
       <a href="#faq" data-i18n="nav_faq">FAQ</a>
     </nav>
-    <button class="lang" id="lang" type="button" aria-label="Switch language">العربية</button>
     <a class="btn btn-gold dl" href="#" data-dl aria-label="Download FileSweep"><svg aria-hidden="true"><use href="#i-win"/></svg><span data-i18n="cta_dl_short">Download free</span></a>
   </div>
 </header>
@@ -799,118 +788,18 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
   const DOWNLOAD = "https://filesweep.app/download/FileSweep-Setup.exe";
   document.querySelectorAll("[data-dl]").forEach(a => { a.href = DOWNLOAD; });
 
-  /* ---------------- translations ---------------- */
-  const AR = {
-    nav_how:"كيف يعمل", nav_safe:"الأمان", nav_price:"الأسعار", nav_faq:"الأسئلة",
-    cta_dl_short:"تنزيل مجاني", cta_dl:"تنزيل مجاني لنظام Windows", cta_price:"اطّلع على الأسعار",
-    h1:"اعرف كم تأخذ الملفات المكررة من مساحة جهازك، مجانًا وخلال دقائق.",
-    lead:"ابدأ بفحص المساحة المجاني. يجد FileSweep النسخ المطابقة على جهازك بنظام Windows، ويشرح لك بكلمات بسيطة أيّها آمن للحذف، ثم ينقلها إلى سلة المحذوفات. ولا تدفع إلا إن أردته أن ينظّف.",
-    fine:"فحص المساحة المجاني: بلا حساب ولا بطاقة. لنظامي Windows 10 و11، وحجمه نحو 10 ميغابايت.",
-    b_title:"التنزيلات", b_left:"نسخ متبقية", b_freed:"مساحة محرّرة", b_sweep:"اكنس النسخ", b_restore:"استعادة",
-    b_bin:"سلة المحذوفات", b_done:"تحرّرت، وكل النسخ موجودة في سلة المحذوفات إن غيّرت رأيك.", b_try:"جرّبه على جهازك",
-    b_hint:"اسحب المكنسة فوق النسخ الذهبية", lg_copy:"نسخة وجدها FileSweep", lg_orig:"الأصل، محفوظ دائمًا",
-    how_h:"ثلاث خطوات بلا مفاجآت", how_p:"يقارن FileSweep محتوى كل ملف، لا اسمه فقط، فلا يعرض إلا النسخ الحقيقية.",
-    s1_h:"فحص المساحة المجاني", s1_p:"اختر مجلدًا أو قرصًا كاملًا. سترى كل الملفات المكررة والمساحة التي تهدرها دون أن تدفع شيئًا.",
-    s2_h:"اعرف ما هو آمن", s2_p:"اضغط على أي ملف، وسيشرح لك FileSweep بكلمات بسيطة لماذا هو نسخة، وأيّ ملف هو الأصل، وهل حذفه آمن.",
-    s3_h:"نظّف بضغطة واحدة", s3_p:"تذهب النسخ إلى سلة المحذوفات ولا تُحذف نهائيًا. غيّرت رأيك؟ استعدها كأي ملف آخر.",
-    p_head:"هل حذف هذا الملف آمن؟", p_safe:"آمن للحذف", p_safe_s:"هذه نسخة مطابقة تمامًا، والأصل يبقى في مكانه.",
-    c1:"المحتوى نفسه حرفًا بحرف", c1s:"الملفان متطابقان تمامًا، بكامل حجمهما 1.8 غيغابايت.", c2:"الأصل محفوظ",
-    c3:"يذهب إلى سلة المحذوفات", c3s:"يمكنك استعادته في أي وقت.", c4:"ليس ملفًا لنظام Windows أو لبرنامج", c4s:"مجلدات النظام لا تُمسّ أبدًا.",
-    safe_h:"مصمَّم بحيث لا يمكنه إفساد جهازك", safe_p:"معظم برامج التنظيف تطلب منك أن تثق بها. أما FileSweep فيُريك أسبابه، ولا يحذف شيئًا نهائيًا.",
-    f1_h:"أربع طبقات من الحماية", f1_p:"تبقى مجلدات Windows وProgram Files وبيانات البرامج بعيدة عن متناوله، ويُعاد فحص كل ملف لحظة التنظيف.",
-    f2_h:"سلة المحذوفات فقط", f2_p:"لا يُحذف شيء نهائيًا، ويمكن استعادة كل نسخة من سلة المحذوفات.",
-    f3_h:"أسباب بلغة بسيطة", f3_p:"ترى لكل ملف لماذا هو نسخة وأيّ ملف هو الأصل، قبل أن تقرر.",
-    f4_h:"ملفاتك تبقى على جهازك", f4_p:"يجري الفحص على جهازك، ولا تُرسل أسماء الملفات أو النتائج إلى أي مكان.",
-    pr_h:"افحص مجانًا، وادفع مرة واحدة إن أردته أن ينظّف.", pr_p:"بلا اشتراك. ادفع مرة واحدة، ويصبح التنظيف غير المحدود لك على ذلك الجهاز.", refund_s:"لم تُعجبك المساحة التي حرّرها؟ راسلنا خلال 14 يومًا واسترد كل دولار دفعته.",
-    pl_free:"مجاني", pl_free_who:"فحص المساحة المجاني: اعرف ما الذي يشغل مساحتك", pf1:"افحص أي مجلد أو قرص", pf2:"شاهد كل ملف مكرر ولماذا حذفه آمن", pf3:"احذف 10 ملفات للتجربة", pl_free_btn:"تنزيل مجاني",
-    pl_one:"Pro لجهاز واحد", pl_one_who:"لجهازك الشخصي", once:"مرة واحدة", pp1:"تنظيف غير محدود", pp2:"حفظ التقرير الكامل (CSV)", pp3:"كل تحديثات الإصدار 12.x مشمولة", pp4:"استخدمه للأبد بلا اشتراك", pl_one_btn:"شراء لجهاز واحد",
-    best:"القيمة الأفضل: 8.33 دولار للجهاز", pl_three:"Pro لـ 3 أجهزة", pl_three_who:"لحاسوب محمول ومكتبي وجهاز العائلة", pt1:"كل مزايا Pro على 3 أجهزة", pt2:"انقله إلى جهاز جديد متى شئت", pl_three_btn:"شراء لـ 3 أجهزة",
-    ta1:"ضمان 14 يومًا: تسترد كامل المبلغ لأي سبب", ta2:"دفع آمن عبر Freemius", ta3:"مفتاح الترخيص بالبريد فور الدفع",
-    pc_h:"كيف يقارن سعر FileSweep بغيره", pc_fs:"FileSweep Pro لجهاز واحد", pc_fs_p:"14.99 دولار مرة واحدة", pc_edf_p:"39.95 دولار", pc_ash_p:"39.95 دولار سنويًا", pc_note:"الأسعار من الموقع الرسمي لكل برنامج، ديسمبر 2026.", pc_more:"شاهد المقارنة كاملة",
-    as1:"ضمان استرداد المبلغ خلال 14 يومًا", as2:"يصلك المفتاح بالبريد فور الدفع", as3:"دفع آمن عبر Freemius",
-    faq_h:"أسئلة يطرحها الناس",
-    shot_h:"آلاف الملفات تدخل، وغيغابايتات تعود إليك.", shot_p:"هذه نافذة FileSweep الحقيقية بعد فحص مجلد مستخدم كامل. أكبر الملفات في الأعلى، فبضع ضغطات تحرّر أكبر مساحة، ومع كل نسخة سببها.",
-    shot_cap:"مثال لفحص بملفات تجريبية. أرقامك تعتمد على ما في جهازك.",
-    n1_h:"أكبر المكاسب أولًا", n1_p:"النتائج مرتبة حسب المساحة التي تستعيدها، فبضع ضغطات قد تحرّر غيغابايتات.",
-    n2_h:"كل نسخة مشروحة", n2_p:"اضغط على أي ملف لترى أيّها الأصل ولماذا حذف النسخة آمن.",
-    n3_h:"زر واحد للتنظيف", n3_p:"حدّد ما تريد التخلص منه وانقله كله إلى سلة المحذوفات دفعة واحدة.",
-    q0:"ما هو FileSweep؟", a0:"FileSweep تطبيق لويندوز 10 و11 يبحث عن الملفات المكررة ويحذفها بأمان. يقارن ما بداخل كل ملف، فيجد النسخ الحقيقية حتى لو اختلفت أسماؤها، في مجلد واحد أو في قرص كامل. فحص المساحة المجاني يُظهر لك كم تأخذ الملفات المكررة من مساحة جهازك. والتنظيف غير المحدود بدفعة واحدة: 14.99 دولارًا لجهاز واحد أو 24.99 دولارًا لـ 3 أجهزة، مع ضمان استرداد كل دولار خلال 14 يومًا.",
-    q1:"هل FileSweep مجاني فعلًا؟", a1:"فحص المساحة المجاني بلا حد زمني. يمكنك رؤية كل الملفات المكررة، وقراءة سبب أمان حذف كل منها، وحذف 10 ملفات للتجربة. أما التنظيف غير المحدود فبدفعة واحدة: 14.99 دولارًا لجهاز واحد أو 24.99 دولارًا لـ 3 أجهزة.",
-    q10:"هل يجد النسخ التي تحمل أسماء مختلفة؟", a10:"نعم. يقارن FileSweep ما بداخل الملف لا اسمه، فإذا حُفظت الصورة نفسها باسم IMG_2041.jpg وباسم Wedding.jpg سيجدها نسخة مكررة. وهو يعرض النسخ المتطابقة تمامًا فقط: الصورة المعدّلة أو المصغّرة ملف مختلف، فلا تظهر أبدًا على أنها مكررة.",
-    q11:"كيف أتأكد أنه ليس مثل برامج التنظيف المزعجة؟", a11:"سؤال في محله. لا يخيفك FileSweep بتحذيرات فيروسات أو «أخطاء» تحتاج إصلاحًا. يقوم بشيء واحد: يجد الملفات المكررة. الفحص مجاني بلا بريد ولا رقم جوال ولا بطاقة، وترى كل النتائج قبل أن تقرر الدفع. وإن اشتريت فهي دفعة واحدة مع حق الاسترداد خلال 14 يومًا.",
-    q2:"يظهر Windows رسالة «قام Windows بحماية جهاز الكمبيوتر». هل هذه مشكلة؟", a2:"لا. يعرض Windows هذه الرسالة للتطبيقات التي لم يرها كثيرًا بعد. FileSweep تطبيق جديد، لذا قد تراها مرة واحدة أثناء التثبيت.",
-    a2s1:"اضغط «مزيد من المعلومات» (More info).", a2s2:"اضغط «تشغيل على أي حال» (Run anyway).", a2s3:"اضغط «تثبيت»، وسيفتح FileSweep تلقائيًا.",
-    q3:"هل يمكن أن يحذف FileSweep شيئًا مهمًا؟", a3:"صُمّم كي لا يفعل ذلك. فهو لا يعرض إلا الملفات المتطابقة في محتواها، ويحتفظ بالأصل دائمًا، ويُبقي مجلدات Windows والبرامج بعيدة عن متناوله، وينقل النسخ إلى سلة المحذوفات لتتمكن من استعادة أي شيء.",
-    q4:"ماذا يحدث بعد الشراء؟ وكيف أفعّل Pro؟", a4s1:"اختر Pro لجهاز واحد أو 3 أجهزة وادفع مرة واحدة عبر صفحة الدفع الآمنة من Freemius.", a4s2:"يصلك مفتاح الترخيص بالبريد فور إتمام الدفع.", a4s3:"في FileSweep اضغط «الترخيص»، الصق المفتاح، ثم اضغط «تفعيل».", a4:"وإن نسخت المفتاح أولًا، يضعه FileSweep في مكانه تلقائيًا.",
-    q5:"لديّ جهاز جديد. هل أحتاج إلى الشراء مجددًا؟", a5:"لا. على الجهاز القديم افتح «الترخيص» واختر «إلغاء تفعيل هذا الجهاز»، ثم فعّل المفتاح نفسه على الجهاز الجديد.",
-    q6:"هل يحتاج إلى الإنترنت؟", a6:"الفحص والتنظيف يعملان دون إنترنت. بعد الشراء يتحقق FileSweep من ترخيصك مرة يوميًا تقريبًا، ويستمر في العمل 14 يومًا دون إنترنت.",
-    q9:"كيف ألغي تثبيت FileSweep؟", a9:"مثل أي تطبيق في ويندوز، في دقيقة تقريبًا.",
-    a9s1:"افتح «ابدأ» ثم «الإعدادات» ثم «التطبيقات» ثم «التطبيقات المثبتة» (في ويندوز 10: «التطبيقات والميزات»).", a9s2:"ابحث عن FileSweep، واضغط زر «...» ثم «إلغاء التثبيت».", a9s3:"أكّد لإتمام إلغاء التثبيت.",
-    a9n:"إن كنت اشتريت Pro، افتح «الترخيص» واختر «إلغاء تفعيل هذا الجهاز» أولًا، لتستخدم مفتاحك على جهاز آخر. إلغاء التثبيت يحذف التطبيق فقط: ملفاتك تبقى في مكانها، وما نقله FileSweep إلى سلة المحذوفات يبقى فيها حتى تفرغها.",
-    q7:"وماذا لو لم يناسبني؟", a7:"إن لم يحرّر FileSweep مساحة ترضيك، أو لم يناسبك ببساطة، راسلنا خلال 14 يومًا واسترد كل دولار دفعته، دون أسئلة. ويتوقف الترخيص عن العمل بعد الاسترداد.",
-    q8:"كيف أحصل على المساعدة؟", a8:"راسلنا على",
-    walk_h:"كيف يبدو التثبيت", walk_p:"أربع خطوات قصيرة تستغرق دقيقة تقريبًا. قد يعرض Windows شاشة زرقاء عن «ناشر غير معروف». هذا طبيعي مع التطبيقات الجديدة، وهذا ما تضغط عليه بالضبط.",
-    w1_h:"نزّل ثم افتح", w1_p:"اضغط «تنزيل مجاني» في هذه الصفحة، ثم افتح FileSweep-Setup.exe من مجلد التنزيلات.",
-    w2_h:"اضغط «مزيد من المعلومات»", w2_p:"هذا تحذير الناشر غير المعروف. يظهر لأن FileSweep جديد، لا لأن هناك مشكلة.",
-    w3_h:"اضغط «تشغيل على أي حال»", w3_p:"يظهر زر «تشغيل على أي حال» (Run anyway). اضغط عليه لبدء المثبّت.",
-    w4_h:"اضغط «تثبيت»", w4_p:"يفتح FileSweep تلقائيًا. وأول فحص لك مجاني.",
-    walk_note:"شغّل فقط المثبّتات التي نزّلتها من هذه الصفحة. الصور توضيحية للخطوات، وقد تبدو شاشة Windows عندك مختلفة قليلًا.",
-    walk_a1:"قائمة تنزيلات المتصفح تُظهر الملف FileSweep-Setup.exe", walk_a2:"شاشة «قام Windows بحماية جهاز الكمبيوتر» مع تمييز رابط «مزيد من المعلومات»", walk_a3:"شاشة SmartScreen مع تمييز زر «تشغيل على أي حال»", walk_a4:"نافذة تثبيت FileSweep مع تمييز زر «تثبيت»",
-    hint_ins:"قد يعرض Windows شاشة زرقاء في أول مرة. شاهد ما الذي تضغطه.", a2_see:"شاهد شرح التثبيت",
-    ws_dl:"التنزيلات", ws_done:"اكتمل التنزيل", ws_open:"فتح الملف",
-    ws_ss_h:"قام Windows بحماية جهاز الكمبيوتر", ws_ss_p:"منع Microsoft Defender SmartScreen تطبيقًا غير معروف من البدء. قد يعرّض تشغيل هذا التطبيق جهازك للخطر.",
-    ws_more:"مزيد من المعلومات", ws_dont:"عدم التشغيل", ws_run:"تشغيل على أي حال", ws_app:"التطبيق:", ws_pub:"الناشر: ناشر غير معروف",
-    ws_setup:"إعداد FileSweep", ws_ready:"جاهز لتثبيت FileSweep على جهازك.", ws_busy:"جارٍ تثبيت FileSweep...", ws_install:"تثبيت",
-    ws_scan_h:"جاهز للفحص", ws_scan_p:"اختر مجلدًا أو قرصًا كاملًا. الفحص مجاني.", ws_scan:"ابدأ الفحص",
-    w_pause:"إيقاف مؤقت", w_play:"تشغيل",
-    fin_h:"كم غيغابايت تختبئ على جهازك؟", fin_p:"اعرف خلال دقائق مع فحص المساحة المجاني.",
-    pr_h:"عندك واحدة من هذه المشاكل؟ لها دليل.", pr1_t:"القرص C ممتلئ؟", pr1_p:"وفّر المساحة قبل أن تشتري قرصًا أكبر.", pr2_t:"صور محفوظة مرتين؟", pr2_p:"احذف الصور المكررة واحتفظ بكل أصل.", pr3_t:"القرص الاحتياطي مليء بالنسخ؟", pr3_p:"ابحث عن المكرر في القرص الخارجي.", pr4_t:"مقاطع تظهر مرتين؟", pr4_p:"نظّف الملفات الصوتية المكررة دون أن تفقد مقطعًا.",
-    ft_copy:"© 2026 FileSweep. المدفوعات والتراخيص عبر Freemius.", ft_priv:"الخصوصية", ft_guide:"دليل ويندوز 11", ft_photos:"حذف الصور المكررة", ft_compare:"مقارنة البرامج", ft_help:"الدعم",
-    pb:"داخل الموقع من جوالك؟ البرنامج يعمل على أجهزة ويندوز. نرسل لك الرابط على بريدك وتفتحه من جهازك.",
-    mm_h:"لست على جهازك الآن؟ أرسل رابط التنزيل إلى بريدك.", mm_label:"بريدك الإلكتروني", mm_btn:"أرسل لي الرابط",
-    mm_note:"سنرسل لك الرابط وبعض نصائح الإعداد القصيرة. يمكنك إلغاء الاشتراك في أي وقت.", mm_priv:"الخصوصية",
-    mm_ok:"تم. الرابط في طريقه إلى بريدك الآن. إذا لم تجده، تفقّد مجلد الرسائل غير المرغوب فيها.", mm_bad:"اكتب بريدًا إلكترونيًا صحيحًا.", mm_err:"لم يتم الإرسال. حاول مرة أخرى بعد قليل."
-  };
-  const EN = {};
-  document.querySelectorAll("[data-i18n-aria]").forEach(el => { EN[el.dataset.i18nAria] = el.getAttribute("aria-label"); });
-  document.querySelectorAll("[data-i18n]").forEach(el => { EN[el.dataset.i18n] = el.textContent; });
-  const extra = { copy:{en:"copy", ar:"نسخة"}, free:{en:"freed", ar:"تحرّرت"}, moved:{en:"moved to the Recycle Bin", ar:"نُقل إلى سلة المحذوفات"}, langBtn:{en:"العربية", ar:"English"}, title:{en:document.title, ar:"FileSweep — اعثر على الملفات المكررة واحذفها بأمان على Windows"} };
-  let lang = "en";
-  function setLang(l) {
-    lang = l;
-    const dict = l === "ar" ? AR : EN;
-    document.documentElement.lang = l;
-    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
-    document.querySelectorAll("[data-i18n]").forEach(el => { const t = dict[el.dataset.i18n]; if (t) el.textContent = t; });
-    document.querySelectorAll("[data-i18n-aria]").forEach(el => { const t = dict[el.dataset.i18nAria]; if (t) el.setAttribute("aria-label", t); });
-    document.getElementById("lang").textContent = extra.langBtn[l];
-    document.title = extra.title[l];
-    document.querySelectorAll(".tile.dup").forEach(t => t.dataset.copy = extra.copy[l]);
-    try { localStorage.setItem("fs-lang", l); } catch (e) {}
-    updateLinks();
-    const pre = l === "ar" ? "ar/" : "";
-    document.getElementById("guideLink").href = pre + "find-duplicate-files-windows-11/";
-    document.getElementById("photosLink").href = pre + "delete-duplicate-photos-windows-11/";
-    document.getElementById("compareLink").href = pre + "best-duplicate-file-finder-windows/";
-    document.getElementById("compareLink2").href = pre + "best-duplicate-file-finder-windows/";
-    document.querySelectorAll("[data-guide]").forEach(a => { a.href = pre + a.dataset.guide + "/"; });
-  }
-  document.getElementById("lang").addEventListener("click", () => { setLang(lang === "ar" ? "en" : "ar"); keepLangInUrl(); });
+  // The site is English only. The Arabic texts are kept in tools/arabic/ (see the README there).
+  const lang = "en";
 
   /* ---------------- ?lang= links and click tracking ---------------- */
   const params = new URLSearchParams(location.search);
-  const urlLang = params.get("lang");
-  // keep the address bar in step with the language, so a copied or shared link opens the same way
-  function keepLangInUrl() {
-    try { const u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u); } catch (e) {}
+  // old ?lang=ar links open this page; drop the parameter from the address bar and keep the campaign tags
+  if (params.has("lang")) {
+    try { const u = new URL(location.href); u.searchParams.delete("lang"); history.replaceState(null, "", u); } catch (e) {}
   }
-  // carry the language to the privacy page and the Freemius checkout
-  function updateLinks() {
-    document.querySelectorAll('a[href^="privacy.html"]').forEach(a => { a.href = lang === "ar" ? "privacy.html?lang=ar#ar" : "privacy.html"; });
-    document.querySelectorAll('a[href*="checkout.freemius.com"]').forEach(a => {
-      try { const u = new URL(a.href); u.searchParams.set("language", lang); a.href = u.toString(); } catch (e) {}
-    });
-  }
+  document.querySelectorAll('a[href*="checkout.freemius.com"]').forEach(a => {
+    try { const u = new URL(a.href); u.searchParams.set("language", lang); a.href = u.toString(); } catch (e) {}
+  });
   function track(name, data) {
     if (typeof gtag !== "function" || window.fsInternal) return;
     gtag("event", name, Object.assign({ page_language: lang, campaign: params.get("utm_campaign") || "(none)" }, data));
@@ -942,7 +831,7 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
     }
     const mmMsg = document.getElementById("mm_msg"), mmEmail = document.getElementById("mm_email");
     const MM_EN = { mm_ok:"Done. The download link is on its way to your inbox. If you don't see it, check your spam folder.", mm_bad:"Please enter a valid email.", mm_err:"That didn't go through. Please try again in a moment." };
-    const say = k => { mmMsg.textContent = (lang === "ar" ? AR : MM_EN)[k]; };
+    const say = k => { mmMsg.textContent = MM_EN[k]; };
     mm.addEventListener("submit", e => {
       e.preventDefault();
       if (!mmEmail.checkValidity() || !mmEmail.value.trim()) { say("mm_bad"); mmEmail.focus(); return; }
@@ -1003,11 +892,11 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
     const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
     t.classList.add("gone"); lightOriginal(t, true);
     setTimeout(() => lightOriginal(t, false), 700);
-    t.style.transform = reduce ? "" : `translate(${dx}px,${dy}px) scale(.15) rotate(${lang === "ar" ? -40 : 40}deg)`;
+    t.style.transform = reduce ? "" : `translate(${dx}px,${dy}px) scale(.15) rotate(40deg)`;
     t.style.opacity = "0";
     freed += f[2]; swept.push(t);
     setTimeout(() => { bin.classList.add("bump"); setTimeout(() => bin.classList.remove("bump"), 180); refresh(); }, reduce ? 50 : 480);
-    live.textContent = `${f[1]} ${extra.moved[lang]}. ${fmt(freed)} ${extra.free[lang]}.`;
+    live.textContent = `${f[1]} moved to the Recycle Bin. ${fmt(freed)} freed.`;
   }
   function restoreAll() {
     swept.forEach((t, k) => setTimeout(() => { t.style.transform = ""; t.style.opacity = ""; t.classList.remove("gone"); }, reduce ? 0 : k * 60));
@@ -1053,16 +942,8 @@ footer a{color:var(--ink);text-decoration:none;font-weight:700}
   restoreBtn.addEventListener("click", restoreAll);
   addEventListener("resize", refresh);
 
-  // position the hint over the board, then the first-time language
+  // position the hint over the board
   hint.style.left = "50%"; hint.style.top = "46%"; hint.style.transform = "translate(-50%,-50%)";
-  let saved = null; try { saved = localStorage.getItem("fs-lang"); } catch (e) {}
-  // a ?lang=ar or ?lang=en link wins over the saved choice and the browser language
-  // the Arabic version (?lang=ar) is its own canonical URL, so it pairs with the hreflang tags in the head
-  if (urlLang === "ar") {
-    document.querySelector('link[rel="canonical"]').href = "https://filesweep.app/?lang=ar";
-    document.querySelector('meta[property="og:url"]').content = "https://filesweep.app/?lang=ar";
-  }
-  setLang(urlLang === "ar" || urlLang === "en" ? urlLang : (saved || ((navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "en")));
   refresh();
 
   /* ---------------- animated install window ---------------- */
