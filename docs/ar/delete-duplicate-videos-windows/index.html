@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طريقة البحث عن الفيديوهات المكررة وحذفها في ويندوز 10 و11</title>
+<meta name="description" content="الفيديوهات المكررة أكبر ما يأكل مساحة الكمبيوتر. ابحث عن النسخ المطابقة من فيديوهاتك في ويندوز بفحص FileSweep المجاني واحذفها بأمان.">
+<link rel="canonical" href="https://filesweep.app/ar/delete-duplicate-videos-windows/">
+<link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/delete-duplicate-videos-windows/">
+<link rel="alternate" hreflang="en" href="https://filesweep.app/delete-duplicate-videos-windows/">
+<link rel="alternate" hreflang="x-default" href="https://filesweep.app/delete-duplicate-videos-windows/">
+<meta property="og:title" content="طريقة البحث عن الفيديوهات المكررة وحذفها في ويندوز 10 و11">
+<meta property="og:description" content="الفيديوهات المكررة أكبر ما يأكل مساحة الكمبيوتر. ابحث عن النسخ المطابقة من فيديوهاتك في ويندوز بفحص FileSweep المجاني واحذفها بأمان.">
+<meta property="og:image" content="https://filesweep.app/img/app.jpg">
+<meta property="og:url" content="https://filesweep.app/ar/delete-duplicate-videos-windows/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preload" href="/fonts/plexar-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage";src:url(/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(/fonts/atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(/fonts/atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(/fonts/plexar-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(/fonts/plexar-700.woff2) format("woff2");font-weight:700;font-display:swap}
+body{margin:0;background:#F3F6FF;color:#161A3A;font:400 1.0625rem/1.7 "Atkinson",system-ui,sans-serif}
+html[lang="ar"] body{font-family:"PlexAr",system-ui,sans-serif;line-height:1.85}
+header,main,footer{width:min(780px,100% - 40px);margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+a{color:#4A1FE0}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#161A3A;font:800 1.25rem/1 "Bricolage",sans-serif}
+.brand img{width:32px;height:32px;border-radius:8px}
+.lang{font-weight:700;text-decoration:none}
+.crumb{font-size:.9rem;color:#565C82;margin-top:18px}
+.crumb a{color:#565C82}
+h1{font:800 clamp(2rem,5vw,2.9rem)/1.1 "Bricolage",sans-serif;letter-spacing:-.025em;margin:16px 0 12px}
+h2{font:800 1.45rem/1.3 "Bricolage",sans-serif;margin:44px 0 10px}
+h3{font-size:1.1rem;margin:26px 0 6px}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{font-family:"PlexAr",system-ui,sans-serif;letter-spacing:0;line-height:1.4}
+.lead{font-size:1.15rem;color:#2C3160}
+.muted{color:#565C82;font-size:.92rem}
+.box{background:#fff;border:1px solid #D9DFF3;border-radius:16px;padding:18px 22px;margin:22px 0}
+.box.warn{border-color:#FFC24A;background:#FFF9EC}
+pre{background:#121548;color:#E8EBFF;padding:16px 18px;border-radius:12px;overflow-x:auto;font-size:.88rem;line-height:1.55;direction:ltr;text-align:left}
+code{font-family:Consolas,"Cascadia Mono",monospace}
+p code,li code{background:#E6EAFA;padding:1px 6px;border-radius:6px;font-size:.92em}
+.tw{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:.95rem;min-width:620px}
+th,td{text-align:start;padding:11px 12px;border-bottom:1px solid #D9DFF3;vertical-align:top}
+th{background:#121548;color:#fff}
+th a{color:#fff}
+.cta{display:block;background:linear-gradient(135deg,#4A1FE0,#1E7BFF 60%,#14B8A6);color:#fff;border-radius:20px;padding:26px 26px;margin:40px 0;text-decoration:none}
+.cta strong{display:block;font:800 1.35rem/1.3 "Bricolage",sans-serif;margin-bottom:6px}
+html[lang="ar"] .cta strong{font-family:"PlexAr",system-ui,sans-serif}
+.btn{display:inline-block;background:#FFC24A;color:#161A3A;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none}
+.cta .btn{margin-top:12px}
+figure{margin:22px 0}
+figure img{display:block;width:100%;height:auto;border:1px solid #D9DFF3;border-radius:12px}
+figure.narrow img{max-width:520px}
+figcaption{color:#565C82;font-size:.92rem;margin-top:8px}
+table.slim{min-width:0}
+.related{margin:30px 0}
+.related a{display:block;margin:6px 0}
+footer{border-top:1px solid #D9DFF3;margin-top:50px;padding:22px 0 40px;font-size:.9rem;color:#565C82}
+footer a{color:#565C82;margin-inline-end:14px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "طريقة البحث عن الفيديوهات المكررة وحذفها في ويندوز", "description": "الفيديوهات المكررة أكبر ما يأكل مساحة الكمبيوتر. ابحث عن النسخ المطابقة من فيديوهاتك في ويندوز بفحص FileSweep المجاني واحذفها بأمان.", "inLanguage": "ar", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "mainEntityOfPage": "https://filesweep.app/ar/delete-duplicate-videos-windows/", "image": "https://filesweep.app/img/app.jpg", "author": {"@type": "Organization", "name": "FileSweep", "url": "https://filesweep.app/"}, "publisher": {"@type": "Organization", "name": "FileSweep", "logo": {"@type": "ImageObject", "url": "https://filesweep.app/img/logo.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FileSweep", "item": "https://filesweep.app/?lang=ar"}, {"@type": "ListItem", "position": 2, "name": "طريقة البحث عن الفيديوهات المكررة وحذفها في ويندوز", "item": "https://filesweep.app/ar/delete-duplicate-videos-windows/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "لماذا أبدأ بالفيديو؟", "acceptedAnswer": {"@type": "Answer", "text": "الفيديو أكبر الملفات عند أغلب الناس. فيديو جوال مكرر واحد قد يأخذ مساحة مئات الصور، لذلك حذف بضع نسخ كثيرًا ما يوفر مساحة أكثر من تنظيف آلاف الملفات الصغيرة."}}, {"@type": "Question", "name": "هل يجد FileSweep فيديو قصصته أو صدّرته مرة أخرى؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. المقطع المقصوص أو المعاد تصديره أو المضغوط ملف مختلف، فيحتفظ FileSweep بالاثنين. هو يعرض النسخ المطابقة تمامًا فقط، فلا يحذف النسخة التي عدّلتها."}}, {"@type": "Question", "name": "هل يعمل مع فيديوهات الآيفون؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. بعد نقل فيديوهات الآيفون (.mov أو .mp4) إلى الكمبيوتر، يقارنها FileSweep مثل أي ملف آخر. والفيديوهات المنقولة مرتين من أكثر أسباب التكرار."}}, {"@type": "Question", "name": "ماذا لو حذفت فيديو بالخطأ؟", "acceptedAnswer": {"@type": "Answer", "text": "FileSweep ينقل النسخ إلى سلة المحذوفات ولا يحذفها نهائيًا. افتح سلة المحذوفات، واضغط على الفيديو بالزر الأيمن، ثم اختر «استعادة»."}}, {"@type": "Question", "name": "هل FileSweep مجاني؟", "acceptedAnswer": {"@type": "Answer", "text": "الفحص مجاني بلا حد زمني، ويمكنك حذف 10 ملفات مجانًا. التنظيف غير المحدود بدفعة واحدة: 14.99 دولار لجهاز واحد أو 24.99 دولار لـ3 أجهزة، مع ضمان استرداد خلال 14 يومًا. بدون اشتراك."}}]}</script>
+<script>
+  window.GA_ID = "G-1YM7K8WKH2";
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+    region: ["GB","AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","CH"] });
+  gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  window.fsInternal = !!navigator.webdriver;
+  try {
+    const q = new URLSearchParams(location.search).get("internal");
+    if (q === "1") localStorage.setItem("fs_internal", "1");
+    if (q === "0") localStorage.removeItem("fs_internal");
+    if (localStorage.getItem("fs_internal") === "1") window.fsInternal = true;
+  } catch (e) {}
+  if (!window.fsInternal) {
+    const s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + window.GA_ID;
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    gtag("config", window.GA_ID);
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-cta]");
+    if (a && typeof gtag === "function" && !window.fsInternal)
+      gtag("event", "guide_cta_click", { guide: document.body.dataset.guide, page_language: document.documentElement.lang });
+  });
+</script>
+</head>
+<body data-guide="delete-duplicate-videos-windows">
+<header>
+<a class="brand" href="/?lang=ar"><img src="/img/logo-128.png" alt="" width="32" height="32">FileSweep</a>
+<a class="lang" href="/delete-duplicate-videos-windows/" hreflang="en" lang="en">English</a>
+</header>
+<main>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/?lang=ar">FileSweep</a> › أدلة</nav>
+<article>
+<h1>طريقة البحث عن الفيديوهات المكررة وحذفها في ويندوز</h1>
+<p class="muted">آخر تحديث: 28 ديسمبر 2026</p>
+
+<p class="lead">الفيديو غالبًا أكبر الملفات على جهازك، لذلك الفيديوهات المكررة أسرع طريقة لضياع المساحة. <strong>FileSweep</strong> يفحص مجلد الفيديو أو القرص كاملًا مجانًا، ويضع النسخ التي تهدر أكبر مساحة في الأعلى، ويحذفها مع الاحتفاظ بالأصل.</p>
+<p><a class="btn" href="/?lang=ar" data-cta="1">حمّل FileSweep مجانًا</a></p>
+
+<h2>احذف الفيديوهات المكررة باستخدام FileSweep</h2>
+<ol>
+<li><strong>افتح FileSweep واضغط زر الاستعراض (Browse).</strong> اختر مجلد <strong>الفيديو</strong>. وفيديوهات الجوال تُحفظ كثيرًا في مجلد <strong>الصور</strong> أيضًا، فإن لم تكن متأكدًا فاختر القرص كاملًا.</li>
+<li><strong>ابدأ الفحص (Scan for Duplicates).</strong> يقارن FileSweep محتوى كل ملف، فيجد النسخ حتى لو اختلفت الأسماء.</li>
+<li><strong>رتّب حسب المساحة القابلة للاستعادة (Recoverable space).</strong> نسخ الفيديو الكبيرة تصعد للأعلى، وهناك أغلب مساحتك. واكتب <code>.mp4</code> أو <code>.mov</code> في خانة البحث (Search) لترى الفيديو فقط.</li>
+<li><strong>اضغط على أي فيديو لتعرف لماذا هو نسخة.</strong> يخبرك FileSweep هل حذفه آمن وأي نسخة يحتفظ بها كأصل.</li>
+<li><strong>حدّد النسخ واضغط Move selected to Recycle Bin.</strong> يتحقق FileSweep من كل ملف مرة أخيرة. ثم أفرغ سلة المحذوفات لتستعيد المساحة.</li>
+</ol>
+<p>يمكنك حذف 10 ملفات مجانًا للتجربة، ومع الفيديو قد تكون هذه الملفات العشرة جيجابايتات. والتنظيف غير المحدود <strong>بـ14.99 دولار مرة واحدة</strong>، بدون اشتراك.</p>
+
+<h2>ما الذي يُعد فيديو مكررًا؟</h2>
+<div class="tw"><table class="slim">
+<tr><th>على جهازك</th><th>هل يعرضه FileSweep؟</th></tr>
+<tr><td>الفيديو نفسه في مجلدين</td><td><strong>نعم</strong></td></tr>
+<tr><td>الفيديو نفسه باسم آخر، مثل <code>IMG_4120.MOV</code> و<code>Birthday.MOV</code></td><td><strong>نعم</strong></td></tr>
+<tr><td>فيديوهات الجوال المنقولة إلى الكمبيوتر مرتين</td><td><strong>نعم</strong>، ما دامت الملفات متطابقة</td></tr>
+<tr><td>فيديو نزّلته مرتين، مثل <code>clip (1).mp4</code></td><td><strong>نعم</strong></td></tr>
+<tr><td>نسخة مقصوصة أو معاد تصديرها أو مضغوطة</td><td>لا، هي ملفات مختلفة</td></tr>
+<tr><td>النسخة التي صنعها تطبيق المحادثة عند الإرسال</td><td>لا، التطبيق أعاد ترميزها</td></tr>
+</table></div>
+
+<h2>من أين تأتي الفيديوهات المكررة؟</h2>
+<ul>
+<li><strong>نقل الجوال:</strong> تطبيق الصور أو النقل بالكابل ينسخ ألبوم الكاميرا كاملًا مرة أخرى ومعه الفيديوهات القديمة.</li>
+<li><strong>التنزيل من السحابة:</strong> نزّلت فيديوهات Google Photos أو iCloud إلى الكمبيوتر وبعضها كان موجودًا.</li>
+<li><strong>نقل الجهاز القديم:</strong> نُسخ مجلد الفيديو من جهازك السابق «احتياطًا».</li>
+<li><strong>مجلدات المونتاج:</strong> المقاطع الخام تُنسخ في كل مشروع بدل ربطها.</li>
+</ul>
+
+<h2>قبل أن تحذف أي فيديو</h2>
+<ul>
+<li><strong>تأكد هل المجلد متزامن مع OneDrive.</strong> حذف فيديو متزامن من الكمبيوتر يحذفه أيضًا من OneDrive ومن أجهزتك الأخرى.</li>
+<li><strong>احتفظ بنسختك الاحتياطية.</strong> الفيديوهات على قرص خارجي تطابق جهازك هي نسخة احتياطية. افحص كل قرص وحده. شاهد <a href="/ar/find-duplicate-files-external-hard-drive/">المكرر في القرص الخارجي</a>.</li>
+<li><strong>شغّل الفيديو الذي تحتفظ به</strong> قبل أن تفرغ سلة المحذوفات.</li>
+</ul>
+
+<h2>هل يمكنك فعلها يدويًا؟</h2>
+<p>لبضعة فيديوهات، نعم. افتح مجلد الفيديو في مستكشف الملفات، ومن قائمة <strong>عرض</strong> اختر <strong>التفاصيل</strong>، ثم اضغط على عمود <strong>الحجم</strong>. الفيديوهات التي لها الحجم نفسه تمامًا تستحق المراجعة. شغّلها ثم احذف الزائد.</p>
+<p class="muted">هذه الطريقة تصلح لمجلد صغير فقط، ولا تجد النسخ في مجلدات أخرى، وعليك مقارنة كل اثنين بنفسك.</p>
+
+<div class="tw"><table>
+<tr><th></th><th>FileSweep</th><th>مستكشف الملفات</th></tr>
+<tr><td>يجد النسخ في كل المجلدات</td><td><strong>نعم</strong></td><td>مجلد واحد كل مرة</td></tr>
+<tr><td>يتأكد أن المحتوى متطابق</td><td><strong>نعم</strong></td><td>لا، تقارن بعينك</td></tr>
+<tr><td>يعرض المساحة التي تستعيدها</td><td><strong>نعم، الأكبر أولًا</strong></td><td>لا</td></tr>
+<tr><td>حذف النسخ</td><td><strong>دفعة واحدة إلى سلة المحذوفات</strong></td><td>يدويًا</td></tr>
+<tr><td>التكلفة</td><td>الفحص وحذف 10 ملفات مجانًا، ثم 14.99 دولار مرة واحدة</td><td>مجاني</td></tr>
+</table></div>
+
+<p>والقرص C ممتلئ؟ شاهد <a href="/ar/c-drive-full-windows-11/">ماذا تفعل عندما يمتلئ القرص C</a>.</p>
+
+<h2>أسئلة شائعة</h2>
+<h3>لماذا أبدأ بالفيديو؟</h3>
+<p>الفيديو أكبر الملفات عند أغلب الناس. فيديو جوال مكرر واحد قد يأخذ مساحة مئات الصور، لذلك حذف بضع نسخ كثيرًا ما يوفر مساحة أكثر من تنظيف آلاف الملفات الصغيرة.</p>
+<h3>هل يجد FileSweep فيديو قصصته أو صدّرته مرة أخرى؟</h3>
+<p>لا. المقطع المقصوص أو المعاد تصديره أو المضغوط ملف مختلف، فيحتفظ FileSweep بالاثنين. هو يعرض النسخ المطابقة تمامًا فقط، فلا يحذف النسخة التي عدّلتها.</p>
+<h3>هل يعمل مع فيديوهات الآيفون؟</h3>
+<p>نعم. بعد نقل فيديوهات الآيفون (.mov أو .mp4) إلى الكمبيوتر، يقارنها FileSweep مثل أي ملف آخر. والفيديوهات المنقولة مرتين من أكثر أسباب التكرار.</p>
+<h3>ماذا لو حذفت فيديو بالخطأ؟</h3>
+<p>FileSweep ينقل النسخ إلى سلة المحذوفات ولا يحذفها نهائيًا. افتح سلة المحذوفات، واضغط على الفيديو بالزر الأيمن، ثم اختر «استعادة».</p>
+<h3>هل FileSweep مجاني؟</h3>
+<p>الفحص مجاني بلا حد زمني، ويمكنك حذف 10 ملفات مجانًا. التنظيف غير المحدود بدفعة واحدة: 14.99 دولار لجهاز واحد أو 24.99 دولار لـ3 أجهزة، مع ضمان استرداد خلال 14 يومًا. بدون اشتراك.</p>
+
+<a class="cta" href="/?lang=ar" data-cta="1"><strong>اعرف كم تأخذ الفيديوهات المكررة من مساحتك، مجانًا</strong>افحص مجلد الفيديو أو القرص كاملًا وشاهد كل نسخة مطابقة، الأكبر أولًا. بدون حساب وبدون بطاقة. لويندوز 10 و11.<br><span class="btn">حمّل FileSweep مجانًا</span></a>
+<p class="muted">كتبه فريق FileSweep. المعلومات عن البرامج الأخرى من مواقعها الرسمية. تمت المراجعة في ديسمبر 2026.</p>
+</article>
+<section class="related"><h2>أدلة أخرى</h2><a href="/ar/find-duplicate-files-windows-11/">طريقة البحث عن الملفات المكررة وحذفها في ويندوز 11</a><a href="/ar/delete-duplicate-photos-windows-11/">طريقة حذف الصور المكررة في ويندوز 11</a><a href="/ar/c-drive-full-windows-11/">القرص C ممتلئ في ويندوز 11؟ طريقة توفير المساحة بأمان</a><a href="/ar/find-duplicate-files-external-hard-drive/">طريقة البحث عن الملفات المكررة في القرص الخارجي</a><a href="/ar/delete-duplicate-music-files-windows/">طريقة حذف الملفات الصوتية المكررة في ويندوز</a><a href="/ar/best-duplicate-file-finder-windows/">أفضل برنامج للبحث عن الملفات المكررة لويندوز: الأسهل والأكثر أمانًا</a><a href="/ar/dupeguru-alternative/">تبحث عن بديل لبرنامج dupeGuru على ويندوز؟</a><a href="/ar/duplicate-cleaner-pro-alternative/">تبحث عن بديل لبرنامج Duplicate Cleaner Pro؟</a><a href="/ar/easy-duplicate-finder-alternative/">تبحث عن بديل لبرنامج Easy Duplicate Finder؟</a></section>
+</main>
+<footer><a href="/?lang=ar">FileSweep</a><a href="/privacy.html">الخصوصية</a><a href="mailto:filesweep.help@gmail.com">الدعم</a><br>© 2026 FileSweep</footer>
+</body>
+</html>

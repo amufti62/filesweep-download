@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Find and Delete Duplicate Videos in Windows 10 and 11</title>
+<meta name="description" content="Duplicate videos are the biggest space hogs on most PCs. Find exact copies of your videos in Windows with FileSweep&#x27;s free scan and delete them safely.">
+<link rel="canonical" href="https://filesweep.app/delete-duplicate-videos-windows/">
+<link rel="alternate" hreflang="en" href="https://filesweep.app/delete-duplicate-videos-windows/">
+<link rel="alternate" hreflang="ar" href="https://filesweep.app/ar/delete-duplicate-videos-windows/">
+<link rel="alternate" hreflang="x-default" href="https://filesweep.app/delete-duplicate-videos-windows/">
+<meta property="og:title" content="How to Find and Delete Duplicate Videos in Windows 10 and 11">
+<meta property="og:description" content="Duplicate videos are the biggest space hogs on most PCs. Find exact copies of your videos in Windows with FileSweep&#x27;s free scan and delete them safely.">
+<meta property="og:image" content="https://filesweep.app/img/app.jpg">
+<meta property="og:url" content="https://filesweep.app/delete-duplicate-videos-windows/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preload" href="/fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage";src:url(/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(/fonts/atkinson-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(/fonts/atkinson-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(/fonts/plexar-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PlexAr";src:url(/fonts/plexar-700.woff2) format("woff2");font-weight:700;font-display:swap}
+body{margin:0;background:#F3F6FF;color:#161A3A;font:400 1.0625rem/1.7 "Atkinson",system-ui,sans-serif}
+html[lang="ar"] body{font-family:"PlexAr",system-ui,sans-serif;line-height:1.85}
+header,main,footer{width:min(780px,100% - 40px);margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+a{color:#4A1FE0}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#161A3A;font:800 1.25rem/1 "Bricolage",sans-serif}
+.brand img{width:32px;height:32px;border-radius:8px}
+.lang{font-weight:700;text-decoration:none}
+.crumb{font-size:.9rem;color:#565C82;margin-top:18px}
+.crumb a{color:#565C82}
+h1{font:800 clamp(2rem,5vw,2.9rem)/1.1 "Bricolage",sans-serif;letter-spacing:-.025em;margin:16px 0 12px}
+h2{font:800 1.45rem/1.3 "Bricolage",sans-serif;margin:44px 0 10px}
+h3{font-size:1.1rem;margin:26px 0 6px}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{font-family:"PlexAr",system-ui,sans-serif;letter-spacing:0;line-height:1.4}
+.lead{font-size:1.15rem;color:#2C3160}
+.muted{color:#565C82;font-size:.92rem}
+.box{background:#fff;border:1px solid #D9DFF3;border-radius:16px;padding:18px 22px;margin:22px 0}
+.box.warn{border-color:#FFC24A;background:#FFF9EC}
+pre{background:#121548;color:#E8EBFF;padding:16px 18px;border-radius:12px;overflow-x:auto;font-size:.88rem;line-height:1.55;direction:ltr;text-align:left}
+code{font-family:Consolas,"Cascadia Mono",monospace}
+p code,li code{background:#E6EAFA;padding:1px 6px;border-radius:6px;font-size:.92em}
+.tw{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:.95rem;min-width:620px}
+th,td{text-align:start;padding:11px 12px;border-bottom:1px solid #D9DFF3;vertical-align:top}
+th{background:#121548;color:#fff}
+th a{color:#fff}
+.cta{display:block;background:linear-gradient(135deg,#4A1FE0,#1E7BFF 60%,#14B8A6);color:#fff;border-radius:20px;padding:26px 26px;margin:40px 0;text-decoration:none}
+.cta strong{display:block;font:800 1.35rem/1.3 "Bricolage",sans-serif;margin-bottom:6px}
+html[lang="ar"] .cta strong{font-family:"PlexAr",system-ui,sans-serif}
+.btn{display:inline-block;background:#FFC24A;color:#161A3A;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none}
+.cta .btn{margin-top:12px}
+figure{margin:22px 0}
+figure img{display:block;width:100%;height:auto;border:1px solid #D9DFF3;border-radius:12px}
+figure.narrow img{max-width:520px}
+figcaption{color:#565C82;font-size:.92rem;margin-top:8px}
+table.slim{min-width:0}
+.related{margin:30px 0}
+.related a{display:block;margin:6px 0}
+footer{border-top:1px solid #D9DFF3;margin-top:50px;padding:22px 0 40px;font-size:.9rem;color:#565C82}
+footer a{color:#565C82;margin-inline-end:14px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to find and delete duplicate videos in Windows", "description": "Duplicate videos are the biggest space hogs on most PCs. Find exact copies of your videos in Windows with FileSweep's free scan and delete them safely.", "inLanguage": "en", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "mainEntityOfPage": "https://filesweep.app/delete-duplicate-videos-windows/", "image": "https://filesweep.app/img/app.jpg", "author": {"@type": "Organization", "name": "FileSweep", "url": "https://filesweep.app/"}, "publisher": {"@type": "Organization", "name": "FileSweep", "logo": {"@type": "ImageObject", "url": "https://filesweep.app/img/logo.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FileSweep", "item": "https://filesweep.app/"}, {"@type": "ListItem", "position": 2, "name": "How to find and delete duplicate videos in Windows", "item": "https://filesweep.app/delete-duplicate-videos-windows/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why start with videos?", "acceptedAnswer": {"@type": "Answer", "text": "Videos are the biggest files most people have. One duplicate phone video can take as much space as a few hundred photos, so removing a handful of copies often frees more space than cleaning thousands of small files."}}, {"@type": "Question", "name": "Will FileSweep find a video I trimmed or exported again?", "acceptedAnswer": {"@type": "Answer", "text": "No. A trimmed clip, a re-export or a compressed version is a different file, so FileSweep keeps both. It only lists exact copies, so it never removes the version you edited."}}, {"@type": "Question", "name": "Does it work with videos from my iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Once your iPhone videos (.mov or .mp4) are on your PC, FileSweep compares them like any other file. Videos imported twice are a very common source of duplicates."}}, {"@type": "Question", "name": "What if I delete the wrong video?", "acceptedAnswer": {"@type": "Answer", "text": "FileSweep moves copies to the Recycle Bin and never deletes them for good. Open the Recycle Bin, right-click the video and choose Restore."}}, {"@type": "Question", "name": "Is FileSweep free?", "acceptedAnswer": {"@type": "Answer", "text": "Scanning is free with no time limit, and you can remove 10 files free. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee. No subscription."}}]}</script>
+<script>
+  window.GA_ID = "G-1YM7K8WKH2";
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+    region: ["GB","AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","CH"] });
+  gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  window.fsInternal = !!navigator.webdriver;
+  try {
+    const q = new URLSearchParams(location.search).get("internal");
+    if (q === "1") localStorage.setItem("fs_internal", "1");
+    if (q === "0") localStorage.removeItem("fs_internal");
+    if (localStorage.getItem("fs_internal") === "1") window.fsInternal = true;
+  } catch (e) {}
+  if (!window.fsInternal) {
+    const s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + window.GA_ID;
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    gtag("config", window.GA_ID);
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-cta]");
+    if (a && typeof gtag === "function" && !window.fsInternal)
+      gtag("event", "guide_cta_click", { guide: document.body.dataset.guide, page_language: document.documentElement.lang });
+  });
+</script>
+</head>
+<body data-guide="delete-duplicate-videos-windows">
+<header>
+<a class="brand" href="/"><img src="/img/logo-128.png" alt="" width="32" height="32">FileSweep</a>
+<a class="lang" href="/ar/delete-duplicate-videos-windows/" hreflang="ar" lang="ar">العربية</a>
+</header>
+<main>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">FileSweep</a> › Guides</nav>
+<article>
+<h1>How to find and delete duplicate videos in Windows</h1>
+<p class="muted">Updated December 28, 2026</p>
+
+<p class="lead">Videos are usually the biggest files on your PC, so duplicate videos are the fastest way to lose space. <strong>FileSweep</strong> scans your Videos folder or your whole drive for free, puts the copies that waste the most space at the top, and removes them while keeping the original.</p>
+<p><a class="btn" href="/" data-cta="1">Get FileSweep free</a></p>
+
+<h2>Delete duplicate videos with FileSweep</h2>
+<ol>
+<li><strong>Open FileSweep and press Browse.</strong> Pick your <strong>Videos</strong> folder. Phone videos often land in <strong>Pictures</strong> too, so if you're not sure, pick the whole drive.</li>
+<li><strong>Press Scan for Duplicates.</strong> FileSweep compares what's inside each file, so it finds copies even when the names are different.</li>
+<li><strong>Sort by Recoverable space.</strong> Big video copies jump to the top, which is where most of your space is. Type <code>.mp4</code> or <code>.mov</code> in the <strong>Search</strong> box to see videos only.</li>
+<li><strong>Click a video to see why it's a copy.</strong> FileSweep tells you if it's safe to remove and which copy it keeps as the original.</li>
+<li><strong>Tick the copies and press Move selected to Recycle Bin.</strong> FileSweep checks each file one more time first. Empty the Recycle Bin to get the space back.</li>
+</ol>
+<p>You can remove 10 files free to try it, and with videos those 10 files can be gigabytes. Unlimited cleaning is <strong>$14.99, one time</strong>. No subscription.</p>
+
+<h2>What counts as a duplicate video?</h2>
+<div class="tw"><table class="slim">
+<tr><th>On your PC</th><th>Does FileSweep list it?</th></tr>
+<tr><td>The same video in two folders</td><td><strong>Yes</strong></td></tr>
+<tr><td>The same video under another name, like <code>IMG_4120.MOV</code> and <code>Birthday.MOV</code></td><td><strong>Yes</strong></td></tr>
+<tr><td>Phone videos imported to the PC twice</td><td><strong>Yes</strong>, when the files are identical</td></tr>
+<tr><td>A video you downloaded twice, like <code>clip (1).mp4</code></td><td><strong>Yes</strong></td></tr>
+<tr><td>A trimmed, re-exported or compressed version</td><td>No, those are different files</td></tr>
+<tr><td>The copy a chat app made when you shared it</td><td>No, the app re-encoded it</td></tr>
+</table></div>
+
+<h2>Where duplicate videos come from</h2>
+<ul>
+<li><strong>Phone imports:</strong> the Photos app or a cable import copies the whole camera roll again, old videos included.</li>
+<li><strong>Cloud downloads:</strong> you downloaded your Google Photos or iCloud videos to the PC, and some were already there.</li>
+<li><strong>Old PC transfers:</strong> the Videos folder from your last computer was copied over "just in case".</li>
+<li><strong>Project folders:</strong> raw clips copied into each editing project instead of linked.</li>
+</ul>
+
+<h2>Before you delete any video</h2>
+<ul>
+<li><strong>Check if the folder syncs with OneDrive.</strong> Deleting a synced video on your PC also removes it from OneDrive and your other devices.</li>
+<li><strong>Keep your backup.</strong> Videos on an external drive that match your PC are a backup. Scan each drive on its own. See <a href="/find-duplicate-files-external-hard-drive/">duplicates on an external hard drive</a>.</li>
+<li><strong>Play the video you keep</strong> before you empty the Recycle Bin.</li>
+</ul>
+
+<h2>Can you do it by hand?</h2>
+<p>For a few videos, yes. In File Explorer, open your Videos folder, choose <strong>View</strong>, then <strong>Details</strong>, and click the <strong>Size</strong> column. Videos with the exact same size are worth checking. Play them, then delete the extra one.</p>
+<p class="muted">This only works for a small folder, misses copies in other folders, and you have to compare every pair yourself.</p>
+
+<div class="tw"><table>
+<tr><th></th><th>FileSweep</th><th>File Explorer</th></tr>
+<tr><td>Finds copies in every folder</td><td><strong>Yes</strong></td><td>One folder at a time</td></tr>
+<tr><td>Confirms the content is identical</td><td><strong>Yes</strong></td><td>No, you compare by eye</td></tr>
+<tr><td>Shows the space you'd get back</td><td><strong>Yes, biggest first</strong></td><td>No</td></tr>
+<tr><td>Removing the copies</td><td><strong>All at once, to the Recycle Bin</strong></td><td>By hand</td></tr>
+<tr><td>Cost</td><td>Free scan and 10 removals, then $14.99 once</td><td>Free</td></tr>
+</table></div>
+
+<p>Running out of space on C:? See <a href="/c-drive-full-windows-11/">what to do when your C: drive is full</a>.</p>
+
+<h2>Common questions</h2>
+<h3>Why start with videos?</h3>
+<p>Videos are the biggest files most people have. One duplicate phone video can take as much space as a few hundred photos, so removing a handful of copies often frees more space than cleaning thousands of small files.</p>
+<h3>Will FileSweep find a video I trimmed or exported again?</h3>
+<p>No. A trimmed clip, a re-export or a compressed version is a different file, so FileSweep keeps both. It only lists exact copies, so it never removes the version you edited.</p>
+<h3>Does it work with videos from my iPhone?</h3>
+<p>Yes. Once your iPhone videos (.mov or .mp4) are on your PC, FileSweep compares them like any other file. Videos imported twice are a very common source of duplicates.</p>
+<h3>What if I delete the wrong video?</h3>
+<p>FileSweep moves copies to the Recycle Bin and never deletes them for good. Open the Recycle Bin, right-click the video and choose Restore.</p>
+<h3>Is FileSweep free?</h3>
+<p>Scanning is free with no time limit, and you can remove 10 files free. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee. No subscription.</p>
+
+<a class="cta" href="/" data-cta="1"><strong>See how much space your duplicate videos take, free</strong>Scan your Videos folder or the whole drive and see every exact copy, biggest first. No sign-up, no credit card. Windows 10 and 11.<br><span class="btn">Get FileSweep free</span></a>
+<p class="muted">Written by the FileSweep team. Facts about other tools come from their own websites. Checked December 2026.</p>
+</article>
+<section class="related"><h2>More guides</h2><a href="/find-duplicate-files-windows-11/">How to find and delete duplicate files in Windows 11</a><a href="/delete-duplicate-photos-windows-11/">How to delete duplicate photos in Windows 11</a><a href="/c-drive-full-windows-11/">C drive full in Windows 11? How to free up space safely</a><a href="/find-duplicate-files-external-hard-drive/">How to find duplicate files on an external hard drive</a><a href="/delete-duplicate-music-files-windows/">How to delete duplicate music files in Windows</a><a href="/best-duplicate-file-finder-windows/">The best duplicate file finder for Windows: easiest and safest</a><a href="/dupeguru-alternative/">Looking for a dupeGuru alternative on Windows?</a><a href="/duplicate-cleaner-pro-alternative/">Looking for a Duplicate Cleaner Pro alternative?</a><a href="/easy-duplicate-finder-alternative/">Looking for an Easy Duplicate Finder alternative?</a><a href="/ashisoft-duplicate-file-finder-alternative/">Looking for an Ashisoft Duplicate File Finder alternative?</a><a href="/duplicate-files-fixer-alternative/">Looking for a Duplicate Files Fixer alternative?</a><a href="/auslogics-duplicate-file-finder-alternative/">Looking for an Auslogics Duplicate File Finder alternative?</a></section>
+</main>
+<footer><a href="/">FileSweep</a><a href="/privacy.html">Privacy</a><a href="mailto:filesweep.help@gmail.com">Support</a><br>© 2026 FileSweep</footer>
+</body>
+</html>
