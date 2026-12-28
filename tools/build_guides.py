@@ -860,6 +860,151 @@ PAGES.append({"slug":"delete-duplicate-music-files-windows", "kind":"howto",
  "faq":MUSIC_FAQ_AR},
 })
 
+# ---------------------------------------------------------------- Duplicate videos how-to (28 Dec 2026, English written first for US readers)
+VID_FAQ_EN = [
+ ("Why start with videos?", "Videos are the biggest files most people have. One duplicate phone video can take as much space as a few hundred photos, so removing a handful of copies often frees more space than cleaning thousands of small files."),
+ ("Will FileSweep find a video I trimmed or exported again?", "No. A trimmed clip, a re-export or a compressed version is a different file, so FileSweep keeps both. It only lists exact copies, so it never removes the version you edited."),
+ ("Does it work with videos from my iPhone?", "Yes. Once your iPhone videos (.mov or .mp4) are on your PC, FileSweep compares them like any other file. Videos imported twice are a very common source of duplicates."),
+ ("What if I delete the wrong video?", "FileSweep moves copies to the Recycle Bin and never deletes them for good. Open the Recycle Bin, right-click the video and choose Restore."),
+ ("Is FileSweep free?", "Scanning is free with no time limit, and you can remove 10 files free. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee. No subscription."),
+]
+VID_FAQ_AR = [
+ ("لماذا أبدأ بالفيديو؟", "الفيديو أكبر الملفات عند أغلب الناس. فيديو جوال مكرر واحد قد يأخذ مساحة مئات الصور، لذلك حذف بضع نسخ كثيرًا ما يوفر مساحة أكثر من تنظيف آلاف الملفات الصغيرة."),
+ ("هل يجد FileSweep فيديو قصصته أو صدّرته مرة أخرى؟", "لا. المقطع المقصوص أو المعاد تصديره أو المضغوط ملف مختلف، فيحتفظ FileSweep بالاثنين. هو يعرض النسخ المطابقة تمامًا فقط، فلا يحذف النسخة التي عدّلتها."),
+ ("هل يعمل مع فيديوهات الآيفون؟", "نعم. بعد نقل فيديوهات الآيفون (.mov أو .mp4) إلى الكمبيوتر، يقارنها FileSweep مثل أي ملف آخر. والفيديوهات المنقولة مرتين من أكثر أسباب التكرار."),
+ ("ماذا لو حذفت فيديو بالخطأ؟", "FileSweep ينقل النسخ إلى سلة المحذوفات ولا يحذفها نهائيًا. افتح سلة المحذوفات، واضغط على الفيديو بالزر الأيمن، ثم اختر «استعادة»."),
+ ("هل FileSweep مجاني؟", "الفحص مجاني بلا حد زمني، ويمكنك حذف 10 ملفات مجانًا. التنظيف غير المحدود بدفعة واحدة: 14.99 دولار لجهاز واحد أو 24.99 دولار لـ3 أجهزة، مع ضمان استرداد خلال 14 يومًا. بدون اشتراك."),
+]
+
+PAGES.append({"slug":"delete-duplicate-videos-windows", "kind":"howto",
+"en": {"title":"How to Find and Delete Duplicate Videos in Windows 10 and 11",
+ "desc":"Duplicate videos are the biggest space hogs on most PCs. Find exact copies of your videos in Windows with FileSweep's free scan and delete them safely.",
+ "h1":"How to find and delete duplicate videos in Windows", "mod":"2026-12-28", "pub":"2026-12-28",
+ "cta_t":"See how much space your duplicate videos take, free",
+ "cta_p":"Scan your Videos folder or the whole drive and see every exact copy, biggest first. No sign-up, no credit card. Windows 10 and 11.",
+ "body":r"""
+<p class="lead">Videos are usually the biggest files on your PC, so duplicate videos are the fastest way to lose space. <strong>FileSweep</strong> scans your Videos folder or your whole drive for free, puts the copies that waste the most space at the top, and removes them while keeping the original.</p>
+<p><a class="btn" href="/" data-cta="1">Get FileSweep free</a></p>
+
+<h2>Delete duplicate videos with FileSweep</h2>
+<ol>
+<li><strong>Open FileSweep and press Browse.</strong> Pick your <strong>Videos</strong> folder. Phone videos often land in <strong>Pictures</strong> too, so if you're not sure, pick the whole drive.</li>
+<li><strong>Press Scan for Duplicates.</strong> FileSweep compares what's inside each file, so it finds copies even when the names are different.</li>
+<li><strong>Sort by Recoverable space.</strong> Big video copies jump to the top, which is where most of your space is. Type <code>.mp4</code> or <code>.mov</code> in the <strong>Search</strong> box to see videos only.</li>
+<li><strong>Click a video to see why it's a copy.</strong> FileSweep tells you if it's safe to remove and which copy it keeps as the original.</li>
+<li><strong>Tick the copies and press Move selected to Recycle Bin.</strong> FileSweep checks each file one more time first. Empty the Recycle Bin to get the space back.</li>
+</ol>
+<p>You can remove 10 files free to try it, and with videos those 10 files can be gigabytes. Unlimited cleaning is <strong>$14.99, one time</strong>. No subscription.</p>
+
+<h2>What counts as a duplicate video?</h2>
+<div class="tw"><table class="slim">
+<tr><th>On your PC</th><th>Does FileSweep list it?</th></tr>
+<tr><td>The same video in two folders</td><td><strong>Yes</strong></td></tr>
+<tr><td>The same video under another name, like <code>IMG_4120.MOV</code> and <code>Birthday.MOV</code></td><td><strong>Yes</strong></td></tr>
+<tr><td>Phone videos imported to the PC twice</td><td><strong>Yes</strong>, when the files are identical</td></tr>
+<tr><td>A video you downloaded twice, like <code>clip (1).mp4</code></td><td><strong>Yes</strong></td></tr>
+<tr><td>A trimmed, re-exported or compressed version</td><td>No, those are different files</td></tr>
+<tr><td>The copy a chat app made when you shared it</td><td>No, the app re-encoded it</td></tr>
+</table></div>
+
+<h2>Where duplicate videos come from</h2>
+<ul>
+<li><strong>Phone imports:</strong> the Photos app or a cable import copies the whole camera roll again, old videos included.</li>
+<li><strong>Cloud downloads:</strong> you downloaded your Google Photos or iCloud videos to the PC, and some were already there.</li>
+<li><strong>Old PC transfers:</strong> the Videos folder from your last computer was copied over "just in case".</li>
+<li><strong>Project folders:</strong> raw clips copied into each editing project instead of linked.</li>
+</ul>
+
+<h2>Before you delete any video</h2>
+<ul>
+<li><strong>Check if the folder syncs with OneDrive.</strong> Deleting a synced video on your PC also removes it from OneDrive and your other devices.</li>
+<li><strong>Keep your backup.</strong> Videos on an external drive that match your PC are a backup. Scan each drive on its own. See <a href="/find-duplicate-files-external-hard-drive/">duplicates on an external hard drive</a>.</li>
+<li><strong>Play the video you keep</strong> before you empty the Recycle Bin.</li>
+</ul>
+
+<h2>Can you do it by hand?</h2>
+<p>For a few videos, yes. In File Explorer, open your Videos folder, choose <strong>View</strong>, then <strong>Details</strong>, and click the <strong>Size</strong> column. Videos with the exact same size are worth checking. Play them, then delete the extra one.</p>
+<p class="muted">This only works for a small folder, misses copies in other folders, and you have to compare every pair yourself.</p>
+
+<div class="tw"><table>
+<tr><th></th><th>FileSweep</th><th>File Explorer</th></tr>
+<tr><td>Finds copies in every folder</td><td><strong>Yes</strong></td><td>One folder at a time</td></tr>
+<tr><td>Confirms the content is identical</td><td><strong>Yes</strong></td><td>No, you compare by eye</td></tr>
+<tr><td>Shows the space you'd get back</td><td><strong>Yes, biggest first</strong></td><td>No</td></tr>
+<tr><td>Removing the copies</td><td><strong>All at once, to the Recycle Bin</strong></td><td>By hand</td></tr>
+<tr><td>Cost</td><td>Free scan and 10 removals, then $14.99 once</td><td>Free</td></tr>
+</table></div>
+
+<p>Running out of space on C:? See <a href="/c-drive-full-windows-11/">what to do when your C: drive is full</a>.</p>
+
+<h2>Common questions</h2>
+""" + faq_html(VID_FAQ_EN),
+ "faq":VID_FAQ_EN},
+"ar": {"title":"طريقة البحث عن الفيديوهات المكررة وحذفها في ويندوز 10 و11",
+ "desc":"الفيديوهات المكررة أكبر ما يأكل مساحة الكمبيوتر. ابحث عن النسخ المطابقة من فيديوهاتك في ويندوز بفحص FileSweep المجاني واحذفها بأمان.",
+ "h1":"طريقة البحث عن الفيديوهات المكررة وحذفها في ويندوز", "mod":"2026-12-28", "pub":"2026-12-28",
+ "cta_t":"اعرف كم تأخذ الفيديوهات المكررة من مساحتك، مجانًا",
+ "cta_p":"افحص مجلد الفيديو أو القرص كاملًا وشاهد كل نسخة مطابقة، الأكبر أولًا. بدون حساب وبدون بطاقة. لويندوز 10 و11.",
+ "body":r"""
+<p class="lead">الفيديو غالبًا أكبر الملفات على جهازك، لذلك الفيديوهات المكررة أسرع طريقة لضياع المساحة. <strong>FileSweep</strong> يفحص مجلد الفيديو أو القرص كاملًا مجانًا، ويضع النسخ التي تهدر أكبر مساحة في الأعلى، ويحذفها مع الاحتفاظ بالأصل.</p>
+<p><a class="btn" href="/?lang=ar" data-cta="1">حمّل FileSweep مجانًا</a></p>
+
+<h2>احذف الفيديوهات المكررة باستخدام FileSweep</h2>
+<ol>
+<li><strong>افتح FileSweep واضغط زر الاستعراض (Browse).</strong> اختر مجلد <strong>الفيديو</strong>. وفيديوهات الجوال تُحفظ كثيرًا في مجلد <strong>الصور</strong> أيضًا، فإن لم تكن متأكدًا فاختر القرص كاملًا.</li>
+<li><strong>ابدأ الفحص (Scan for Duplicates).</strong> يقارن FileSweep محتوى كل ملف، فيجد النسخ حتى لو اختلفت الأسماء.</li>
+<li><strong>رتّب حسب المساحة القابلة للاستعادة (Recoverable space).</strong> نسخ الفيديو الكبيرة تصعد للأعلى، وهناك أغلب مساحتك. واكتب <code>.mp4</code> أو <code>.mov</code> في خانة البحث (Search) لترى الفيديو فقط.</li>
+<li><strong>اضغط على أي فيديو لتعرف لماذا هو نسخة.</strong> يخبرك FileSweep هل حذفه آمن وأي نسخة يحتفظ بها كأصل.</li>
+<li><strong>حدّد النسخ واضغط Move selected to Recycle Bin.</strong> يتحقق FileSweep من كل ملف مرة أخيرة. ثم أفرغ سلة المحذوفات لتستعيد المساحة.</li>
+</ol>
+<p>يمكنك حذف 10 ملفات مجانًا للتجربة، ومع الفيديو قد تكون هذه الملفات العشرة جيجابايتات. والتنظيف غير المحدود <strong>بـ14.99 دولار مرة واحدة</strong>، بدون اشتراك.</p>
+
+<h2>ما الذي يُعد فيديو مكررًا؟</h2>
+<div class="tw"><table class="slim">
+<tr><th>على جهازك</th><th>هل يعرضه FileSweep؟</th></tr>
+<tr><td>الفيديو نفسه في مجلدين</td><td><strong>نعم</strong></td></tr>
+<tr><td>الفيديو نفسه باسم آخر، مثل <code>IMG_4120.MOV</code> و<code>Birthday.MOV</code></td><td><strong>نعم</strong></td></tr>
+<tr><td>فيديوهات الجوال المنقولة إلى الكمبيوتر مرتين</td><td><strong>نعم</strong>، ما دامت الملفات متطابقة</td></tr>
+<tr><td>فيديو نزّلته مرتين، مثل <code>clip (1).mp4</code></td><td><strong>نعم</strong></td></tr>
+<tr><td>نسخة مقصوصة أو معاد تصديرها أو مضغوطة</td><td>لا، هي ملفات مختلفة</td></tr>
+<tr><td>النسخة التي صنعها تطبيق المحادثة عند الإرسال</td><td>لا، التطبيق أعاد ترميزها</td></tr>
+</table></div>
+
+<h2>من أين تأتي الفيديوهات المكررة؟</h2>
+<ul>
+<li><strong>نقل الجوال:</strong> تطبيق الصور أو النقل بالكابل ينسخ ألبوم الكاميرا كاملًا مرة أخرى ومعه الفيديوهات القديمة.</li>
+<li><strong>التنزيل من السحابة:</strong> نزّلت فيديوهات Google Photos أو iCloud إلى الكمبيوتر وبعضها كان موجودًا.</li>
+<li><strong>نقل الجهاز القديم:</strong> نُسخ مجلد الفيديو من جهازك السابق «احتياطًا».</li>
+<li><strong>مجلدات المونتاج:</strong> المقاطع الخام تُنسخ في كل مشروع بدل ربطها.</li>
+</ul>
+
+<h2>قبل أن تحذف أي فيديو</h2>
+<ul>
+<li><strong>تأكد هل المجلد متزامن مع OneDrive.</strong> حذف فيديو متزامن من الكمبيوتر يحذفه أيضًا من OneDrive ومن أجهزتك الأخرى.</li>
+<li><strong>احتفظ بنسختك الاحتياطية.</strong> الفيديوهات على قرص خارجي تطابق جهازك هي نسخة احتياطية. افحص كل قرص وحده. شاهد <a href="/ar/find-duplicate-files-external-hard-drive/">المكرر في القرص الخارجي</a>.</li>
+<li><strong>شغّل الفيديو الذي تحتفظ به</strong> قبل أن تفرغ سلة المحذوفات.</li>
+</ul>
+
+<h2>هل يمكنك فعلها يدويًا؟</h2>
+<p>لبضعة فيديوهات، نعم. افتح مجلد الفيديو في مستكشف الملفات، ومن قائمة <strong>عرض</strong> اختر <strong>التفاصيل</strong>، ثم اضغط على عمود <strong>الحجم</strong>. الفيديوهات التي لها الحجم نفسه تمامًا تستحق المراجعة. شغّلها ثم احذف الزائد.</p>
+<p class="muted">هذه الطريقة تصلح لمجلد صغير فقط، ولا تجد النسخ في مجلدات أخرى، وعليك مقارنة كل اثنين بنفسك.</p>
+
+<div class="tw"><table>
+<tr><th></th><th>FileSweep</th><th>مستكشف الملفات</th></tr>
+<tr><td>يجد النسخ في كل المجلدات</td><td><strong>نعم</strong></td><td>مجلد واحد كل مرة</td></tr>
+<tr><td>يتأكد أن المحتوى متطابق</td><td><strong>نعم</strong></td><td>لا، تقارن بعينك</td></tr>
+<tr><td>يعرض المساحة التي تستعيدها</td><td><strong>نعم، الأكبر أولًا</strong></td><td>لا</td></tr>
+<tr><td>حذف النسخ</td><td><strong>دفعة واحدة إلى سلة المحذوفات</strong></td><td>يدويًا</td></tr>
+<tr><td>التكلفة</td><td>الفحص وحذف 10 ملفات مجانًا، ثم 14.99 دولار مرة واحدة</td><td>مجاني</td></tr>
+</table></div>
+
+<p>والقرص C ممتلئ؟ شاهد <a href="/ar/c-drive-full-windows-11/">ماذا تفعل عندما يمتلئ القرص C</a>.</p>
+
+<h2>أسئلة شائعة</h2>
+""" + faq_html(VID_FAQ_AR),
+ "faq":VID_FAQ_AR},
+})
+
 # ---------------------------------------------------------------- Page 2: comparison
 PAGES.append({"slug":"best-duplicate-file-finder-windows", "kind":"article",
 "en": {"title":"Best Duplicate File Finder for Windows 10 and 11: Free and Paid (2026)",
