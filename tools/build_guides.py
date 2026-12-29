@@ -1012,6 +1012,68 @@ PAGES.append({"slug":"delete-duplicate-videos-windows", "kind":"howto",
  "faq":VID_FAQ_AR},
 })
 
+# ---------------------------------------------------------------- Downloads folder how-to (29 Dec 2026, English only)
+DL_FAQ_EN = [
+ ("Is it safe to delete everything in my Downloads folder?", "Not always. People save tax forms, receipts and photos there and forget. Clear the copies and the installers you've already used first. Then look through what's left before you delete it."),
+ ("Why do I have files like report (1).pdf and report (2).pdf?", "Your browser adds a number when you download a file that's already there. Most of the time they're identical copies. FileSweep confirms which ones really are the same before you remove anything."),
+ ("Can Windows clean my Downloads folder automatically?", "Yes. Storage Sense can delete files in Downloads you haven't opened in a set number of days. It deletes by age, not by whether a file is a copy, so only turn it on if you never keep anything important there."),
+ ("Can I delete old installers (.exe and .msi files)?", "Usually, yes. Once a program is installed, the installer isn't needed to run it. Keep the ones for software you can't download again, such as an old licensed version."),
+ ("How much does FileSweep cost?", "Scanning is free with no time limit, and you can remove 10 files free. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee. No subscription."),
+]
+
+PAGES.append({"slug":"clean-up-downloads-folder-windows", "kind":"howto",
+"en": {"title":"How to Clean Up Your Downloads Folder in Windows 10 and 11",
+ "desc":"Downloads folder out of control? Remove duplicate downloads with FileSweep's free scan, clear old installers, and keep the files you actually need.",
+ "h1":"How to clean up your Downloads folder in Windows", "mod":"2026-12-29", "pub":"2026-12-29",
+ "cta_t":"See how many copies are hiding in Downloads, free",
+ "cta_p":"Scan your Downloads folder and see every exact copy and the space it takes. No sign-up, no credit card. Windows 10 and 11.",
+ "body":r"""
+<p class="lead">Your Downloads folder is where copies pile up first: the same PDF saved three times, installers you grabbed twice, photos you downloaded again because you couldn't find them. <strong>FileSweep</strong> finds every exact copy in Downloads for free and clears them out, keeping one of each.</p>
+<p><a class="btn" href="/" data-cta="1">Get FileSweep free</a></p>
+
+<h2>Step 1: Remove duplicate downloads with FileSweep</h2>
+<ol>
+<li><strong>Open FileSweep, press Browse and pick your Downloads folder.</strong></li>
+<li><strong>Press Scan for Duplicates.</strong> FileSweep compares what's inside the files, so <code>invoice.pdf</code> and <code>invoice (1).pdf</code> match only if they really are the same file.</li>
+<li><strong>Sort by Recoverable space.</strong> Big installers and videos come first, which is where most of the space goes.</li>
+<li><strong>Click any file to see why it's a copy</strong> and which one FileSweep keeps as the original.</li>
+<li><strong>Press Select all duplicates, then Move selected to Recycle Bin.</strong> FileSweep checks each file one more time first.</li>
+</ol>
+<p>You can remove 10 files free to try it. Unlimited cleaning is <strong>$14.99, one time</strong>. No subscription.</p>
+<p>Your Downloads folder probably isn't the only place with copies. Scan the whole drive once you're done here, or see <a href="/c-drive-full-windows-11/">what to do when your C: drive is full</a>.</p>
+
+<h2>Step 2: Clear out installers you've already used</h2>
+<ol>
+<li>In File Explorer, open <strong>Downloads</strong> and type <code>*.exe</code> in the search box. Then try <code>*.msi</code>.</li>
+<li>If the program is already installed and you can download it again from the maker's website, delete the installer.</li>
+<li>Keep installers for software you can't get again, like an older licensed version.</li>
+</ol>
+
+<h2>Step 3: Sort what's left</h2>
+<ul>
+<li><strong>Sort by Date modified</strong> and start with the oldest files. Anything from two years ago that you haven't missed probably isn't needed.</li>
+<li><strong>Move keepers out of Downloads.</strong> Tax forms go to Documents, photos to Pictures. Downloads works best as a temporary folder.</li>
+<li><strong>Empty the Recycle Bin</strong> when you're sure. The space comes back only after that.</li>
+</ul>
+
+<h2>Should you let Windows clean Downloads automatically?</h2>
+<p>Windows 11 can do it. Go to <strong>Settings</strong>, <strong>System</strong>, <strong>Storage</strong>, <strong>Storage Sense</strong>, and set <strong>Delete files in my Downloads folder if they haven't been opened for more than</strong> a number of days.</p>
+<p class="muted">Storage Sense deletes by age, not by whether a file is a copy, and it doesn't ask first. If you ever save something important in Downloads, leave this off and clean with FileSweep instead.</p>
+
+<div class="tw"><table>
+<tr><th></th><th>FileSweep</th><th>Storage Sense</th><th>By hand</th></tr>
+<tr><td>Removes only true copies</td><td><strong>Yes</strong></td><td>No, deletes old files</td><td>If you check each one</td></tr>
+<tr><td>Keeps one of every file</td><td><strong>Yes, and says why</strong></td><td>No</td><td>Up to you</td></tr>
+<tr><td>Shows the space you'd get back first</td><td><strong>Yes</strong></td><td>No</td><td>No</td></tr>
+<tr><td>Undo</td><td><strong>Recycle Bin</strong></td><td>Recycle Bin, if it's not emptied</td><td>Recycle Bin</td></tr>
+<tr><td>Cost</td><td>Free scan and 10 removals, then $14.99 once</td><td>Free</td><td>Free</td></tr>
+</table></div>
+
+<h2>Common questions</h2>
+""" + faq_html(DL_FAQ_EN),
+ "faq":DL_FAQ_EN},
+})
+
 # ---------------------------------------------------------------- Page 2: comparison
 PAGES.append({"slug":"best-duplicate-file-finder-windows", "kind":"article",
 "en": {"title":"Best Duplicate File Finder for Windows 10 and 11: Free and Paid (2026)",
