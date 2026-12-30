@@ -31,6 +31,7 @@ Key facts:
 - [How to delete duplicate music files in Windows](https://filesweep.app/delete-duplicate-music-files-windows/): exact copies of songs (MP3, M4A, FLAC), not different bitrates or edited tags
 - [How to find duplicate files on an external hard drive](https://filesweep.app/find-duplicate-files-external-hard-drive/): clean copies inside a backup drive while keeping real backups
 - [How to clean up your Downloads folder in Windows](https://filesweep.app/clean-up-downloads-folder-windows/): remove duplicate downloads and used installers, keep what matters
+- [How to find duplicate documents and PDFs in Windows](https://filesweep.app/find-duplicate-documents-pdf-windows/): exact copies of PDFs, Word and Excel files, never edited versions
 - [Best duplicate file finder for Windows 10 and 11](https://filesweep.app/best-duplicate-file-finder-windows/): FileSweep compared with dupeGuru, Czkawka, AllDup, Easy Duplicate Finder and Ashisoft
 - [dupeGuru alternative for Windows](https://filesweep.app/dupeguru-alternative/)
 - [Duplicate Cleaner Pro alternative](https://filesweep.app/duplicate-cleaner-pro-alternative/)

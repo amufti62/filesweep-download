@@ -1074,6 +1074,81 @@ PAGES.append({"slug":"clean-up-downloads-folder-windows", "kind":"howto",
  "faq":DL_FAQ_EN},
 })
 
+# ---------------------------------------------------------------- Duplicate documents how-to (30 Dec 2026, English only)
+DOC_FAQ_EN = [
+ ("Will FileSweep find two versions of the same report?", "No. If you edited a document and saved it again, it's a different file, so FileSweep keeps both. It only lists exact copies, so it never removes a version with changes you made."),
+ ("Is report.pdf the same as report (1).pdf?", "Often, but not always. Your browser adds the number when you download a file with a name that's already taken. FileSweep checks the content, so it only lists the pair if the files are really identical."),
+ ("Does it look inside ZIP files or email attachments?", "No. FileSweep compares files on your drive. Attachments still inside Outlook or files inside a ZIP aren't scanned until you save or extract them."),
+ ("Can I use it on a work PC?", "Yes, on files you're allowed to manage. It runs on your PC and doesn't upload file names or results anywhere. Leave shared network folders to whoever manages them."),
+ ("How much does FileSweep cost?", "Scanning is free with no time limit, and you can remove 10 files free. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee. No subscription."),
+]
+
+PAGES.append({"slug":"find-duplicate-documents-pdf-windows", "kind":"howto",
+"en": {"title":"How to Find Duplicate Documents and PDFs in Windows 10 and 11",
+ "desc":"Same PDF or Word file saved in five folders? Find exact duplicate documents in Windows with FileSweep's free scan, and clean them up without losing a version you edited.",
+ "h1":"How to find duplicate documents and PDFs in Windows", "mod":"2026-12-30", "pub":"2026-12-30",
+ "cta_t":"Find the duplicate documents on your PC, free",
+ "cta_p":"Scan your Documents folder or the whole drive and see every exact copy of your PDFs, Word and Excel files. No sign-up, no credit card. Windows 10 and 11.",
+ "body":r"""
+<p class="lead">Documents pile up in copies: the same PDF in Downloads, on the Desktop and in a project folder, a contract emailed to you three times, a spreadsheet saved as "final" and "final (2)". <strong>FileSweep</strong> finds every exact copy for free, tells you which one is the original, and clears the rest. Versions you actually edited stay put.</p>
+<p><a class="btn" href="/" data-cta="1">Get FileSweep free</a></p>
+
+<h2>Find duplicate documents with FileSweep</h2>
+<ol>
+<li><strong>Open FileSweep and press Browse.</strong> Pick <strong>Documents</strong>, or the whole drive if your files live on the Desktop and in Downloads too.</li>
+<li><strong>Press Scan for Duplicates.</strong> FileSweep compares what's inside each file, so <code>Lease.pdf</code> and <code>Scan_0042.pdf</code> match if they're the same file.</li>
+<li><strong>Narrow it to documents.</strong> Type <code>.pdf</code>, <code>.docx</code> or <code>.xlsx</code> in the <strong>Search</strong> box.</li>
+<li><strong>Click a file to see why it's a copy.</strong> FileSweep shows which copy it keeps as the original, based on location, name and dates.</li>
+<li><strong>Tick the copies and press Move selected to Recycle Bin.</strong> FileSweep checks each file one more time first.</li>
+</ol>
+<p>You can remove 10 files free to try it. Unlimited cleaning is <strong>$14.99, one time</strong>. No subscription.</p>
+
+<h2>What counts as a duplicate document?</h2>
+<div class="tw"><table class="slim">
+<tr><th>On your PC</th><th>Does FileSweep list it?</th></tr>
+<tr><td>The same PDF in Downloads and on the Desktop</td><td><strong>Yes</strong></td></tr>
+<tr><td>The same file under another name, like <code>Invoice-1042.pdf</code> and <code>Invoice (1).pdf</code></td><td><strong>Yes</strong>, when the content is identical</td></tr>
+<tr><td>An attachment you saved from several emails</td><td><strong>Yes</strong></td></tr>
+<tr><td>A Word file you edited and saved as a new version</td><td>No, it's a different file</td></tr>
+<tr><td>A Word file and the PDF you exported from it</td><td>No, they're different file types</td></tr>
+<tr><td>Two scans of the same paper</td><td>No, every scan is a new file</td></tr>
+</table></div>
+
+<h2>Where duplicate documents come from</h2>
+<ul>
+<li><strong>Email attachments</strong> saved again every time someone replies with the same file.</li>
+<li><strong>Downloads</strong> of the same bank statement or form, which your browser renames with (1), (2) and so on.</li>
+<li><strong>"Just in case" copies</strong> to the Desktop or a USB drive before a trip or a new laptop.</li>
+<li><strong>Project folders</strong> where the same reference PDFs get copied into each one.</li>
+</ul>
+
+<h2>Before you delete any document</h2>
+<ul>
+<li><strong>Check whether the folder syncs with OneDrive, Dropbox or Google Drive.</strong> Deleting a synced file on your PC usually removes it from the cloud and your other devices too.</li>
+<li><strong>Keep records you're required to keep,</strong> like tax returns and contracts. One copy is enough; FileSweep always leaves one.</li>
+<li><strong>Empty the Recycle Bin</strong> only once you've opened the copies you kept.</li>
+</ul>
+
+<h2>Can you do it by hand?</h2>
+<p>For a few files, yes. In File Explorer, search for <code>(1)</code> or <code>- Copy</code>, switch to <strong>View</strong>, <strong>Details</strong>, and sort by <strong>Size</strong>. Open files with the same size and compare them yourself.</p>
+<p class="muted">This misses copies with different names and copies in other folders, and you have to open every pair.</p>
+
+<div class="tw"><table>
+<tr><th></th><th>FileSweep</th><th>File Explorer</th></tr>
+<tr><td>Finds copies with different names</td><td><strong>Yes</strong></td><td>No</td></tr>
+<tr><td>Confirms the content is identical</td><td><strong>Yes</strong></td><td>No, you compare by eye</td></tr>
+<tr><td>Shows which copy is the original</td><td><strong>Yes, and why</strong></td><td>No</td></tr>
+<tr><td>Removing the copies</td><td><strong>All at once, to the Recycle Bin</strong></td><td>By hand</td></tr>
+<tr><td>Cost</td><td>Free scan and 10 removals, then $14.99 once</td><td>Free</td></tr>
+</table></div>
+
+<p>Downloads folder a mess too? See <a href="/clean-up-downloads-folder-windows/">how to clean up your Downloads folder</a>.</p>
+
+<h2>Common questions</h2>
+""" + faq_html(DOC_FAQ_EN),
+ "faq":DOC_FAQ_EN},
+})
+
 # ---------------------------------------------------------------- Page 2: comparison
 PAGES.append({"slug":"best-duplicate-file-finder-windows", "kind":"article",
 "en": {"title":"Best Duplicate File Finder for Windows 10 and 11: Free and Paid (2026)",
