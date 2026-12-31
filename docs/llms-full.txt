@@ -119,6 +119,7 @@ Email us at filesweep.help@gmail.com .
 - Guide, duplicate files on an external hard drive: https://filesweep.app/find-duplicate-files-external-hard-drive/
 - Guide, clean up the Downloads folder: https://filesweep.app/clean-up-downloads-folder-windows/
 - Guide, duplicate documents and PDFs: https://filesweep.app/find-duplicate-documents-pdf-windows/
+- Guide, laptop storage full: https://filesweep.app/laptop-storage-full-windows/
 - Best duplicate file finder for Windows: https://filesweep.app/best-duplicate-file-finder-windows/
 - Privacy policy: https://filesweep.app/privacy.html
 - Support: filesweep.help@gmail.com

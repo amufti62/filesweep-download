@@ -1149,6 +1149,73 @@ PAGES.append({"slug":"find-duplicate-documents-pdf-windows", "kind":"howto",
  "faq":DOC_FAQ_EN},
 })
 
+# ---------------------------------------------------------------- Laptop storage full how-to (31 Dec 2026, English only)
+LAP_FAQ_EN = [
+ ("Why does my 256 GB laptop fill up so fast?", "Windows and its updates take a big share before you save anything, and the rest goes fast with photos, videos and downloads, often saved more than once. A laptop with a small SSD has no room for copies."),
+ ("Can I add more storage to my laptop instead?", "Sometimes. Some laptops let you swap the SSD, others don't. An external drive or cloud storage helps for files you rarely open. Either way, removing copies first means you're not paying to store the same file twice."),
+ ("Is it safe to delete duplicates on a laptop SSD?", "Yes, when only the copies go and one of each file stays. FileSweep keeps the original, checks each file again before cleaning, and moves copies to the Recycle Bin so you can undo."),
+ ("Will cleaning up make my laptop faster?", "It can help if the drive is almost full, since Windows needs free space to work well. Freeing space won't make a slow processor faster, but a nearly full SSD often feels sluggish."),
+ ("How much does FileSweep cost?", "Scanning is free with no time limit, and you can remove 10 files free. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee. No subscription."),
+]
+
+PAGES.append({"slug":"laptop-storage-full-windows", "kind":"howto",
+"en": {"title":"Laptop Storage Full? How to Free Up Space on Windows 10 and 11",
+ "desc":"Laptop storage full with a small 128 GB or 256 GB SSD? See how much space duplicate files take with FileSweep's free scan, clear them safely, then let Windows clean the rest.",
+ "h1":"Laptop storage full? How to free up space on Windows", "mod":"2026-12-31", "pub":"2026-12-31",
+ "cta_t":"See how much of your laptop is copies, free",
+ "cta_p":"FileSweep's Free Space Check scans your whole drive and shows every exact copy and the space you'd get back. No sign-up, no credit card. Windows 10 and 11.",
+ "body":r"""
+<p class="lead">Small laptop SSDs fill up fast, and a lot of that space is the same files saved twice: phone photos imported again, downloads saved more than once, a folder copied "just in case". <strong>FileSweep</strong> scans your laptop for free and shows exactly how much space those copies take, then clears them while keeping one of each.</p>
+<p><a class="btn" href="/" data-cta="1">Get FileSweep free</a></p>
+
+<h2>Step 1: Find out how much is copies</h2>
+<ol>
+<li><strong>Open FileSweep and type <code>C:/</code></strong> in the Folder box, or press <strong>Browse</strong> and pick the drive.</li>
+<li><strong>Press Scan for Duplicates.</strong> FileSweep compares what's inside the files, so it catches copies with different names.</li>
+<li><strong>Read the Recoverable space number.</strong> That's how much room you'd get back by keeping one copy of each file.</li>
+</ol>
+<figure><img src="/img/guide-cdrive-scan.webp" width="1200" height="191" loading="lazy" alt="FileSweep scan of the C drive: 49,160 files scanned, 10,345 duplicate files, 4.1 GB recoverable space">
+<figcaption>A real FileSweep scan on one PC: 10,345 duplicate files and 4.1 GB to get back. Your number will be different.</figcaption></figure>
+
+<h2>Step 2: Clear the copies safely</h2>
+<ol>
+<li><strong>Sort by Recoverable space</strong> so the biggest copies (usually videos) are at the top.</li>
+<li><strong>Click any file to see why it's a copy</strong> and which one FileSweep keeps as the original.</li>
+<li><strong>Press Select all duplicates</strong>, then <strong>Move selected to Recycle Bin</strong>. FileSweep checks each file once more first.</li>
+<li><strong>Empty the Recycle Bin</strong> when you're happy. That's when the space comes back.</li>
+</ol>
+<p>You can remove 10 files free to try it. Unlimited cleaning is <strong>$14.99, one time</strong>. No subscription.</p>
+
+<h2>Step 3: Let Windows clear its own files</h2>
+<ol>
+<li>Open <strong>Settings</strong>, then <strong>System</strong>, then <strong>Storage</strong>.</li>
+<li>Check <strong>Cleanup recommendations</strong> for temporary files and apps you don't use.</li>
+<li>Turn on <strong>Storage Sense</strong> so Windows clears temporary files on its own.</li>
+</ol>
+
+<h2>Small-laptop habits that keep space free</h2>
+<ul>
+<li><strong>Import phone photos once.</strong> When your phone asks to import, choose only new items. Re-importing the whole camera roll is the top cause of duplicate photos.</li>
+<li><strong>Use Downloads as a temporary folder.</strong> Move what you keep, delete the rest. See <a href="/clean-up-downloads-folder-windows/">how to clean up your Downloads folder</a>.</li>
+<li><strong>Keep big archives on an external drive.</strong> Old videos and backups don't need to live on a 256 GB SSD.</li>
+<li><strong>Run a FileSweep scan every few months.</strong> The scan is free, so you'll see when copies start piling up again.</li>
+</ul>
+
+<div class="tw"><table>
+<tr><th></th><th>FileSweep</th><th>Windows Storage settings</th></tr>
+<tr><td>Finds copies of your own files</td><td><strong>Yes, even with different names</strong></td><td>No</td></tr>
+<tr><td>Shows the space you'd get back first</td><td><strong>Yes</strong></td><td>For temporary files only</td></tr>
+<tr><td>Keeps one of every file</td><td><strong>Yes, and says why</strong></td><td>Not applicable</td></tr>
+<tr><td>Clears update and temporary files</td><td>No</td><td><strong>Yes</strong></td></tr>
+<tr><td>Cost</td><td>Free scan and 10 removals, then $14.99 once</td><td>Free</td></tr>
+</table></div>
+<p>Use both: Windows clears its own leftovers, FileSweep clears the copies of your photos, videos and documents.</p>
+
+<h2>Common questions</h2>
+""" + faq_html(LAP_FAQ_EN),
+ "faq":LAP_FAQ_EN},
+})
+
 # ---------------------------------------------------------------- Page 2: comparison
 PAGES.append({"slug":"best-duplicate-file-finder-windows", "kind":"article",
 "en": {"title":"Best Duplicate File Finder for Windows 10 and 11: Free and Paid (2026)",
