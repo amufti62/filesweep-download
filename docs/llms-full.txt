@@ -120,6 +120,7 @@ Email us at filesweep.help@gmail.com .
 - Guide, clean up the Downloads folder: https://filesweep.app/clean-up-downloads-folder-windows/
 - Guide, duplicate documents and PDFs: https://filesweep.app/find-duplicate-documents-pdf-windows/
 - Guide, laptop storage full: https://filesweep.app/laptop-storage-full-windows/
+- Guide, is it safe to delete duplicate files: https://filesweep.app/is-it-safe-to-delete-duplicate-files/
 - Best duplicate file finder for Windows: https://filesweep.app/best-duplicate-file-finder-windows/
 - Privacy policy: https://filesweep.app/privacy.html
 - Support: filesweep.help@gmail.com
