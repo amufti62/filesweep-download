@@ -1216,6 +1216,65 @@ PAGES.append({"slug":"laptop-storage-full-windows", "kind":"howto",
  "faq":LAP_FAQ_EN},
 })
 
+# ---------------------------------------------------------------- "Is it safe to delete duplicate files?" (1 Jan 2027, English only)
+SAFE_FAQ_EN = [
+ ("Can deleting duplicate files break Windows?", "It can if you delete copies inside Windows or program folders, because some programs expect their own copy in a set place. FileSweep shows files Windows protects as read-only and never removes them. For everything else, stick to your own folders: Documents, Pictures, Videos, Music, Downloads and the Desktop."),
+ ("What's the difference between a duplicate and a backup?", "A duplicate is an extra copy in the same place, like a photo saved twice in Pictures. A backup is a copy somewhere else on purpose, like your external drive or cloud storage. Remove duplicates; keep backups."),
+ ("How do I know two files are really the same?", "Matching names and sizes aren't proof. FileSweep compares the full content of the files, so it only lists a pair when every byte matches."),
+ ("What if I change my mind?", "FileSweep moves copies to the Recycle Bin and never deletes them for good. Restore any file from there until you empty it."),
+ ("How much does FileSweep cost?", "Scanning is free with no time limit, and you can remove 10 files free. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee. No subscription."),
+]
+
+PAGES.append({"slug":"is-it-safe-to-delete-duplicate-files", "kind":"article",
+"en": {"title":"Is It Safe to Delete Duplicate Files in Windows? What to Keep and What to Remove",
+ "desc":"Yes, if you delete the right copies. Learn which duplicate files are safe to remove in Windows, which to leave alone, and how FileSweep checks every file before cleaning.",
+ "h1":"Is it safe to delete duplicate files in Windows?", "mod":"2027-01-01", "pub":"2027-01-01",
+ "cta_t":"Check which of your duplicates are safe to remove, free",
+ "cta_p":"FileSweep explains every copy in plain English before you clean anything. No sign-up, no credit card. Windows 10 and 11.",
+ "body":r"""
+<p class="lead"><strong>Yes, as long as one copy of every file stays and you only clean your own folders.</strong> That's exactly how <strong>FileSweep</strong> works: it finds exact copies, keeps the original, tells you in plain English why each copy is safe to remove, and moves copies to the Recycle Bin so you can undo.</p>
+<p><a class="btn" href="/" data-cta="1">Get FileSweep free</a></p>
+
+<h2>Safe to remove vs. leave alone</h2>
+<div class="tw"><table class="slim">
+<tr><th>File</th><th>Safe to remove?</th></tr>
+<tr><td>A second copy of a photo, video or song in your own folders</td><td><strong>Yes</strong>, keep one</td></tr>
+<tr><td><code>report (1).pdf</code> when it's identical to <code>report.pdf</code></td><td><strong>Yes</strong></td></tr>
+<tr><td>Installers you downloaded twice</td><td><strong>Yes</strong></td></tr>
+<tr><td>A copy on your external backup drive</td><td>No, that's a backup</td></tr>
+<tr><td>Files inside <code>C:\Windows</code> or <code>C:\Program Files</code></td><td>No, programs may need them</td></tr>
+<tr><td>An edited version of a document or photo</td><td>No, it's a different file</td></tr>
+</table></div>
+
+<h2>How FileSweep keeps it safe</h2>
+<ul>
+<li><strong>Exact copies only.</strong> FileSweep compares the full content, not just names or sizes. Two files are listed together only when they're identical.</li>
+<li><strong>The original always stays.</strong> For every group, FileSweep keeps one copy, chosen by location, name and dates, and tells you which one and why.</li>
+<li><strong>A plain-English answer for each file.</strong> Click any copy and FileSweep says whether it's safe to remove, with the reasons.</li>
+<li><strong>A last check before cleaning.</strong> FileSweep checks each file again at the moment you clean, in case something changed.</li>
+<li><strong>Protected files stay put.</strong> Files Windows protects are shown as read-only and are never removed.</li>
+<li><strong>Undo from the Recycle Bin.</strong> Nothing is deleted for good until you empty it.</li>
+</ul>
+<figure class="narrow"><img src="/img/guide-photos-safe.webp" width="680" height="600" loading="lazy" alt="FileSweep panel saying Safe to remove, with same content, same size and original is kept">
+<figcaption>The answer FileSweep gives for each copy before you clean.</figcaption></figure>
+
+<h2>Three rules for cleaning duplicates safely</h2>
+<ol>
+<li><strong>Clean your own folders, not system folders.</strong> Documents, Pictures, Videos, Music, Downloads and the Desktop are where nearly all wasted space is.</li>
+<li><strong>Know whether a folder syncs to the cloud.</strong> Deleting a file in a OneDrive, Dropbox or Google Drive folder usually deletes it everywhere.</li>
+<li><strong>Look before you empty the Recycle Bin.</strong> Open a few of the files you kept. Then empty it to get the space back.</li>
+</ol>
+
+<h2>Why not just delete files with "(1)" in the name?</h2>
+<p>Because the name doesn't prove anything. <code>contract (1).pdf</code> might be a newer signed version, not a copy. And many real duplicates have completely different names, like <code>IMG_2041.jpg</code> and <code>Beach.jpg</code>. Comparing the content is the only safe way, which is what FileSweep does.</p>
+
+<p>Ready to start? See <a href="/find-duplicate-files-windows-11/">how to find and delete duplicate files in Windows 11</a>.</p>
+
+<h2>Common questions</h2>
+""" + faq_html(SAFE_FAQ_EN),
+ "faq":SAFE_FAQ_EN},
+})
+
 # ---------------------------------------------------------------- Page 2: comparison
 PAGES.append({"slug":"best-duplicate-file-finder-windows", "kind":"article",
 "en": {"title":"Best Duplicate File Finder for Windows 10 and 11: Free and Paid (2026)",
