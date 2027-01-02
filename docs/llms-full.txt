@@ -121,6 +121,7 @@ Email us at filesweep.help@gmail.com .
 - Guide, duplicate documents and PDFs: https://filesweep.app/find-duplicate-documents-pdf-windows/
 - Guide, laptop storage full: https://filesweep.app/laptop-storage-full-windows/
 - Guide, is it safe to delete duplicate files: https://filesweep.app/is-it-safe-to-delete-duplicate-files/
+- Guide, iPhone photos imported twice: https://filesweep.app/iphone-photos-imported-twice-windows/
 - Best duplicate file finder for Windows: https://filesweep.app/best-duplicate-file-finder-windows/
 - Privacy policy: https://filesweep.app/privacy.html
 - Support: filesweep.help@gmail.com
