@@ -34,6 +34,7 @@ Key facts:
 - [How to find duplicate documents and PDFs in Windows](https://filesweep.app/find-duplicate-documents-pdf-windows/): exact copies of PDFs, Word and Excel files, never edited versions
 - [Laptop storage full? How to free up space on Windows](https://filesweep.app/laptop-storage-full-windows/): small SSDs, duplicate files first, then Windows cleanup
 - [Is it safe to delete duplicate files in Windows?](https://filesweep.app/is-it-safe-to-delete-duplicate-files/): what to keep, what to remove, and how FileSweep checks each file
+- [iPhone photos imported twice? Remove the duplicates on Windows](https://filesweep.app/iphone-photos-imported-twice-windows/): exact copies from repeat imports, HEIC and MOV included
 - [Best duplicate file finder for Windows 10 and 11](https://filesweep.app/best-duplicate-file-finder-windows/): FileSweep compared with dupeGuru, Czkawka, AllDup, Easy Duplicate Finder and Ashisoft
 - [dupeGuru alternative for Windows](https://filesweep.app/dupeguru-alternative/)
 - [Duplicate Cleaner Pro alternative](https://filesweep.app/duplicate-cleaner-pro-alternative/)

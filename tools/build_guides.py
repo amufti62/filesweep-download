@@ -1275,6 +1275,67 @@ PAGES.append({"slug":"is-it-safe-to-delete-duplicate-files", "kind":"article",
  "faq":SAFE_FAQ_EN},
 })
 
+# ---------------------------------------------------------------- iPhone photos imported twice (2 Jan 2027, English only)
+IPH_FAQ_EN = [
+ ("Why did importing from my iPhone create duplicates?", "If you import the whole camera roll again instead of only new items, or use more than one import method (Photos app, File Explorer, iCloud for Windows), the same photos and videos land on your PC twice, often in different folders."),
+ ("Will FileSweep find HEIC and JPG versions of the same photo?", "No. If one import kept HEIC and another converted to JPG, those are different files, so FileSweep keeps both. It only lists exact copies, which is what keeps it safe."),
+ ("Will deleting duplicates on my PC delete photos on my iPhone?", "No, not for files you imported by copying them to the PC. The exception is a folder synced with iCloud Photos or OneDrive: deleting there can remove the photo from the cloud and your other devices. Check the folder first."),
+ ("What about Live Photos?", "A Live Photo comes to Windows as a still image plus a short .mov video. FileSweep treats each as its own file and only lists them when there's an exact second copy."),
+ ("How much does FileSweep cost?", "Scanning is free with no time limit, and you can remove 10 files free. Unlimited cleaning is a one-time $14.99 for 1 PC or $24.99 for 3 PCs, with a 14-day money-back guarantee. No subscription."),
+]
+
+PAGES.append({"slug":"iphone-photos-imported-twice-windows", "kind":"howto",
+"en": {"title":"iPhone Photos Imported Twice to Your PC? How to Remove the Duplicates",
+ "desc":"Imported your iPhone photos to Windows more than once? Find the duplicate photos and videos with FileSweep's free scan and remove them safely, keeping one of each.",
+ "h1":"iPhone photos imported twice? How to remove the duplicates on Windows", "mod":"2027-01-02", "pub":"2027-01-02",
+ "cta_t":"Find the doubled-up iPhone photos on your PC, free",
+ "cta_p":"Scan your Pictures folder and see every exact copy of your photos and videos. No sign-up, no credit card. Windows 10 and 11.",
+ "body":r"""
+<p class="lead">It happens to almost everyone: you plug in your iPhone, import everything again, and now every photo and video is on your PC twice. <strong>FileSweep</strong> finds those exact copies for free, even across different folders and file names, and clears them while keeping one of each.</p>
+<p><a class="btn" href="/" data-cta="1">Get FileSweep free</a></p>
+
+<h2>Remove the duplicate iPhone photos with FileSweep</h2>
+<ol>
+<li><strong>Open FileSweep and press Browse.</strong> Pick your <strong>Pictures</strong> folder. The Windows Photos app usually imports there, in folders by date.</li>
+<li><strong>Press Scan for Duplicates.</strong> FileSweep compares what's inside each file, so <code>IMG_4120.HEIC</code> in one folder and the same file in another are grouped together.</li>
+<li><strong>Sort by Recoverable space.</strong> iPhone videos (<code>.MOV</code>) are big, so they'll be at the top. That's where most of your space is.</li>
+<li><strong>Click a file to see why it's a copy</strong> and which one FileSweep keeps as the original.</li>
+<li><strong>Press Select all duplicates, then Move selected to Recycle Bin.</strong> FileSweep checks each file one more time first.</li>
+</ol>
+<p>You can remove 10 files free to try it. Unlimited cleaning is <strong>$14.99, one time</strong>. No subscription.</p>
+
+<h2>What FileSweep will and won't list</h2>
+<div class="tw"><table class="slim">
+<tr><th>On your PC</th><th>Listed?</th></tr>
+<tr><td>The same photo from two imports, in two date folders</td><td><strong>Yes</strong></td></tr>
+<tr><td>The same video imported by the Photos app and copied by File Explorer</td><td><strong>Yes</strong>, when the files are identical</td></tr>
+<tr><td>A HEIC photo and a JPG converted from it</td><td>No, they're different files</td></tr>
+<tr><td>A photo and the smaller copy a chat app saved</td><td>No, the app made a new file</td></tr>
+<tr><td>Burst shots or several takes of the same moment</td><td>No, choosing the best is up to you</td></tr>
+</table></div>
+
+<h2>How to stop it happening again</h2>
+<ul>
+<li><strong>Use one import method.</strong> Pick the Photos app, File Explorer or iCloud for Windows, and stick with it.</li>
+<li><strong>Import new items only.</strong> In the Photos app import screen, select only the photos since your last import.</li>
+<li><strong>Don't import into a synced folder and also sync with iCloud.</strong> You'll end up with two copies of everything.</li>
+<li><strong>Run a free FileSweep scan after big imports.</strong> It takes a few minutes and shows right away if copies slipped in.</li>
+</ul>
+
+<h2>Before you delete</h2>
+<ul>
+<li><strong>Check if the folder syncs with iCloud Photos or OneDrive.</strong> Deleting a synced photo can remove it from the cloud and your other devices.</li>
+<li><strong>Keep your backup.</strong> Photos on an external drive that match your PC are a backup. See <a href="/find-duplicate-files-external-hard-drive/">duplicates on an external hard drive</a>.</li>
+<li><strong>Look through a few albums</strong> before you empty the Recycle Bin.</li>
+</ul>
+
+<p>More on photos: <a href="/delete-duplicate-photos-windows-11/">how to delete duplicate photos in Windows 11</a>.</p>
+
+<h2>Common questions</h2>
+""" + faq_html(IPH_FAQ_EN),
+ "faq":IPH_FAQ_EN},
+})
+
 # ---------------------------------------------------------------- Page 2: comparison
 PAGES.append({"slug":"best-duplicate-file-finder-windows", "kind":"article",
 "en": {"title":"Best Duplicate File Finder for Windows 10 and 11: Free and Paid (2026)",
